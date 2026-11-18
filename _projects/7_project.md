@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Privacy-Preserving Thermal Fall Detection on Edge AI
-description: "Research internship at HKU AIoT Lab (The University of Hong Kong). Real-time edge hardening on NVIDIA Jetson Orin (6.7 → 20.8 FPS, latency < 0.3s), 91,800-frame multimodal dataset, and 10× false-positive rate reduction (40.7% to 1.5%) via passive infrared array sensing."
+description: "Research internship at HKU AIoT Lab. Thermal fall detection on NVIDIA Jetson Orin (6.7 to 20.8 FPS, display latency under 0.3 s), a 91,800-frame multimodal dataset, and an empty-frame false-positive rate reduced from 40.7% to 1.5%."
 img: assets/img/projects/fall-detection/thermal_fall_cover.jpg
 importance: 1
 category: research
@@ -10,7 +10,7 @@ related_publications: false
 
 A research project conducted during my research internship at the **HKU AIoT Lab (The University of Hong Kong)**, focusing on deploying, optimizing, and hardening **TaFall** &mdash; a balance-informed fall detection system powered by a low-cost, ultra-low-resolution passive infrared (thermal) sensor &mdash; for autonomous real-time operation on resource-constrained edge hardware.
 
-While the core TaFall theoretical framework was published by the laboratory (*Li, Zhang, Zhu, Jiang & Wu, arXiv:2604.09693*), my internship tackled the critical engineering and algorithmic gap between an academic proof-of-concept and a trustworthy edge-deployed production system: **rebuilding the real-time inference loop on NVIDIA Jetson Orin, collecting and auto-annotating a 91,800-frame multimodal thermal dataset, and isolating a preprocessing bug to achieve a 10&times; reduction in empty-room false alarms.**
+I built on TaFall (*Li, Zhang, Zhu, Jiang & Wu, arXiv:2604.09693*) during my internship. I rebuilt the real-time inference loop on NVIDIA Jetson Orin, collected and auto-annotated a 91,800-frame multimodal dataset, and reduced the empty-frame false-positive rate from 34.3% to 3.6% by correcting the thermal clipping range.
 
 <div class="project-meta-box p-3 mb-4 rounded" style="background-color: var(--global-card-bg-color, #f8f9fa); border-left: 4px solid var(--global-theme-color, #0076df);">
   <div class="row text-center text-md-left">
@@ -30,7 +30,7 @@ While the core TaFall theoretical framework was published by the laboratory (*Li
       <strong>Curated Dataset:</strong><br>45 Sessions, 91,800 Thermal Frames
     </div>
     <div class="col-6 col-md-3 mb-2">
-      <strong>Empty-Room FPR:</strong><br>40.7% &rarr; 1.5% (10&times; reduction)
+      <strong>Empty-Room FPR:</strong><br>40.7% &rarr; 1.5%
     </div>
     <div class="col-6 col-md-3 mb-2">
       <strong>Lab Mentors:</strong><br>Prof. Wu, Dr. Xie Zhang, Chengxiao Li

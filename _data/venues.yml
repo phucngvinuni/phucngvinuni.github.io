@@ -2,6 +2,12 @@
   url: https://infocom2027.ieee-infocom.org/
   color: "#00629B"
 
+"IEEE RIVF":
+  color: "#00629B"
+
+"IEEE TMC":
+  color: "#00629B"
+
 "IEEE TETCI":
   url: https://cis.ieee.org/publications/t-emerging-topics-in-ci
   color: "#00629B"

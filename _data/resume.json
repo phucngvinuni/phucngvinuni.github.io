@@ -6,7 +6,7 @@
     "email": "23phuc.nh@vinuni.edu.vn",
     "phone": "+84 326 060 805",
     "url": "https://phucngvinuni.github.io/",
-    "summary": "Electrical and Computer Engineering student at VinUniversity specializing in wireless sensing, signal processing, and AI/ML for physical-world perception. Research at HKU AIoT Lab and ICCL Lab (VinUni & Trinity College Dublin). Recipient of a $3,500 Student Research Grant. Seeking fully funded Ph.D. positions for Fall 2027.",
+    "summary": "Electrical and Computer Engineering student at VinUniversity. My research spans wireless sensing, cross-environment representation learning, task-oriented semantic communications, and Edge AI. I work with HKU AIoT Lab and the Intelligence, Computing and Communication Lab at VinUniversity and Trinity College Dublin. I am seeking fully funded Ph.D. opportunities for Fall 2027.",
     "location": {
       "city": "Ha Noi",
       "countryCode": "VN",
@@ -41,8 +41,9 @@
       "highlights": [
         "Re-architected the real-time inference pipeline for NVIDIA Jetson Orin, raising throughput from 6.7 to 20.8 FPS and cutting display latency from 3 s to under 0.3 s, via a CNN feature cache (−80% encode calls), window/stride tuning, and AMP FP16.",
         "Built a 45-session, 91,800-frame thermal + RGB + depth dataset with a zero-manual-annotation labelling pipeline (YOLOv8n-Pose on RGB, projected into thermal space and thermally gated).",
-        "Benchmarked 6 detector versions at IoU@0.5, cutting false positives on empty frames from 40.7% to 1.5%; traced dominant error to preprocessing rather than model capacity (10× FPR reduction from one line)."
-      ]
+        "Benchmarked six detector versions at IoU@0.5. The false-positive rate on empty frames fell from 40.7% to 1.5%. Correcting the thermal clipping range alone reduced it from 34.3% to 3.6%."
+      ],
+      "location": "Hong Kong"
     },
     {
       "name": "Intelligence, Computing and Communication Lab (ICCL), VinUniversity & Trinity College Dublin",
@@ -50,13 +51,13 @@
       "url": "https://icclabo.github.io/icc/",
       "startDate": "2023-10-01",
       "endDate": "",
-      "summary": "Supervised by Assist. Prof. Nguyen Van Dinh.",
+      "summary": "Research on Wi-Fi sensing and task-oriented semantic communications with Prof. Van-Dinh Nguyen, focusing on cross-environment robustness, efficient CSI representations, and edge deployment.",
       "highlights": [
-        "Investigated Open RAN architecture, 5G networks, and Task-Oriented Semantic Communication under supervision of Prof. Nguyen Van Dinh.",
-        "Developed multi-modality AI models for smart aquaculture: computer vision for fish tracking, underwater size estimation, and image segmentation.",
-        "Explored Diffusion Models for enhanced data generation and signal processing.",
-        "Recipient of a $3,500 Student Research Grant to lead smart aquaculture research."
-      ]
+        "Led SemPose-Fi from model design through a split-inference deployment across two sites 24.6 km apart over a wide-area network.",
+        "Developing GLiMPSE-Fi, a Wi-Fi pose estimator that retrieves annotated poses from a compressed gallery and refines them. It runs from CSI acquisition to pose inference at 10 Hz on a commodity OpenWrt router, with a median delay of about 97 ms.",
+        "Lead student researcher on a VinUniversity-funded smart aquaculture project ($3,500)."
+      ],
+      "location": "Ha Noi, Vietnam"
     },
     {
       "name": "FPT Software",
@@ -66,7 +67,7 @@
       "endDate": "2025-09-01",
       "summary": "Top 20 Finalist at the IoT Challenge 2025.",
       "highlights": [
-        "Deployed quantized LLMs (LLaMA/Mistral with GGUF) on Raspberry Pi to build a conversational assistant.",
+        "Deployed a quantized Qwen2.5-0.5B model on Raspberry Pi for voice interaction.",
         "Engineered a full-stack solution (Frontend/Backend) for real-time shopper tracking and route optimization via BLE localization."
       ]
     },
@@ -90,8 +91,8 @@
       "area": "Electrical and Computer Engineering",
       "studyType": "Bachelor of Science",
       "startDate": "2023-10-01",
-      "endDate": "2027-06-01",
-      "score": "3.80 / 4.00",
+      "endDate": "",
+      "score": "3.76/4.00",
       "courses": [
         "Signals and Systems",
         "Wireless Communications",
@@ -100,9 +101,9 @@
         "Computer Architecture"
       ],
       "honors": [
-        "Rank 1 in ECE Cohort 4",
-        "2 times President's List (AY 23-25)",
-        "Dean's List (5 Semesters)",
+        "Ranked 1st in ECE Cohort 4",
+        "President's List (twice)",
+        "Dean's List (five semesters)",
         "100% Talent Scholarship (2023–2027)",
         "Australia-Vietnam Strategic Technologies Scholarship"
       ]
@@ -160,9 +161,9 @@
     },
     {
       "title": "Student Research Grant ($3,500)",
-      "date": "2026-03-01",
+      "date": "2025",
       "awarder": "VinUniversity",
-      "summary": "Grant lead to develop multi-sensory smart aquaculture IoT systems."
+      "summary": "Project lead for smart marine aquaculture."
     }
   ],
   "certificates": [
@@ -193,39 +194,41 @@
   ],
   "publications": [
     {
-      "name": "TinySense+: Entropy-Aware CSI Compression for Scalable and Adaptive Wi-Fi Sensing",
-      "publisher": "arXiv preprint",
-      "releaseDate": "2026-01-22",
-      "url": "https://arxiv.org/abs/2601.15838",
-      "summary": "Preprint. Entropy-aware CSI compression combining VQGAN, causal Transformer entropy modeling, arithmetic coding, and prefix completion for scalable Wi-Fi human sensing. arXiv:2601.15838."
+      "name": "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission",
+      "publisher": "IEEE INFOCOM 2027 (under review)"
     },
     {
-      "name": "C-MambaPose: A Physics-Informed Complex Mamba Framework for Cross-Environment WiFi Human Pose Estimation",
-      "publisher": "arXiv preprint",
-      "releaseDate": "2026-06-01",
+      "name": "TinySense+: Entropy-Aware CSI Compression for Scalable and Adaptive Wi-Fi Sensing",
+      "publisher": "IEEE Transactions on Mobile Computing (under review)",
+      "releaseDate": "2026-01-22",
+      "url": "https://arxiv.org/abs/2601.15838",
+      "summary": "Journal extension of TinySense (IEEE PerCom 2026). A VQ-GAN and causal Transformer compress CSI at adjustable rates for Wi-Fi pose estimation."
+    },
+    {
+      "name": "AquaSC: Task-Oriented Semantic Communication for Efficient and Intelligent IoT Systems",
+      "publisher": "IEEE Transactions on Emerging Topics in Computational Intelligence (major revision)",
+      "summary": "Task-oriented transmission for underwater fish detection. A vision transformer and dual vector quantization allocate more of the bit budget to patches relevant to detection."
+    },
+    {
+      "name": "FISHER: Gradient-Decoupled Hierarchical Multi-Task Learning for Fine-Grained Aquatic Species Recognition",
+      "publisher": "IEEE Transactions on Circuits and Systems for Video Technology (major revision)",
+      "releaseDate": "2026-07-09",
+      "url": "https://arxiv.org/abs/2607.20523",
+      "summary": "Gradient-decoupled multi-task learning for segmentation, trait identification, and fine-grained species recognition."
+    },
+    {
+      "name": "C-MambaPose: Phase-Preserving Complex Mamba for Cross-Environment Wi-Fi Human Pose Estimation",
+      "publisher": "IEEE RIVF 2026 (accepted)",
+      "releaseDate": "2026-06-05",
       "url": "https://arxiv.org/abs/2606.13700",
-      "summary": "Physics-informed complex Mamba framework for WiFi-based human pose estimation."
+      "summary": "Complex-valued state-space modeling preserves CSI phase for cross-environment 3D pose estimation."
     },
     {
       "name": "ChronoSC: Task-Oriented Semantic Communication via Temporal-to-Color Encoding",
-      "publisher": "2026 IEEE 11th International Conference on Communications and Electronics (ICCE 2026)",
-      "releaseDate": "2026-05-24",
-      "url": "https://www.ieee-icce.org/",
-      "summary": "Accepted. Task-oriented semantic communication using temporal-to-color encoding."
-    },
-    {
-      "name": "FISHER: Gradient-Decoupled Hierarchical Multi-Task Learning for Fine-Grained Recognition",
-      "publisher": "Major Revision",
-      "releaseDate": "2026-07-01",
-      "url": "https://arxiv.org/abs/2607.20523",
-      "summary": "Major Revision. Fine-grained aquatic species recognition via gradient-decoupled hierarchical multi-task learning. arXiv:2607.20523."
-    },
-    {
-      "name": "Energy-Aware Resource Allocation for Energy Harvesting Powered Wireless Sensor Nodes",
-      "publisher": "IEEE Communications Letters",
-      "releaseDate": "2025-03-01",
-      "url": "https://ieeexplore.ieee.org/document/10841387",
-      "summary": "Novel energy-aware resource allocation framework enabling asynchronous accumulate-then-transmit protocol for EH-powered WSNs."
+      "publisher": "2026 Eleventh International Conference on Communications and Electronics (ICCE)",
+      "releaseDate": "2026-07",
+      "url": "https://doi.org/10.1109/ICCE70609.2026.11658494",
+      "summary": "Temporal-to-color encoding for task-oriented video transmission."
     },
     {
       "name": "From Monitoring to Action: A Comprehensive Survey of Autonomous Decision-Making in Smart Aquaculture Systems",
@@ -233,6 +236,13 @@
       "releaseDate": "2026-04-01",
       "url": "https://doi.org/10.13140/RG.2.2.24130.95688",
       "summary": "Major Revision. Comprehensive survey of autonomous decision-making for smart aquaculture."
+    },
+    {
+      "name": "Energy-Aware Resource Allocation for Energy Harvesting Powered Wireless Sensor Nodes",
+      "publisher": "IEEE Communications Letters",
+      "releaseDate": "2025-03-01",
+      "url": "https://ieeexplore.ieee.org/document/10841387",
+      "summary": "Novel energy-aware resource allocation framework enabling asynchronous accumulate-then-transmit protocol for EH-powered WSNs."
     }
   ],
   "skills": [
@@ -287,21 +297,25 @@
   ],
   "projects": [
     {
+      "name": "Multi-Room Wi-Fi CSI Testbed",
+      "description": "Ongoing capstone. Leading a four-person team building a controlled multi-room Wi-Fi CSI dataset with 3D pose labels, room scans, and transmitter and receiver positions.",
+      "url": "https://phucngvinuni.github.io/projects/8_project/"
+    },
+    {
       "name": "Privacy-Preserving Thermal Fall Detection on Edge AI",
-      "description": "Hardened real-time thermal fall detection pipeline on NVIDIA Jetson Orin (6.7 -> 20.8 FPS, latency < 0.3s), 91,800-frame multimodal dataset, and 10x false-positive rate reduction (40.7% to 1.5%) at HKU AIoT Lab.",
-      "startDate": "2026-06-01",
+      "description": "Real-time thermal fall detection on NVIDIA Jetson Orin. Throughput rose from 6.7 to 20.8 FPS, and the false-positive rate on empty frames fell from 40.7% to 1.5%.",
+      "startDate": "2026-07",
       "url": "https://phucngvinuni.github.io/projects/7_project/"
     },
     {
       "name": "Deep JSCC for Visible Light Communication",
-      "description": "Hardware-in-the-loop Deep JSCC transmitting semantic features via analog light intensity using custom 8-bit R-2R DAC. 98% compression on MNIST.",
-      "startDate": "2026-01-01",
+      "description": "A hardware-in-the-loop Deep JSCC link sends 16 analog light intensities per MNIST image instead of 784 bytes. I used 5,000 physical measurements to train through a differentiable model of the optical channel.",
       "url": "https://phucngvinuni.github.io/projects/4_project/"
     },
     {
       "name": "Smart Marine Aquaculture – Nha Trang",
-      "description": "Field-deployable embedded systems, underwater imaging, bioacoustics, and 5-parameter water-quality sensing infrastructure. Funded by ,500 grant.",
-      "startDate": "2024-10-01",
+      "description": "Lead student researcher on a $3,500 VinUniversity grant. The field system combines underwater vision, hydrophone bioacoustics, and five-parameter water-quality sensing.",
+      "startDate": "2025-02",
       "url": "https://phucngvinuni.github.io/projects/1_project/"
     },
     {
@@ -312,7 +326,7 @@
     },
     {
       "name": "WinCart – Edge AI Smart Shopping Assistant & Indoor Navigation",
-      "description": "Top 20 Finalist in IoT Challenge 2025 (FPT Software & Silicon Labs). Sub-meter BLE indoor positioning with Triplet Metric Learning + KNN, quantized on-device LLM on Raspberry Pi, and A* pathfinding.",
+      "description": "Top 20, IoT Challenge 2025. Designed BLE positioning with triplet metric learning and KNN regression and integrated quantized Qwen2.5-0.5B on Raspberry Pi for voice interaction.",
       "startDate": "2025-05-01",
       "url": "https://phucngvinuni.github.io/projects/2_project/"
     },
@@ -324,7 +338,7 @@
     },
     {
       "name": "1.8 GHz Microstrip Hybrid Ring (Rat-Race) Coupler",
-      "description": "4-port RF passive microwave network on Rogers Kappa 438 substrate. Designed for LTE/GSM 1.8 GHz with full-wave EM simulation and VNA measurement.",
+      "description": "Designed and measured a 1.8 GHz microstrip hybrid ring on Rogers Kappa 438. VNA measurements at 1.805 GHz showed S11 of −25.1 dB and 179.4° phase balance.",
       "startDate": "2025-09-01",
       "url": "https://phucngvinuni.github.io/projects/6_project/"
     }

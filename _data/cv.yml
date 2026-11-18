@@ -21,8 +21,8 @@
       institution: VinUniversity, Ha Noi, Vietnam
       year: Oct. 2023 - Present
       description:
-        - "Cumulative GPA: 3.80 / 4.00 (Rank 1 in ECE Cohort 4)"
-        - "Honors: 2 times President's List (AY 23-25), Dean's List (5 Semesters), 100% Talent Scholarship (2023–2027)"
+        - "Cumulative GPA: 3.76 / 4.00 (Rank 1 in ECE Cohort 4)"
+        - "Honors: 100% Talent Scholarship (2023–2027), President's List (twice), and Dean's List (five semesters)"
         - Australia-Vietnam Strategic Technologies Scholarship
     - title: High School Diploma (Physics Major)
       institution: Bac Ninh High School for the Gifted, Bac Ninh, Vietnam
@@ -43,20 +43,20 @@
         - Selected as 1 of 40 students for a fully funded summer research internship; supervised by Prof. Chenshu Wu on privacy-preserving fall detection using low-resolution thermal (62×80 IRA) sensing.
         - Re-architected the real-time inference pipeline for NVIDIA Jetson Orin, raising throughput from 6.7 to 20.8 FPS and cutting display latency from 3 s to under 0.3 s, via a CNN feature cache (−80% encode calls), window/stride tuning, and AMP FP16.
         - Built a 45-session, 91,800-frame thermal + RGB + depth dataset with a zero-manual-annotation labelling pipeline (YOLOv8n-Pose on RGB, projected into thermal space and thermally gated).
-        - Benchmarked 6 detector versions at IoU@0.5, cutting false positives on empty frames from 40.7% to 1.5%; traced dominant error to preprocessing rather than model capacity (10× FPR reduction from one line).
+        - Benchmarked six detector versions at IoU@0.5. The false-positive rate on empty frames fell from 40.7% to 1.5%. Correcting the thermal clipping range alone reduced it from 34.3% to 3.6%.
     - title: Undergraduate Research Assistant
       institution: <a href="https://icclabo.github.io/icc/" target="_blank">Intelligence, Computing and Communication Lab (ICCL)</a>, VinUniversity & Trinity College Dublin
       year: Oct. 2023 - Present
       description:
-        - Supervised by Assist. Prof. Nguyen Van Dinh. Investigated Open RAN architecture, 5G networks, and Task-Oriented Semantic Communication.
-        - Developed multi-modality AI models for smart aquaculture (computer vision for fish tracking, underwater size estimation, image segmentation).
-        - Explored Diffusion Models for enhanced data generation and signal processing.
+        - Research on Wi-Fi sensing and task-oriented semantic communications with Prof. Van-Dinh Nguyen, focusing on cross-environment robustness, efficient CSI representations, and edge deployment.
+        - Led SemPose-Fi from model design through a split-inference deployment across two sites 24.6 km apart over a wide-area network.
+        - Developing GLiMPSE-Fi, a Wi-Fi pose estimator that retrieves annotated poses from a compressed gallery and refines them. It runs from CSI acquisition to pose inference at 10 Hz on a commodity OpenWrt router, with a median delay of about 97 ms.
         - Recipient of a $3,500 Student Research Grant to lead smart aquaculture research.
     - title: Project Intern (Top 20 Finalist, IoT Challenge)
       institution: FPT Software, Ha Noi, Vietnam
       year: May 2025 - Sep. 2025
       description:
-        - Deployed quantized LLMs (LLaMA/Mistral with GGUF) on Raspberry Pi to build a conversational assistant.
+        - Deployed a quantized Qwen2.5-0.5B model on Raspberry Pi for voice interaction.
         - Engineered a full-stack solution (Frontend/Backend) for real-time shopper tracking and route optimization via BLE localization.
     - title: Research Consultant
       institution: WorldQuant, Remote
