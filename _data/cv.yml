@@ -49,8 +49,6 @@
       year: Oct. 2023 - Present
       description:
         - Research on Wi-Fi sensing and task-oriented semantic communications with Prof. Van-Dinh Nguyen, focusing on cross-environment robustness, efficient CSI representations, and edge deployment.
-        - Led SemPose-Fi from model design through a split-inference deployment across two sites 24.6 km apart over a wide-area network.
-        - Developing GLiMPSE-Fi, a Wi-Fi pose estimator that retrieves annotated poses from a compressed gallery and refines them. It runs from CSI acquisition to pose inference at 10 Hz on a commodity OpenWrt router, with a median delay of about 97 ms.
         - Recipient of a $3,500 Student Research Grant to lead smart aquaculture research.
     - title: Project Intern (Top 20 Finalist, IoT Challenge)
       institution: FPT Software, Ha Noi, Vietnam

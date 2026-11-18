@@ -53,8 +53,6 @@
       "endDate": "",
       "summary": "Research on Wi-Fi sensing and task-oriented semantic communications with Prof. Van-Dinh Nguyen, focusing on cross-environment robustness, efficient CSI representations, and edge deployment.",
       "highlights": [
-        "Led SemPose-Fi from model design through a split-inference deployment across two sites 24.6 km apart over a wide-area network.",
-        "Developing GLiMPSE-Fi, a Wi-Fi pose estimator that retrieves annotated poses from a compressed gallery and refines them. It runs from CSI acquisition to pose inference at 10 Hz on a commodity OpenWrt router, with a median delay of about 97 ms.",
         "Lead student researcher on a VinUniversity-funded smart aquaculture project ($3,500)."
       ],
       "location": "Ha Noi, Vietnam"
@@ -194,24 +192,20 @@
   ],
   "publications": [
     {
-      "name": "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission",
-      "publisher": "IEEE INFOCOM 2027 (under review)"
-    },
-    {
       "name": "TinySense+: Entropy-Aware CSI Compression for Scalable and Adaptive Wi-Fi Sensing",
-      "publisher": "IEEE Transactions on Mobile Computing (under review)",
+      "publisher": "Preprint",
       "releaseDate": "2026-01-22",
       "url": "https://arxiv.org/abs/2601.15838",
       "summary": "Journal extension of TinySense (IEEE PerCom 2026). A VQ-GAN and causal Transformer compress CSI at adjustable rates for Wi-Fi pose estimation."
     },
     {
       "name": "AquaSC: Task-Oriented Semantic Communication for Efficient and Intelligent IoT Systems",
-      "publisher": "IEEE Transactions on Emerging Topics in Computational Intelligence (major revision)",
+      "publisher": "Major Revision",
       "summary": "Task-oriented transmission for underwater fish detection. A vision transformer and dual vector quantization allocate more of the bit budget to patches relevant to detection."
     },
     {
       "name": "FISHER: Gradient-Decoupled Hierarchical Multi-Task Learning for Fine-Grained Aquatic Species Recognition",
-      "publisher": "IEEE Transactions on Circuits and Systems for Video Technology (major revision)",
+      "publisher": "Major Revision",
       "releaseDate": "2026-07-09",
       "url": "https://arxiv.org/abs/2607.20523",
       "summary": "Gradient-decoupled multi-task learning for segmentation, trait identification, and fine-grained species recognition."
@@ -232,10 +226,10 @@
     },
     {
       "name": "From Monitoring to Action: A Comprehensive Survey of Autonomous Decision-Making in Smart Aquaculture Systems",
-      "publisher": "Computers and Electronics in Agriculture",
+      "publisher": "Major Revision",
       "releaseDate": "2026-04-01",
       "url": "https://doi.org/10.13140/RG.2.2.24130.95688",
-      "summary": "Major Revision. Comprehensive survey of autonomous decision-making for smart aquaculture."
+      "summary": "Comprehensive survey of autonomous decision-making for smart aquaculture."
     },
     {
       "name": "Energy-Aware Resource Allocation for Energy Harvesting Powered Wireless Sensor Nodes",
