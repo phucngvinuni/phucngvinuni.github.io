@@ -61,6 +61,28 @@ section {
   border-top: 1px solid var(--line);
 }
 
+.authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.6rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.authors a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 0.14em;
+}
+
+.authors span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .resources {
   display: flex;
   flex-wrap: wrap;
