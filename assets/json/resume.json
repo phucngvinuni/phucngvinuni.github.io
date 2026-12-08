@@ -192,6 +192,12 @@
   ],
   "publications": [
     {
+      "name": "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission",
+      "publisher": "IEEE INFOCOM 2027 (accepted)",
+      "url": "https://phucngvinuni.github.io/SemPose-Fi/",
+      "summary": "SemPose-Fi adapts Wi-Fi pose estimation to unseen environments using unlabeled CSI and transmits compact pose-related indices for server-side inference."
+    },
+    {
       "name": "TinySense+: Entropy-Aware CSI Compression for Scalable and Adaptive Wi-Fi Sensing",
       "publisher": "Preprint",
       "releaseDate": "2026-01-22",
