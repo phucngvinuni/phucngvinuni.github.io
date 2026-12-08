@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SemPose-Fi | IEEE INFOCOM 2027</title>
+  <meta name="description" content="SemPose-Fi adapts 3D Wi-Fi pose estimation to unseen environments using unlabeled CSI and transmits compact semantic codeword indices for server-side inference.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission">
+  <meta property="og:description" content="Label-free adaptation to unseen environments and compact semantic CSI transmission for 3D pose estimation. Accepted at IEEE INFOCOM 2027.">
+  <meta property="og:image" content="https://phucngvinuni.github.io/SemPose-Fi/images/overview.png">
+  <link rel="canonical" href="https://phucngvinuni.github.io/SemPose-Fi/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="venue">IEEE INFOCOM 2027 · Accepted</p>
+      <h1><span>SemPose-Fi</span><br>Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission</h1>
+      <ul class="resources" aria-label="Project resources">
+        <li><strong>Paper</strong> <small>Coming soon</small></li>
+        <li><strong>Code</strong> <small>Coming soon</small></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <figure class="teaser">
+      <img src="images/overview.png" alt="A model trained in known environments adapts to a new environment using unlabeled Wi-Fi CSI.">
+      <figcaption>SemPose-Fi adapts to unseen environments while keeping raw channel state information (CSI) on the edge device.</figcaption>
+    </figure>
+
+    <section aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Wi-Fi pose estimators often lose accuracy in new environments because wireless propagation depends on the site. SemPose-Fi separates transferable pose features from environment-specific propagation using two vector-quantized codebooks. The edge device transmits compact pose-related indices to the inference server and keeps the environment representation local. At a new site, Test-Time Vector-Quantization Co-Adaptation (TTVQ-A) updates the edge model and codebooks using unlabeled CSI while the server-side pose decoder stays frozen. On the MM-Fi benchmark, adaptation reduces Protocol 1 pose error from 354.0 to 266.4 mm. In a 24.6 km edge–server deployment, sending semantic indices instead of raw CSI reduces the measured payload by 212×.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">Method</h2>
+      <figure>
+        <img src="images/architecture.png" loading="lazy" alt="Three panels show dual-codebook training, unlabeled target-site adaptation, and edge-to-server inference.">
+        <figcaption>SemPose-Fi uses separate codebooks for pose semantics and environment information. TTVQ-A adapts the edge model with target-site CSI. During inference, the server reconstructs the 3D pose from the transmitted semantic indices.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Cross-environment results</h2>
+      <p>On MM-Fi, TTVQ-A improves pose accuracy across all three protocols with zero target-site pose labels.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>MM-Fi pose estimation. Mean ± standard deviation over three seeds.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Protocol</th>
+              <th scope="col">Source MPJPE (mm) ↓</th>
+              <th scope="col">Adapted MPJPE (mm) ↓</th>
+              <th scope="col">Adapted PCK@50 (%) ↑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">P1</th><td>354.0 ± 2.6</td><td><strong>266.4 ± 5.3</strong></td><td>76.5 ± 1.6</td></tr>
+            <tr><th scope="row">P2</th><td>347.0 ± 2.2</td><td><strong>294.4 ± 5.2</strong></td><td>62.9 ± 1.8</td></tr>
+            <tr><th scope="row">P3</th><td>342.0 ± 2.3</td><td><strong>269.9 ± 9.8</strong></td><td>73.1 ± 2.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="deployment">
+      <h2 id="deployment">Wide-area deployment</h2>
+      <p>Over a 24.6 km link, split inference ran at 10 frames per second and sent 193 bytes per frame, compared with 41,059 bytes for server-only inference. In a separate local-only configuration, pose inference reached 146 frames per second on a Raspberry Pi 4.</p>
+      <figure>
+        <img src="images/deployment.png" loading="lazy" alt="A Raspberry Pi 4 sends semantic CSI indices to a GPU inference server across a 24.6 km link.">
+        <figcaption>The wide-area test uses a Wi-Fi 6 access hop and a GPU workstation for server-side pose inference.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
