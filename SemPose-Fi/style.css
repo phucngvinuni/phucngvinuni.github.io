@@ -62,25 +62,29 @@ section {
 }
 
 .authors {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem 1rem;
+  max-width: 45rem;
   list-style: none;
-  margin: 1.5rem 0 0;
+  margin: 1.6rem auto 0;
   padding: 0;
 }
 
-.authors a {
-  color: var(--accent);
-  font-weight: 700;
-  text-underline-offset: 0.14em;
+.authors strong {
+  font-weight: 650;
 }
 
 .authors span {
   display: block;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+@media (max-width: 36rem) {
+  .authors {
+    grid-template-columns: 1fr;
+  }
 }
 
 .resources {
