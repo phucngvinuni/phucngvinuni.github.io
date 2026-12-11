@@ -1,0 +1,4 @@
+{% for metric in site.data.venues[include.venue].metrics %}
+  {% unless forloop.first %} · {% endunless %}
+  <a href="{{ metric.url | escape }}">{{ metric.label | escape }}</a>
+{% endfor %}

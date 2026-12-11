@@ -43,6 +43,11 @@ body {
   font-weight: 400;
 }
 
+.venue small a {
+  color: var(--accent);
+  text-underline-offset: 0.14em;
+}
+
 h1 {
   max-width: 58rem;
   margin: 0 auto;

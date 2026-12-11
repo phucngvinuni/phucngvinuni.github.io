@@ -176,6 +176,12 @@
       {{ entry.note | strip }}
     </div>
 
+    {% if site.data.venues[entry.abbr].metrics %}
+      <div class="periodical small">
+        {% include venue_metrics.liquid venue=entry.abbr %}
+      </div>
+    {% endif %}
+
     <!-- Links/Buttons -->
     <div class="links">
       {% if entry.award %}

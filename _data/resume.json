@@ -194,6 +194,7 @@
     {
       "name": "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission",
       "publisher": "IEEE INFOCOM 2027 (accepted, 16.8% acceptance rate (400 of 2,388 submissions))",
+      "venue": "IEEE INFOCOM",
       "url": "https://phucngvinuni.github.io/SemPose-Fi/",
       "summary": "SemPose-Fi adapts Wi-Fi pose estimation to unseen environments using unlabeled CSI and transmits compact pose-related indices for server-side inference."
     },
@@ -233,6 +234,7 @@
     {
       "name": "From Monitoring to Action: A Comprehensive Survey of Autonomous Decision-Making in Smart Aquaculture Systems",
       "publisher": "Computers and Electronics in Agriculture (accepted)",
+      "venue": "Comput. Electron. Agric.",
       "releaseDate": "2026-04-01",
       "url": "https://doi.org/10.13140/RG.2.2.24130.95688",
       "summary": "Comprehensive survey of autonomous decision-making for smart aquaculture."
@@ -240,6 +242,7 @@
     {
       "name": "Energy-Aware Resource Allocation for Energy Harvesting Powered Wireless Sensor Nodes",
       "publisher": "IEEE Communications Letters",
+      "venue": "IEEE Commun. Lett.",
       "releaseDate": "2025-03-01",
       "url": "https://ieeexplore.ieee.org/document/10841387",
       "summary": "Novel energy-aware resource allocation framework enabling asynchronous accumulate-then-transmit protocol for EH-powered WSNs."

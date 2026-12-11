@@ -1,8 +1,16 @@
 "IEEE INFOCOM":
   color: "#00629B"
+  metrics:
+    - label: "ICORE 2026 A*"
+      url: https://portal.core.edu.au/conf-ranks/2074/
+    - label: "CCF A"
+      url: https://www.ccf.org.cn/Academic_Evaluation/CN/
 
 "Comput. Electron. Agric.":
   color: "#00629B"
+  metrics:
+    - label: "2025 JIF 10.3 · JCR Q1"
+      url: https://dizin.docent.com.tr/tr/dergiler/01681699
 
 "IEEE RIVF":
   color: "#00629B"
@@ -10,6 +18,9 @@
 "IEEE Commun. Lett.":
   url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4234
   color: "#00629B"
+  metrics:
+    - label: "2025 JIF 4.5 · JCR Q2"
+      url: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf
 
 "IEEE ICCE":
   url: https://www.ieee-icce.org/
