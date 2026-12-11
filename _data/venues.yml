@@ -21,6 +21,8 @@
   metrics:
     - label: "2025 JIF 4.5 · JCR Q2"
       url: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf
+    - label: "2025 SCImago Q1"
+      url: "https://www.scimagojr.com/journalsearch.php?q=18896&tip=sid"
 
 "IEEE ICCE":
   url: https://www.ieee-icce.org/
