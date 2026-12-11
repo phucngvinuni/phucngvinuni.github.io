@@ -9,8 +9,10 @@
 "Comput. Electron. Agric.":
   color: "#00629B"
   metrics:
-    - label: "2025 JIF 10.3 · JCR Q1"
+    - label: "IF 10.3"
       url: https://dizin.docent.com.tr/tr/dergiler/01681699
+    - label: "SCImago Q1"
+      url: "https://www.scimagojr.com/journalsearch.php?q=30441&tip=sid"
 
 "IEEE RIVF":
   color: "#00629B"
