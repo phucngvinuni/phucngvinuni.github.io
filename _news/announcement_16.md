@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[SemPose-Fi](https://phucngvinuni.github.io/SemPose-Fi/) was accepted at **IEEE INFOCOM 2027**.
+[SemPose-Fi](https://phucngvinuni.github.io/SemPose-Fi/) was accepted at **IEEE INFOCOM 2027**, which accepted 400 of 2,388 submissions (16.8%).

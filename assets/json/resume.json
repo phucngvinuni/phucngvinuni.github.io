@@ -193,7 +193,7 @@
   "publications": [
     {
       "name": "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission",
-      "publisher": "IEEE INFOCOM 2027 (accepted)",
+      "publisher": "IEEE INFOCOM 2027 (accepted, 16.8% acceptance rate (400 of 2,388 submissions))",
       "url": "https://phucngvinuni.github.io/SemPose-Fi/",
       "summary": "SemPose-Fi adapts Wi-Fi pose estimation to unseen environments using unlabeled CSI and transmits compact pose-related indices for server-side inference."
     },
@@ -232,7 +232,7 @@
     },
     {
       "name": "From Monitoring to Action: A Comprehensive Survey of Autonomous Decision-Making in Smart Aquaculture Systems",
-      "publisher": "Major Revision",
+      "publisher": "Computers and Electronics in Agriculture (accepted)",
       "releaseDate": "2026-04-01",
       "url": "https://doi.org/10.13140/RG.2.2.24130.95688",
       "summary": "Comprehensive survey of autonomous decision-making for smart aquaculture."

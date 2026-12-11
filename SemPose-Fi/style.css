@@ -37,6 +37,12 @@ body {
   font-weight: 700;
 }
 
+.venue small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 h1 {
   max-width: 58rem;
   margin: 0 auto;
