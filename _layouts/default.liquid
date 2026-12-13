@@ -3,7 +3,7 @@
   {%- assign folio_subpage = true -%}
 {%- endif -%}
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang }}"{% if folio_subpage %} data-folio-theme="blueprint"{% endif %}>
   <!-- Head -->
   <head>
     {% if page.redirect %}
