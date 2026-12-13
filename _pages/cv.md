@@ -5,7 +5,7 @@ title: cv
 nav: true
 nav_order: 4
 cv_pdf: NguyenHongPhuc_CV.pdf
-description: "Curriculum Vitae of Nguyen Hong Phuc — BSc ECE student at VinUniversity."
+description: "Nguyen Hong Phuc’s academic CV, including research experience, publications and education at VinUniversity."
 toc:
   sidebar: left
 ---

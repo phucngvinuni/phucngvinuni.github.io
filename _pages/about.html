@@ -1,0 +1,318 @@
+---
+layout: none
+title: about
+permalink: /
+---
+<!doctype html>
+<html lang="en" data-theme="blueprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nguyen Hong Phuc studies Wi-Fi sensing, semantic communications, and efficient edge inference at VinUniversity.">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<title>Nguyen Hong Phuc | Wireless sensing research</title>
+<style>
+:root{--ink:#102a2a;--muted:#4c605b;--paper:#f7f7ef;--line:#d5dcd0;--accent:#145b48;--night:#102e2a;--mint:#d9ebbc;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.24em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ac5c11;outline-offset:5px}
+img,svg{max-width:100%;display:block}
+.shell{width:min(1120px,100% - 72px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:12px;transform:translateY(-160%);background:#fff;padding:10px;z-index:5}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}
+.top{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{color:var(--ink);text-decoration:none;font-weight:750}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+nav a{font-size:.9rem;text-decoration:none;color:var(--ink)} nav a:hover{text-decoration:underline}
+.kicker,.tag,.index,.meta{font:650 .74rem/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.kicker{color:var(--accent);margin:0 0 18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:52px;align-items:center;padding:66px 0 58px}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.04}
+h1{font:normal clamp(2.9rem,7.4vw,6.3rem)/.95 var(--serif);letter-spacing:-.067em;margin:0 0 16px;max-width:880px}
+.thesis{font:400 clamp(1.33rem,2.7vw,2.1rem)/1.2 var(--serif);letter-spacing:-.025em;margin:0 0 15px}
+.lead{max-width:62ch;color:var(--muted);margin-bottom:11px}.phd{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;background:var(--accent);color:#fff;text-decoration:none;font-weight:650;border-radius:4px}.btn:hover{background:#0c4636}
+figure{margin:0}.identity img{width:100%;height:245px;object-fit:cover;object-position:50% 38%;border:1px solid var(--line);border-radius:3px}.identity figcaption{margin-top:12px;color:var(--muted)}
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:var(--night);color:#fff;border-radius:7px;overflow:hidden}
+.feature-copy,.feature-visual{padding:clamp(22px,4vw,44px)}
+.feature .kicker,.feature a{color:var(--mint)}
+.feature h2{font:400 clamp(3.1rem,6vw,5.65rem)/.94 var(--serif);letter-spacing:-.07em;margin:0 0 13px}
+.feature .full-title{font-size:1.06rem;font-weight:600;max-width:39ch;margin-bottom:12px;line-height:1.38}
+.feature .desc,.feature .authors{color:#d7e4da}
+.feature .authors{font-size:.89rem}.feature .actions a{font-weight:650}
+.feature-visual{display:grid;align-content:center;overflow:hidden;border-left:1px solid #406054;background:radial-gradient(ellipse at 70% 22%,#244d43,transparent 67%)}
+.feature-visual svg{width:100%;height:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #49655a;margin:16px 0 0;padding-top:16px}
+.stats dt{color:var(--mint);font:400 clamp(1.55rem,3.2vw,2.6rem)/1 var(--serif);letter-spacing:-.04em}.stats dd{color:#d7e4da;margin:7px 0 0;font-size:.83rem;line-height:1.4}
+.section{margin-top:55px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.section-head .kicker{margin-bottom:7px}.section-head h2{font:400 clamp(2rem,5vw,3.3rem)/1 var(--serif);letter-spacing:-.045em;margin:0}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.projects article{padding:22px 19px;display:flex;flex-direction:column;min-width:0}.projects article + article{border-left:1px solid var(--line)}
+.tag{color:var(--accent)}.projects h3{font:400 1.63rem/1.05 var(--serif);letter-spacing:-.025em;margin:12px 0}
+.projects p{color:var(--muted);font-size:.94rem;margin-bottom:16px}.projects .actions{margin-top:auto;gap:8px 12px;font-size:.87rem}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin-bottom:65px}
+.rows{border-top:1px solid var(--line);list-style:none;padding:0;margin:0}
+.rows li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rows .meta{color:var(--muted);display:block;margin-bottom:5px}.rows a{color:var(--ink)}
+.rows p{margin:4px 0 0;color:var(--muted);font-size:.91rem}
+footer{border-top:1px solid var(--line);padding:25px 0;font-size:.88rem;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.foot .actions{gap:8px 18px}
+.preview{font-size:.74rem;color:var(--muted)}
+@media(max-width:800px){.shell{width:calc(100% - 42px)}.hero{grid-template-columns:1fr 160px;gap:25px;padding:48px 0}.identity img{height:180px}.feature-visual{padding:22px}.lower{gap:28px}}
+@media(max-width:570px){.shell{width:calc(100% - 32px)}.top{display:block;padding:12px 0}.brand{display:inline-block;margin-bottom:6px}nav{gap:4px 14px}nav a{display:inline-flex;align-items:center;min-height:44px}.hero{display:block;position:relative;padding:35px 0 29px}.hero h1{padding-right:84px}.identity{position:absolute;right:0;top:72px;width:70px}.identity img{height:78px}.identity figcaption{display:none}.feature{grid-template-columns:1fr}.feature-visual{border-left:0;border-top:1px solid #406054}.feature-visual svg{max-height:170px}.projects,.lower{grid-template-columns:1fr}.projects article + article{border-left:0;border-top:1px solid var(--line)}.section{margin-top:38px}.lower{gap:0;margin-bottom:36px}.section-head{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{color-scheme:dark;--ink:#edf6ff;--muted:#9aafc9;--paper:#070f1e;--line:#263750;--accent:#71e8ff;--night:#0a172c;--mint:#a5f5ff;--serif:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse 65% 590px at 79% 4%,#102747 0%,transparent 85%),var(--paper)}
+header{background:#080f1ebe}.brand{display:inline-flex;align-items:center;gap:12px;letter-spacing:.005em}.brand::before{content:"";height:12px;width:12px;border:1px solid #77e9ff;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 18px #64e7ff8a}
+a:hover{color:#b9f7ff}.btn{background:#79e9ff;color:#061422;box-shadow:0 5px 24px #71e8ff24;border-radius:6px}.btn:hover{background:#b9f7ff;color:#061422}
+:focus-visible{outline-color:#fbc58a}.skip{color:#0a2130}
+.hero{position:relative;isolation:isolate;padding-top:54px;padding-bottom:49px}
+.hero::before{content:"";position:absolute;inset:0 -20px;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,#87c6ff0e 1px,transparent 1px),linear-gradient(#87c6ff0e 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 77% 36%, #000 9%,transparent 68%)}
+.hero .kicker{display:inline-flex;align-items:center;gap:9px;letter-spacing:.10em}.hero .kicker::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#82ecff;box-shadow:0 0 15px #82ecff}
+h1{font-weight:780;letter-spacing:-.082em;font-size:clamp(2.85rem,6.2vw,5.8rem);background:linear-gradient(105deg,#f7fbff 7%,#c1e6ff 70%,#8cecff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.thesis{font-weight:600;letter-spacing:-.046em;max-width:30ch;margin-bottom:13px}.lead{max-width:59ch}
+.identity{position:relative}.identity img{border-color:#527090;border-radius:10px;filter:saturate(.62) contrast(1.03)}
+.identity::after{content:"";position:absolute;inset:-8px -8px 35px;pointer-events:none;border:1px solid #71e8ff60;border-radius:12px;mask-image:linear-gradient(135deg,#000,transparent 37%,transparent 63%,#000)}
+.identity figcaption{color:#9bb5d2}
+.feature{border:1px solid #334d6a;background:linear-gradient(130deg,#111f36 0%,#0c182a 62%,#0b1426 100%);border-radius:14px}
+.feature h2{font-weight:760;letter-spacing:-.075em}.feature .desc,.feature .authors,.stats dd{color:#a8bbd3}
+.feature-visual{border-left-color:#334660;background:radial-gradient(ellipse at 42% 25%,#153651,transparent 68%),repeating-linear-gradient(0deg,transparent 0 25px,#83a4c110 26px 27px)}
+.feature-visual .viz-label{margin:0;display:flex;justify-content:space-between;align-items:center;color:#a8c2e3;font:600 .71rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.viz-label span+span{color:#79e9ff}.stats{border-color:#3b506b}
+.stats dt{font-weight:720;letter-spacing:-.055em;font-size:clamp(1.45rem,2.4vw,2.03rem);white-space:nowrap}.stats dd{font-size:.84rem}
+.section-head h2{font-weight:695;letter-spacing:-.061em}.projects{border:0;gap:12px}.projects article{background:#0b172b;border:1px solid #293b57;border-radius:10px;transition:transform .2s ease,border-color .2s ease,background .2s ease}.projects article + article{border-left:1px solid #293b57}.projects article:hover,.projects article:focus-within{transform:translateY(-3px);border-color:#558eae;background:#0f203a}
+.projects h3{font-weight:680;letter-spacing:-.045em}
+.motion-control{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:2px 9px;border:1px solid #435d7a;border-radius:6px;color:#bcd4ed;background:#0b182d;font:600 .73rem/1.2 var(--mono);cursor:pointer}
+.motion-control::before{content:"";width:6px;height:6px;border-radius:50%;background:#83eaff}.motion-control[aria-pressed=true]::before{background:#a2adbc}
+.motion-control[hidden]{display:none}
+.motion-packet{fill:#a8faff;filter:drop-shadow(0 0 5px #62dcff);animation:packet-flow 2.7s ease-in-out infinite}
+.motion-packet.second{animation-delay:1.35s}.motion-ring{fill:none;stroke:#83eaff;stroke-width:1.4;transform-origin:54px 79px;animation:ring-wave 2.7s ease-out infinite}
+@keyframes packet-flow{0%,17%{opacity:0;transform:translateX(0)}26%{opacity:1}74%{opacity:1}86%,100%{opacity:0;transform:translateX(48px)}}
+@keyframes ring-wave{0%{opacity:0;transform:scale(.55)}20%{opacity:.7}74%,100%{opacity:0;transform:scale(1.7)}}
+html[data-motion="off"] .motion-packet,html[data-motion="off"] .motion-ring{animation:none;opacity:0}
+html[data-motion="off"]{scroll-behavior:auto}
+html[data-motion="off"] .projects article{transition:none;transform:none}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .motion-packet,html:not([data-motion="on"]) .motion-ring{animation:none;opacity:0}.projects article{transition:none}.projects article:hover,.projects article:focus-within{transform:none}}
+@media(max-width:800px){.hero::before{inset:0}.stats dt{font-size:1.55rem}}
+@media(max-width:570px){.hero{padding-top:33px;padding-bottom:29px}.hero h1{letter-spacing:-.076em}.identity{position:absolute;top:72px}.identity img{border-radius:5px}.identity::after{inset:-5px;border-radius:8px}.feature-visual{border-left:0;border-top-color:#334660}.projects article + article{border-top:1px solid #293b57}.motion-control{min-height:40px}.stats dt{font-size:1.5rem}}
+
+
+.theme-picker{display:flex;flex-wrap:wrap;gap:3px;align-items:center;border:1px solid var(--line);padding:3px;border-radius:30px}
+.theme-picker[hidden]{display:none}
+.theme-picker button{color:var(--muted);background:transparent;border:0;border-radius:25px;padding:7px 10px;min-height:34px;font:620 .74rem/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.theme-picker button[aria-pressed=true]{background:var(--theme-chip,#213e61);color:var(--ink)}
+.theme-picker button:hover{color:var(--ink)}
+.top{gap:12px}.top nav{margin-left:auto}
+.affiliations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:9px 0;margin:0 0 32px;border-block:1px solid var(--line)}
+.affiliation{display:flex;align-items:center;gap:11px;min-width:0;padding:7px;text-decoration:none;color:var(--ink);border-radius:7px}
+.affiliation:hover{background:var(--theme-chip,#213e61);color:var(--ink)}
+.affiliation strong{display:block;font-weight:680;font-size:.9rem;line-height:1.3}
+.affiliation small{display:block;color:var(--muted);font-size:.73rem;line-height:1.3;margin-top:3px}
+.aff-mark{display:grid;place-items:center;flex:0 0 104px;min-width:0;height:46px;border-radius:5px;background:#fff;color:#16304b;font:750 .8rem/1 var(--mono);text-align:center;overflow:hidden;padding:5px 8px}
+.aff-mark:has(img+img){grid-template-columns:23px minmax(0,1fr);gap:5px}.aff-mark img{width:100%;height:100%;max-height:36px;object-fit:contain}
+.scope{margin:0 0 28px}.scope .section-head h2{font-size:clamp(1.65rem,3vw,2.45rem)}
+.scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scopes article{border-left:2px solid var(--accent);background:var(--scope-bg,#0c182b);padding:13px 14px 14px;border-radius:0 6px 6px 0}
+.scopes h3{font-size:1.07rem;letter-spacing:-.025em;margin:0 0 8px}
+.scopes p{font-size:.87rem;color:var(--muted);margin:0 0 8px}
+.scopes a,.scopes .tag{font-size:.79rem}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-theme="blueprint"]{color-scheme:light;--ink:#15305a;--muted:#435574;--paper:#f6f9fd;--line:#c5d3e6;--accent:#0957ac;--mint:#0957ac;--night:#e9f1fc;--theme-chip:#d9e9ff;--scope-bg:#eaf2fd}
+html[data-theme="blueprint"] body{background:radial-gradient(ellipse 62% 540px at 81% 9%,#dae8fa,transparent 86%),var(--paper)}
+html[data-theme="blueprint"] header{background:#f7faff}
+html[data-theme="blueprint"] .brand::before{border-color:#1458a8;box-shadow:none;border-radius:0}
+html[data-theme="blueprint"] .hero::before{background-image:linear-gradient(90deg,#3d6dab22 1px,transparent 1px),linear-gradient(#3d6dab22 1px,transparent 1px);mask-image:linear-gradient(90deg,transparent 38%,#000)}
+html[data-theme="blueprint"] h1{background:none;color:#133b72;letter-spacing:-.079em}
+html[data-theme="blueprint"] a:hover{color:#093b76}
+html[data-theme="blueprint"] .btn{background:#1355a5;color:white;box-shadow:none}
+html[data-theme="blueprint"] .btn:hover{background:#0c3d7e;color:white}
+html[data-theme="blueprint"] .hero .kicker::before{background:#0957ac;box-shadow:none}
+html[data-theme="blueprint"] .identity img{filter:none;border-radius:2px;border-color:#adc2df}
+html[data-theme="blueprint"] .identity::after{border-radius:3px;border-color:#5c83b3a0}
+html[data-theme="blueprint"] .identity figcaption,html[data-theme="blueprint"] .feature .desc,html[data-theme="blueprint"] .feature .authors,html[data-theme="blueprint"] .stats dd{color:var(--muted)}
+html[data-theme="blueprint"] .feature{background:#f8fbff;color:var(--ink);border-color:#98b1cf;border-radius:3px}
+html[data-theme="blueprint"] .feature-visual{background-color:#e7f0fd;background-image:repeating-linear-gradient(0deg,transparent 0 25px,#6e96c129 26px 27px);border-color:#b4c9e7}
+html[data-theme="blueprint"] .viz-label,html[data-theme="blueprint"] .viz-label span+span{color:#315d90}
+html[data-theme="blueprint"] .stats{border-color:#a9bfe0}
+html[data-theme="blueprint"] .feature svg{filter:brightness(.53) saturate(2.6)}
+html[data-theme="blueprint"] .motion-control{background:#f8fbff;border-color:#9bb6d5;color:#19457c}
+html[data-theme="blueprint"] .aff-mark{border:1px solid #bacde4}
+html[data-theme="blueprint"] .projects article{background:#fbfdff;border-color:#c3d5ed;border-radius:3px}
+html[data-theme="blueprint"] .projects article:hover{background:#edf5ff;border-color:#6799d0}
+html[data-theme="quantum"]{--ink:#f5efff;--muted:#bdabc9;--paper:#130f22;--line:#46354f;--accent:#e6a9ff;--mint:#e9c2ff;--night:#211735;--theme-chip:#45305b;--scope-bg:#21172d}
+html[data-theme="quantum"] body{background:radial-gradient(ellipse 60% 580px at 82% 9%,#392350,transparent 87%),var(--paper)}
+html[data-theme="quantum"] header{background:#171022e8}
+html[data-theme="quantum"] .hero::before{background-image:radial-gradient(circle,#f3c4ff4d 1px,transparent 1.5px);background-size:23px 23px}
+html[data-theme="quantum"] h1{background-image:linear-gradient(105deg,#fff4ff 20%,#e5b8ff 85%);letter-spacing:-.074em}
+html[data-theme="quantum"] .brand::before{border-color:#eba9ff;box-shadow:0 0 15px #d990ef80;border-radius:50%}
+html[data-theme="quantum"] .hero .kicker::before{background:#eba9ff;box-shadow:0 0 12px #eba9ff}
+html[data-theme="quantum"] .btn{background:#e6b7fa;color:#21102d;box-shadow:0 8px 28px #c476dc33}
+html[data-theme="quantum"] .btn:hover{background:#f5d7ff;color:#21102d}
+html[data-theme="quantum"] a:hover{color:#ffe1ff}
+html[data-theme="quantum"] .identity{border-radius:12px}
+html[data-theme="quantum"] .identity img{border-color:#93729f;border-radius:14px}
+html[data-theme="quantum"] .identity::after{border-color:#d590ea;border-radius:16px}
+html[data-theme="quantum"] .identity figcaption,html[data-theme="quantum"] .feature .desc,html[data-theme="quantum"] .feature .authors,html[data-theme="quantum"] .stats dd{color:var(--muted)}
+html[data-theme="quantum"] .feature{background:linear-gradient(138deg,#2b1d3d,#1a132b 65%);border-color:#82519c;border-radius:20px}
+html[data-theme="quantum"] .feature-visual{background:radial-gradient(ellipse at 40% 20%,#532963,transparent 74%);border-color:#604171}
+html[data-theme="quantum"] .feature svg{filter:hue-rotate(94deg)}
+html[data-theme="quantum"] .viz-label,html[data-theme="quantum"] .viz-label span+span{color:#ddbee9}
+html[data-theme="quantum"] .motion-control{color:#edcffb;background:#301d42;border-color:#80628e}
+html[data-theme="quantum"] .motion-control::before{background:#f3b9ff}
+html[data-theme="quantum"] .stats{border-color:#69497d}
+html[data-theme="quantum"] .projects article{background:#231832;border-color:#4e365f;border-radius:15px}
+html[data-theme="quantum"] .projects article:hover{background:#38224a;border-color:#a273bc}
+@media(max-width:920px){.top{flex-wrap:wrap}.aff-mark{flex-basis:86px}}
+@media(max-width:630px){.top{display:flex;justify-content:flex-start;padding-block:10px}.top nav{order:2;margin-left:0;width:100%;gap:4px 17px}.top .theme-picker{margin-left:auto}.theme-picker button{min-height:36px;padding-inline:8px}.affiliations,.scopes{grid-template-columns:1fr}.affiliation{padding-block:3px}.affiliations{margin-bottom:23px}.aff-mark{flex-basis:100px}.scope{margin-bottom:22px}}
+@media(max-width:435px){.top .theme-picker{margin-left:0}.top nav{order:1}.top .theme-picker{order:2}.top nav a{min-height:33px}.projects{grid-template-columns:1fr}.hero{padding-top:25px}.hero .kicker{margin-bottom:15px}.identity{top:100px}}
+
+.hero-float-layer{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-float-layer span{position:absolute;display:block;color:var(--accent);border:1px solid currentColor;opacity:.3;pointer-events:none;animation:hero-drift 7s ease-in-out infinite}
+.hero-float-layer .orbit-a{width:146px;height:146px;right:13px;top:54px;border-radius:50%;animation-delay:-2s}
+.hero-float-layer .orbit-b{width:25px;height:25px;right:252px;top:85px;border-radius:5px;rotate:24deg;animation-delay:-4s}
+.hero-float-layer .orbit-c{width:10px;height:10px;right:28px;bottom:57px;border-radius:50%;background:currentColor;animation-delay:-1s}
+.hero-float-layer .orbit-d{width:53px;height:53px;right:216px;bottom:42px;border-radius:50%;border-style:dashed;animation-delay:-3s}
+@keyframes hero-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+html[data-motion="off"] .hero-float-layer span{animation:none}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .hero-float-layer span{animation:none}}
+@media(max-width:620px){.hero-float-layer .orbit-a{width:88px;height:88px;right:0;top:89px}.hero-float-layer .orbit-b,.hero-float-layer .orbit-d{display:none}}
+@media print{.hero-float-layer{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell top">
+  <a class="brand" href="#content">Nguyen Hong Phuc</a>
+  <nav aria-label="Main navigation"><a href="#interests">Research</a><a href="{{ '/publications/' | relative_url }}">Publications</a><a href="{{ '/projects/' | relative_url }}">Projects</a><a href="{{ '/cv/' | relative_url }}">CV</a><a href="{{ '/news/' | relative_url }}">News</a></nav>
+<div class="theme-picker" role="group" aria-label="Color theme" hidden>
+ <button type="button" data-set-theme="signal" aria-pressed="false">Signal Lab</button>
+ <button type="button" data-set-theme="blueprint" aria-pressed="true">Blueprint</button>
+ <button type="button" data-set-theme="quantum" aria-pressed="false">Quantum</button>
+</div>
+</div></header>
+<main id="content" class="shell">
+<section class="hero" aria-labelledby="name">
+<div class="hero-float-layer" aria-hidden="true"><span class="orbit-a"></span><span class="orbit-b"></span><span class="orbit-c"></span><span class="orbit-d"></span></div>
+  <div>
+    <p class="kicker">Communications / intelligent sensing / edge AI</p>
+    <h1 id="name">Nguyen Hong Phuc</h1>
+    <p class="thesis">Reliable inference when bandwidth and compute are limited.</p>
+    <p class="lead">I’m a final-year Electrical Engineering undergraduate at VinUniversity. I study what signals to measure, what information to transmit, and how to make inference reliable on small devices. I’m also exploring quantum communications.</p>
+    <p class="phd">Seeking a funded PhD position for Fall 2027.</p>
+    <div class="actions"><a class="btn" href="{{ '/assets/pdf/NguyenHongPhuc_CV.pdf' | relative_url }}">Download CV</a><a href="mailto:23phuc.nh@vinuni.edu.vn">Email</a><a href="https://scholar.google.com/citations?user=cxER9pEAAAAJ">Google Scholar</a><a href="https://github.com/phucngvinuni">GitHub</a></div>
+  </div>
+  <figure class="identity"><img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Nguyen Hong Phuc" width="230" height="245"><figcaption class="meta">VinUniversity · Hanoi, Vietnam</figcaption></figure>
+</section>
+<section class="affiliations" aria-label="Education and research affiliations">
+ <a class="affiliation" href="https://vinuni.edu.vn/"><span class="aff-mark">VU</span><span><strong>VinUniversity</strong><small>Electrical Engineering undergraduate</small></span></a>
+ <a class="affiliation" href="https://aiot.hku.hk/"><span class="aff-mark">HKU</span><span><strong>HKU AIoT Lab</strong><small>Research intern · Summer 2026</small></span></a>
+ <a class="affiliation" href="https://icclabo.github.io/icc/"><span class="aff-mark">ICC</span><span><strong>ICC Lab</strong><small>Undergraduate research assistant</small></span></a>
+</section>
+<section class="section scope" id="interests" aria-labelledby="interests-title">
+ <div class="section-head"><div><p class="kicker">Research directions</p><h2 id="interests-title">What I work on</h2></div></div>
+ <div class="scopes">
+  <article><h3>Communications</h3><p>Semantic and task-oriented transmission, efficient compression, and resource allocation for wireless networks.</p><a href="https://doi.org/10.1109/LCOMM.2025.3529729">Wireless resource allocation paper</a> <span aria-hidden="true">·</span> <a href="https://phucngvinuni.github.io/projects/4_project/">Optical JSCC project</a></article>
+  <article><h3>Sensing &amp; edge AI</h3><p>Wireless and thermal sensing beyond controlled settings, with real-time inference on small devices.</p><a href="#work">Selected systems</a></article>
+  <article><h3>Quantum communications</h3><p>An emerging direction in quantum information and communications. Finalist in the 2025 Quantum Global Industry Challenge.</p><a href="https://phucngvinuni.github.io/cv/">Quantum experience</a></article>
+ </div>
+</section>
+<section class="feature" aria-labelledby="sempose">
+ <div class="feature-copy">
+  <p class="kicker">Featured research · IEEE INFOCOM 2027 · Accepted · First author</p>
+  <h2 id="sempose">SemPose-Fi</h2>
+  <p class="full-title">Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission</p>
+  <p class="desc">We adapt to a new room using unlabeled Wi-Fi measurements. The edge device sends compact codes rather than raw channel measurements, and a server estimates 3D pose.</p>
+  <p class="authors"><strong>Phuc Hong Nguyen</strong>, Toan Gian, Van-Dinh Nguyen</p>
+  <div class="actions"><a href="{{ '/SemPose-Fi/' | relative_url }}">Project page ↗</a><a href="https://github.com/phucngvinuni/SemPose-Fi">Code ↗</a></div>
+ </div>
+ <div class="feature-visual">
+  <p class="viz-label"><span>Signal path · Illustration</span><button id="motion-control" class="motion-control" type="button" aria-pressed="false" hidden>Pause motion</button></p>
+  <svg viewBox="0 0 400 170" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+   <title id="diagram-title">SemPose-Fi system concept</title><desc id="diagram-desc">An edge device turns a Wi-Fi signal into compact codes. A server estimates a pose from those codes.</desc>
+   <g fill="none" stroke="#9cefff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+    <path d="M27 77c18-26 35-26 53 0m-43 0c12-15 21-15 33 0m-22 0c5-5 8-5 13 0"/>
+    <path d="M55 82v21m-14 0h28"/>
+    <path d="M98 81h55m-8-6 8 6-8 6M246 81h55m-8-6 8 6-8 6" stroke="#6496c0"/>
+    <rect x="172" y="64" width="15" height="34" rx="2"/><rect x="192" y="64" width="15" height="34" rx="2" fill="#9cefff"/><rect x="212" y="64" width="15" height="34" rx="2"/>
+    <circle cx="348" cy="56" r="8"/><path d="M348 65v23l-14 24m14-24 15 24m-15-39-18 11m18-11 18 10"/>
+   </g>
+   <g aria-hidden="true"><circle class="motion-ring" cx="54" cy="79" r="20"/><circle class="motion-packet" cx="101" cy="81" r="3.8"/><circle class="motion-packet second" cx="247" cy="81" r="3.8"/></g>
+   <g fill="#ccdef5" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle"><text x="54" y="141">Wi-Fi CSI</text><text x="200" y="141">Semantic codes</text><text x="348" y="141">Pose estimate</text></g>
+  </svg>
+  <dl class="stats"><div><dt>193 B/frame</dt><dd>Measured payload, compared with 41 KB of raw CSI per frame</dd></div><div><dt>146 fps</dt><dd>Local inference on Raspberry Pi 4, separate from the WAN demo</dd></div></dl>
+ </div>
+</section>
+<section class="section" id="work" aria-labelledby="work-title">
+ <div class="section-head"><div><p class="kicker">01 / Projects</p><h2 id="work-title">Selected research</h2></div><a href="{{ '/publications/' | relative_url }}">Full publication list ↗</a></div>
+ <div class="projects">
+  <article><span class="tag">Semantic communications · ICCE 2026</span><h3>ChronoSC</h3><p>Task-oriented semantic communication that encodes temporal information into color.</p><div class="actions"><a href="https://doi.org/10.1109/ICCE70609.2026.11658494">IEEE proceedings</a></div></article>
+  <article><span class="tag">Wireless systems</span><h3>TinySense+</h3><p>Entropy-aware compression and prefix-conditioned inference for Wi-Fi sensing under changing link budgets.</p><div class="actions"><a href="https://arxiv.org/abs/2601.15838">Preprint ↗</a><a href="https://github.com/phucngvinuni/TinySensePlus">Code ↗</a></div></article>
+  <article><span class="tag">Cross-room sensing</span><h3>C-MambaPose</h3><p>Models residual CSI phase relationships for Wi-Fi pose estimation across environments.</p><div class="actions"><a href="https://arxiv.org/abs/2606.13700">Preprint ↗</a><a href="https://github.com/phucngvinuni/cmampose">Code ↗</a></div></article>
+  <article><span class="tag">Edge deployment · HKU</span><h3>Thermal fall detection</h3><p>Rebuilt the low-resolution thermal inference pipeline for Jetson Orin, improving reported throughput from 6.7 to 20.8 fps.</p><div class="actions"><a href="{{ '/projects/7_project/' | relative_url }}">Project ↗</a><a href="{{ '/assets/pdf/Thermal_Fall_Detection_Report.pdf' | relative_url }}">Report ↗</a></div></article>
+ </div>
+</section>
+<div class="lower">
+ <section class="section" aria-labelledby="experience-title"><div class="section-head"><div><p class="kicker">02 / Experience</p><h2 id="experience-title">Where I work</h2></div></div>
+  <ul class="rows"><li><span class="meta">Undergraduate research assistant</span><a href="https://icclabo.github.io/icc/">Intelligence, Computing and Communication Lab</a><p>Wi-Fi pose estimation and task-oriented semantic communications.</p></li>
+  <li><span class="meta">Research internship · Summer 2026</span><a href="https://aiot.hku.hk/">HKU AIoT Lab</a><p>Privacy-preserving fall detection and edge inference.</p></li>
+  <li><span class="meta">Capstone · VinUniversity</span><a href="{{ '/projects/8_project/' | relative_url }}">Multi-room Wi-Fi CSI testbed</a><p>Measuring how pose estimators behave when the room changes.</p></li></ul>
+ </section>
+ <section class="section" aria-labelledby="news-title"><div class="section-head"><div><p class="kicker">03 / Updates</p><h2 id="news-title">Recent news</h2></div><a href="{{ '/news/' | relative_url }}">All news ↗</a></div>
+  <ul class="rows"><li><span class="meta">December 2026</span><a href="{{ '/SemPose-Fi/' | relative_url }}">SemPose-Fi accepted to IEEE INFOCOM 2027.</a></li>
+  <li><span class="meta">October 2026</span><a href="https://arxiv.org/abs/2606.13700">C-MambaPose accepted to IEEE RIVF 2026.</a></li>
+  <li><span class="meta">October 2026</span><a href="https://arxiv.org/abs/2601.15838">Released the TinySense+ preprint.</a></li></ul>
+ </section>
+</div>
+</main>
+<footer><div class="shell foot"><span>Nguyen Hong Phuc · Hanoi, Vietnam</span><div class="actions"><a href="mailto:23phuc.nh@vinuni.edu.vn">Contact</a><a href="https://github.com/phucngvinuni">GitHub</a></div></div></footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var control = document.getElementById('motion-control');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var choice = null;
+  try { choice = localStorage.getItem('phuc-portfolio-motion-v2'); } catch (err) {}
+  function render() {
+    var paused = choice === 'off' || (choice !== 'on' && reduced.matches);
+    root.setAttribute('data-motion', paused ? 'off' : 'on');
+    control.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    control.textContent = paused ? 'Play motion' : 'Pause motion';
+  }
+  control.addEventListener('click', function () {
+    choice = root.getAttribute('data-motion') === 'off' ? 'on' : 'off';
+    try { localStorage.setItem('phuc-portfolio-motion-v2', choice); } catch (err) {}
+    render();
+  });
+  if (reduced.addEventListener) reduced.addEventListener('change', render);
+  control.hidden = false;
+  render();
+}());
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var panel = document.querySelector('.theme-picker');
+  var buttons = panel.querySelectorAll('[data-set-theme]');
+  function setTheme(name) {
+    if (['signal', 'blueprint', 'quantum'].indexOf(name) < 0) name = 'blueprint';
+    root.setAttribute('data-theme', name);
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-theme') === name ? 'true' : 'false');
+    });
+    try { localStorage.setItem('phuc-portfolio-theme-v3', name); } catch (err) {}
+  }
+  Array.prototype.forEach.call(buttons, function (button) {
+    button.addEventListener('click', function () { setTheme(button.getAttribute('data-set-theme')); });
+  });
+  var choice = null;
+  try { choice = localStorage.getItem('phuc-portfolio-theme-v3'); } catch (err) {}
+  setTheme(choice);
+  panel.hidden = false;
+}());
+</script>
+</body>
+</html>
