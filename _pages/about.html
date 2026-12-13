@@ -101,19 +101,12 @@ html[data-motion="off"] .projects article{transition:none;transform:none}
 @media(max-width:570px){.hero{padding-top:33px;padding-bottom:29px}.hero h1{letter-spacing:-.076em}.identity{position:absolute;top:72px}.identity img{border-radius:5px}.identity::after{inset:-5px;border-radius:8px}.feature-visual{border-left:0;border-top-color:#334660}.projects article + article{border-top:1px solid #293b57}.motion-control{min-height:40px}.stats dt{font-size:1.5rem}}
 
 
-.theme-picker{display:flex;flex-wrap:wrap;gap:3px;align-items:center;border:1px solid var(--line);padding:3px;border-radius:30px}
-.theme-picker[hidden]{display:none}
-.theme-picker button{color:var(--muted);background:transparent;border:0;border-radius:25px;padding:7px 10px;min-height:34px;font:620 .74rem/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.theme-picker button[aria-pressed=true]{background:var(--theme-chip,#213e61);color:var(--ink)}
-.theme-picker button:hover{color:var(--ink)}
 .top{gap:12px}.top nav{margin-left:auto}
 .affiliations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:9px 0;margin:0 0 32px;border-block:1px solid var(--line)}
 .affiliation{display:flex;align-items:center;gap:11px;min-width:0;padding:7px;text-decoration:none;color:var(--ink);border-radius:7px}
 .affiliation:hover{background:var(--theme-chip,#213e61);color:var(--ink)}
 .affiliation strong{display:block;font-weight:680;font-size:.9rem;line-height:1.3}
 .affiliation small{display:block;color:var(--muted);font-size:.73rem;line-height:1.3;margin-top:3px}
-.aff-mark{display:grid;place-items:center;flex:0 0 104px;min-width:0;height:46px;border-radius:5px;background:#fff;color:#16304b;font:750 .8rem/1 var(--mono);text-align:center;overflow:hidden;padding:5px 8px}
-.aff-mark:has(img+img){grid-template-columns:23px minmax(0,1fr);gap:5px}.aff-mark img{width:100%;height:100%;max-height:36px;object-fit:contain}
 .scope{margin:0 0 28px}.scope .section-head h2{font-size:clamp(1.65rem,3vw,2.45rem)}
 .scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .scopes article{border-left:2px solid var(--accent);background:var(--scope-bg,#0c182b);padding:13px 14px 14px;border-radius:0 6px 6px 0}
@@ -140,35 +133,13 @@ html[data-theme="blueprint"] .viz-label,html[data-theme="blueprint"] .viz-label 
 html[data-theme="blueprint"] .stats{border-color:#a9bfe0}
 html[data-theme="blueprint"] .feature svg{filter:brightness(.53) saturate(2.6)}
 html[data-theme="blueprint"] .motion-control{background:#f8fbff;border-color:#9bb6d5;color:#19457c}
-html[data-theme="blueprint"] .aff-mark{border:1px solid #bacde4}
+.aff-mark{display:grid;place-items:center;flex:0 0 48px;height:48px;border:1px solid #bacde4;border-radius:6px;background:#e7f1ff;color:#18529b}
+.aff-mark svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme="blueprint"] .projects article{background:#fbfdff;border-color:#c3d5ed;border-radius:3px}
 html[data-theme="blueprint"] .projects article:hover{background:#edf5ff;border-color:#6799d0}
-html[data-theme="quantum"]{--ink:#f5efff;--muted:#bdabc9;--paper:#130f22;--line:#46354f;--accent:#e6a9ff;--mint:#e9c2ff;--night:#211735;--theme-chip:#45305b;--scope-bg:#21172d}
-html[data-theme="quantum"] body{background:radial-gradient(ellipse 60% 580px at 82% 9%,#392350,transparent 87%),var(--paper)}
-html[data-theme="quantum"] header{background:#171022e8}
-html[data-theme="quantum"] .hero::before{background-image:radial-gradient(circle,#f3c4ff4d 1px,transparent 1.5px);background-size:23px 23px}
-html[data-theme="quantum"] h1{background-image:linear-gradient(105deg,#fff4ff 20%,#e5b8ff 85%);letter-spacing:-.074em}
-html[data-theme="quantum"] .brand::before{border-color:#eba9ff;box-shadow:0 0 15px #d990ef80;border-radius:50%}
-html[data-theme="quantum"] .hero .kicker::before{background:#eba9ff;box-shadow:0 0 12px #eba9ff}
-html[data-theme="quantum"] .btn{background:#e6b7fa;color:#21102d;box-shadow:0 8px 28px #c476dc33}
-html[data-theme="quantum"] .btn:hover{background:#f5d7ff;color:#21102d}
-html[data-theme="quantum"] a:hover{color:#ffe1ff}
-html[data-theme="quantum"] .identity{border-radius:12px}
-html[data-theme="quantum"] .identity img{border-color:#93729f;border-radius:14px}
-html[data-theme="quantum"] .identity::after{border-color:#d590ea;border-radius:16px}
-html[data-theme="quantum"] .identity figcaption,html[data-theme="quantum"] .feature .desc,html[data-theme="quantum"] .feature .authors,html[data-theme="quantum"] .stats dd{color:var(--muted)}
-html[data-theme="quantum"] .feature{background:linear-gradient(138deg,#2b1d3d,#1a132b 65%);border-color:#82519c;border-radius:20px}
-html[data-theme="quantum"] .feature-visual{background:radial-gradient(ellipse at 40% 20%,#532963,transparent 74%);border-color:#604171}
-html[data-theme="quantum"] .feature svg{filter:hue-rotate(94deg)}
-html[data-theme="quantum"] .viz-label,html[data-theme="quantum"] .viz-label span+span{color:#ddbee9}
-html[data-theme="quantum"] .motion-control{color:#edcffb;background:#301d42;border-color:#80628e}
-html[data-theme="quantum"] .motion-control::before{background:#f3b9ff}
-html[data-theme="quantum"] .stats{border-color:#69497d}
-html[data-theme="quantum"] .projects article{background:#231832;border-color:#4e365f;border-radius:15px}
-html[data-theme="quantum"] .projects article:hover{background:#38224a;border-color:#a273bc}
-@media(max-width:920px){.top{flex-wrap:wrap}.aff-mark{flex-basis:86px}}
-@media(max-width:630px){.top{display:flex;justify-content:flex-start;padding-block:10px}.top nav{order:2;margin-left:0;width:100%;gap:4px 17px}.top .theme-picker{margin-left:auto}.theme-picker button{min-height:36px;padding-inline:8px}.affiliations,.scopes{grid-template-columns:1fr}.affiliation{padding-block:3px}.affiliations{margin-bottom:23px}.aff-mark{flex-basis:100px}.scope{margin-bottom:22px}}
-@media(max-width:435px){.top .theme-picker{margin-left:0}.top nav{order:1}.top .theme-picker{order:2}.top nav a{min-height:33px}.projects{grid-template-columns:1fr}.hero{padding-top:25px}.hero .kicker{margin-bottom:15px}.identity{top:100px}}
+@media(max-width:920px){.top{flex-wrap:wrap}}
+@media(max-width:630px){.top{display:flex;justify-content:flex-start;padding-block:10px}.top nav{order:2;margin-left:0;width:100%;gap:4px 17px}.affiliations,.scopes{grid-template-columns:1fr}.affiliation{padding-block:3px}.affiliations{margin-bottom:23px}.scope{margin-bottom:22px}}
+@media(max-width:435px){.top nav{order:1}.top nav a{min-height:33px}.projects{grid-template-columns:1fr}.hero{padding-top:25px}.hero .kicker{margin-bottom:15px}.identity{top:100px}}
 
 .hero-float-layer{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .hero-float-layer span{position:absolute;display:block;color:var(--accent);border:1px solid currentColor;opacity:.3;pointer-events:none;animation:hero-drift 7s ease-in-out infinite}
@@ -188,11 +159,6 @@ html[data-motion="off"] .hero-float-layer span{animation:none}
 <header><div class="shell top">
   <a class="brand" href="#content">Nguyen Hong Phuc</a>
   <nav aria-label="Main navigation"><a href="#interests">Research</a><a href="{{ '/publications/' | relative_url }}">Publications</a><a href="{{ '/projects/' | relative_url }}">Projects</a><a href="{{ '/cv/' | relative_url }}">CV</a><a href="{{ '/news/' | relative_url }}">News</a></nav>
-<div class="theme-picker" role="group" aria-label="Color theme" hidden>
- <button type="button" data-set-theme="signal" aria-pressed="false">Signal Lab</button>
- <button type="button" data-set-theme="blueprint" aria-pressed="true">Blueprint</button>
- <button type="button" data-set-theme="quantum" aria-pressed="false">Quantum</button>
-</div>
 </div></header>
 <main id="content" class="shell">
 <section class="hero" aria-labelledby="name">
@@ -208,9 +174,9 @@ html[data-motion="off"] .hero-float-layer span{animation:none}
   <figure class="identity"><img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Nguyen Hong Phuc" width="230" height="245"><figcaption class="meta">VinUniversity · Hanoi, Vietnam</figcaption></figure>
 </section>
 <section class="affiliations" aria-label="Education and research affiliations">
- <a class="affiliation" href="https://vinuni.edu.vn/"><span class="aff-mark">VU</span><span><strong>VinUniversity</strong><small>Electrical Engineering undergraduate</small></span></a>
- <a class="affiliation" href="https://aiot.hku.hk/"><span class="aff-mark">HKU</span><span><strong>HKU AIoT Lab</strong><small>Research intern · Summer 2026</small></span></a>
- <a class="affiliation" href="https://icclabo.github.io/icc/"><span class="aff-mark">ICC</span><span><strong>ICC Lab</strong><small>Undergraduate research assistant</small></span></a>
+ <a class="affiliation" href="https://vinuni.edu.vn/"><span class="aff-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></svg></span><span><strong>VinUniversity</strong><small>Electrical Engineering undergraduate</small></span></a>
+ <a class="affiliation" href="https://aiot.hku.hk/"><span class="aff-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><span><strong>HKU AIoT Lab</strong><small>Research intern · Summer 2026</small></span></a>
+ <a class="affiliation" href="https://icclabo.github.io/icc/"><span class="aff-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 13h4l3-6 4 10 3-6h6"/></svg></span><span><strong>ICC Lab</strong><small>Undergraduate research assistant</small></span></a>
 </section>
 <section class="section scope" id="interests" aria-labelledby="interests-title">
  <div class="section-head"><div><p class="kicker">Research directions</p><h2 id="interests-title">What I work on</h2></div></div>
@@ -275,7 +241,7 @@ html[data-motion="off"] .hero-float-layer span{animation:none}
   var control = document.getElementById('motion-control');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var choice = null;
-  try { choice = localStorage.getItem('phuc-portfolio-motion-v2'); } catch (err) {}
+  try { choice = localStorage.getItem('phuc-portfolio-motion-v3'); } catch (err) {}
   function render() {
     var paused = choice === 'off' || (choice !== 'on' && reduced.matches);
     root.setAttribute('data-motion', paused ? 'off' : 'on');
@@ -284,34 +250,15 @@ html[data-motion="off"] .hero-float-layer span{animation:none}
   }
   control.addEventListener('click', function () {
     choice = root.getAttribute('data-motion') === 'off' ? 'on' : 'off';
-    try { localStorage.setItem('phuc-portfolio-motion-v2', choice); } catch (err) {}
+    try { localStorage.setItem('phuc-portfolio-motion-v3', choice); } catch (err) {}
     render();
   });
   if (reduced.addEventListener) reduced.addEventListener('change', render);
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'phuc-portfolio-motion-v3') { choice = event.newValue; render(); }
+  });
   control.hidden = false;
   render();
-}());
-</script>
-<script>
-(function () {
-  var root = document.documentElement;
-  var panel = document.querySelector('.theme-picker');
-  var buttons = panel.querySelectorAll('[data-set-theme]');
-  function setTheme(name) {
-    if (['signal', 'blueprint', 'quantum'].indexOf(name) < 0) name = 'blueprint';
-    root.setAttribute('data-theme', name);
-    Array.prototype.forEach.call(buttons, function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-set-theme') === name ? 'true' : 'false');
-    });
-    try { localStorage.setItem('phuc-portfolio-theme-v3', name); } catch (err) {}
-  }
-  Array.prototype.forEach.call(buttons, function (button) {
-    button.addEventListener('click', function () { setTheme(button.getAttribute('data-set-theme')); });
-  });
-  var choice = null;
-  try { choice = localStorage.getItem('phuc-portfolio-theme-v3'); } catch (err) {}
-  setTheme(choice);
-  panel.hidden = false;
 }());
 </script>
 </body>
