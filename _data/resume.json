@@ -200,10 +200,10 @@
     },
     {
       "name": "TinySense+: Entropy-Aware CSI Compression for Scalable and Adaptive Wi-Fi Sensing",
-      "publisher": "Preprint",
-      "releaseDate": "2026-01-22",
-      "url": "https://arxiv.org/abs/2601.15838",
-      "summary": "Journal extension of TinySense (IEEE PerCom 2026). A VQ-GAN and causal Transformer compress CSI at adjustable rates for Wi-Fi pose estimation."
+      "publisher": "IEEE Transactions on Mobile Computing (under review; preprint)",
+      "releaseDate": "2026-11-05",
+      "url": "https://arxiv.org/abs/2601.15838v2",
+      "summary": "Journal extension led by P. H. Nguyen, building on TinySense (T. Gian et al., IEEE PerCom 2026). A VQ-GAN and causal Transformer compress CSI at adjustable rates for Wi-Fi pose estimation."
     },
     {
       "name": "AquaSC: Task-Oriented Semantic Communication for Efficient and Intelligent IoT Systems",

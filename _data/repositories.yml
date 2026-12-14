@@ -4,8 +4,9 @@ github_users:
 repo_description_lines_max: 2
 
 github_repos:
+  - phucngvinuni/SemPose-Fi
   - phucngvinuni/TinySensePlus
   - phucngvinuni/FISHER
-  - phucngvinuni/CNNfrom_scratchcpp
-  - phucngvinuni/NeuralNetworkCppfromScratch
-  - korobn0608/aquasense
+  - phucngvinuni/AquaSC-release
+  - phucngvinuni/cmampose
+  - phucngvinuni/DAC-JSCC
