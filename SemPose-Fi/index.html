@@ -46,7 +46,8 @@
           </li>
         </ul>
         <ul class="resources" aria-label="Project resources">
-          <li><strong>Paper</strong> <small>Accepted · IEEE INFOCOM 2027 (preprint upon request)</small></li>
+          <li><a href="https://arxiv.org/abs/2612.22460"><strong>Paper</strong> <small>arXiv:2612.22460 ↗</small></a></li>
+          <li><a href="https://arxiv.org/pdf/2612.22460"><strong>PDF</strong> <small>Read the preprint ↗</small></a></li>
           <li><a href="https://github.com/phucngvinuni/SemPose-Fi" target="_blank" rel="noopener noreferrer"><strong>Code &amp; Checkpoints</strong> <small>GitHub ↗</small></a></li>
         </ul>
       </div>
@@ -66,7 +67,7 @@
           pose-related indices to the inference server and keeps the environment representation local. At a new site, Test-Time Vector-Quantization
           Co-Adaptation (TTVQ-A) updates the edge model and codebooks using unlabeled CSI while the server-side pose decoder stays frozen. On the
           MM-Fi benchmark, adaptation reduces Protocol 1 pose error from 354.0 to 266.4 mm. In a 24.6 km edge–server deployment, sending semantic
-          indices instead of raw CSI reduces the measured payload by 212×.
+          indices instead of raw CSI reduces the measured payload by about 213×.
         </p>
       </section>
 
@@ -91,7 +92,7 @@
         <div class="table-wrap">
           <table>
             <caption>
-              MM-Fi pose estimation. Mean ± standard deviation over three seeds.
+              MM-Fi pose estimation. Mean ± standard deviation over three seeds, from <a href="https://arxiv.org/html/2612.22460v1#S6.T1">Table I of the preprint</a>.
             </caption>
             <thead>
               <tr>
@@ -106,19 +107,19 @@
                 <th scope="row">P1</th>
                 <td>354.0 ± 2.6</td>
                 <td><strong>266.4 ± 5.3</strong></td>
-                <td>76.5 ± 1.6</td>
+                <td>59.7 ± 1.6</td>
               </tr>
               <tr>
                 <th scope="row">P2</th>
                 <td>347.0 ± 2.2</td>
                 <td><strong>294.4 ± 5.2</strong></td>
-                <td>62.9 ± 1.8</td>
+                <td>47.3 ± 1.8</td>
               </tr>
               <tr>
                 <th scope="row">P3</th>
                 <td>342.0 ± 2.3</td>
                 <td><strong>269.9 ± 9.8</strong></td>
-                <td>73.1 ± 2.2</td>
+                <td>57.6 ± 2.2</td>
               </tr>
             </tbody>
           </table>
