@@ -121,17 +121,124 @@
 
   // Table VI payloads, normalized to the same frame count for comparison.
   const streams = $("#streams");
-  let seconds = 3600;
+  const rawBytes = 41059,
+    semanticBytes = 193,
+    fps = 9;
+  const plotArea = $(".plot"),
+    cursor = $(".cursor");
+  let seconds = 3600,
+    logarithmic = true;
+  let interval, unit, start, end, position, yMin, yMax;
+  $("#reduction").textContent = ((1 - semanticBytes / rawBytes) * 100).toFixed(2) + "%";
   function bytes(value) {
+    if (value === 0) return "0";
     const order = Math.floor(Math.log10(value) / 3);
     return (value / 1000 ** order).toLocaleString("en-US", { maximumSignificantDigits: 4 }) + " " + ["B", "kB", "MB", "GB", "TB"][order];
   }
+  function trafficAt(time, payload) {
+    return Number(streams.value) * fps * interval * time * payload;
+  }
+  function xFraction(time) {
+    return (time - start) / (end - start);
+  }
+  function yFraction(value) {
+    const scaled = logarithmic ? Math.log10(value) : value;
+    return (yMax - scaled) / (yMax - yMin);
+  }
+  function drawSeries(name, payload) {
+    // Extra samples keep the log curve smooth between the selectable times.
+    const steps = logarithmic ? 150 : 1;
+    const points = [];
+    for (let i = 0; i <= steps; i++) {
+      const time = start + ((end - start) * i) / steps;
+      points.push((600 * xFraction(time)).toFixed(2) + " " + (220 * yFraction(trafficAt(time, payload))).toFixed(2));
+    }
+    const path = "M" + points.join(" L");
+    $("#" + name + "-line").setAttribute("d", path);
+    $("#" + name + "-area").setAttribute("d", path + " L600 220 H0 Z");
+  }
+  function showPoint(time, inspect = true) {
+    position = Math.max(start, Math.min(end, time));
+    const raw = trafficAt(position, rawBytes),
+      encoded = trafficAt(position, semanticBytes);
+    const x = xFraction(position);
+    cursor.classList.toggle("inspect", inspect);
+    cursor.style.setProperty("--point", x * 100 + "%");
+    cursor.querySelector(".raw-key").style.top = yFraction(raw) * 100 + "%";
+    cursor.querySelector(".semantic-key").style.top = yFraction(encoded) * 100 + "%";
+    const tip = $(".readout");
+    tip.classList.toggle("flip", x > 0.5);
+    tip.querySelector("b").textContent = position + " " + unit;
+    const fields = tip.querySelectorAll("strong");
+    fields[0].textContent = bytes(raw);
+    fields[1].textContent = bytes(encoded);
+    plotArea.setAttribute("aria-valuenow", position);
+    plotArea.setAttribute("aria-valuetext", position + " " + unit + ", Raw CSI " + bytes(raw) + ", Semantic indices " + bytes(encoded));
+  }
+  function drawTraffic() {
+    // A logarithmic axis cannot include zero. Start at the first full time unit.
+    [interval, unit] = seconds === 60 ? [1, "s"] : seconds === 3600 ? [60, "min"] : [3600, "h"];
+    start = logarithmic ? 1 : 0;
+    end = seconds / interval;
+    const peak = trafficAt(end, rawBytes);
+    const step = 10 ** Math.floor(Math.log10(peak)) / 2;
+    yMin = logarithmic ? Math.floor(Math.log10(trafficAt(start, semanticBytes))) : 0;
+    yMax = logarithmic ? Math.ceil(Math.log10(peak)) : Math.ceil(peak / step) * step;
+    const divisions = logarithmic ? yMax - yMin : 4;
+    const yAxis = $(".y-axis"),
+      xAxis = $(".x-axis");
+    yAxis.replaceChildren();
+    xAxis.replaceChildren();
+    for (let i = 0; i <= divisions; i++) {
+      const tick = document.createElement("span");
+      tick.style.bottom = (i / divisions) * 100 + "%";
+      tick.textContent = bytes(logarithmic ? 10 ** (yMin + i) : (yMax * i) / divisions);
+      yAxis.append(tick);
+    }
+    for (const t of [start, end / 4, end / 2, (end * 3) / 4, end]) {
+      const tick = document.createElement("span");
+      tick.style.left = xFraction(t) * 100 + "%";
+      tick.textContent = t + " " + unit;
+      xAxis.append(tick);
+    }
+    drawSeries("raw", rawBytes);
+    drawSeries("semantic", semanticBytes);
+    plotArea.setAttribute("aria-valuemin", start);
+    plotArea.setAttribute("aria-valuemax", end);
+    showPoint(end, false);
+  }
+  function inspectTime(event) {
+    const bounds = plotArea.getBoundingClientRect();
+    showPoint(Math.round(start + ((event.clientX - bounds.left) / bounds.width) * (end - start)));
+  }
+  plotArea.addEventListener("pointerdown", (event) => {
+    plotArea.focus({ preventScroll: true });
+    inspectTime(event);
+  });
+  plotArea.addEventListener("pointercancel", () => showPoint(end, false));
+  plotArea.addEventListener("pointermove", inspectTime);
+  plotArea.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") showPoint(end, false);
+  });
+  plotArea.addEventListener("blur", () => showPoint(end, false));
+  plotArea.addEventListener("keydown", (event) => {
+    const keys = { ArrowLeft: position - 1, ArrowRight: position + 1, ArrowDown: position - 1, ArrowUp: position + 1, Home: start, End: end };
+    if (event.key === "Escape") return showPoint(end, false);
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    showPoint(keys[event.key]);
+  });
+  select("#scale", (data) => {
+    logarithmic = data.scale === "log";
+    drawTraffic();
+  });
   function calculate() {
-    const frames = Number(streams.value) * seconds * 9;
+    const frames = Number(streams.value) * seconds * fps;
     $("#count").value = streams.value;
-    $("#raw").textContent = bytes(frames * 41059);
-    $("#encoded").textContent = bytes(frames * 193);
-    $("#saved").textContent = bytes(frames * (41059 - 193));
+    $("#raw").textContent = bytes(frames * rawBytes);
+    $("#encoded").textContent = bytes(frames * semanticBytes);
+    $("#saved").textContent = bytes(frames * (rawBytes - semanticBytes));
+    drawTraffic();
   }
   select("#duration", (data) => {
     seconds = Number(data.seconds);

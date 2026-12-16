@@ -25,8 +25,8 @@
     <meta name="citation_date" content="2026/12/14" />
     <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.22460" />
     <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=3" />
-    <script src="./page.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=4" />
+    <script src="./page.js?v=4" defer></script>
     <script src="./pose.js" defer></script>
   </head>
   <body id="top">
@@ -398,7 +398,7 @@
               <figcaption>Figure 6. The edge device and the inference server in northern Vietnam.</figcaption>
             </figure>
           </div>
-          <div class="calculator">
+          <div class="calculator" id="uplink">
             <div>
               <h3>Estimate uplink traffic</h3>
               <label for="streams">Simultaneous streams <output for="streams" id="count">1</output></label>
@@ -410,10 +410,59 @@
               </div>
             </div>
             <div class="transfer" aria-live="polite" aria-atomic="true">
-              <div>Raw CSI <strong id="raw"></strong></div>
-              <div>Semantic indices <strong id="encoded"></strong></div>
-              <div>Data saved <strong id="saved"></strong></div>
+              <div><span class="key raw-key">Raw CSI</span><strong id="raw"></strong></div>
+              <div><span class="key semantic-key">Semantic indices</span><strong id="encoded"></strong></div>
+              <div>
+                <span>Data saved <small id="reduction"></small></span><strong id="saved"></strong>
+              </div>
             </div>
+            <figure class="traffic">
+              <figcaption class="chart-tools">
+                <span id="traffic-title">Cumulative data sent</span>
+                <div class="choices" id="scale" role="group" aria-label="Traffic axis scale">
+                  <button data-scale="log" aria-pressed="true">Log</button>
+                  <button data-scale="linear" aria-pressed="false">Linear</button>
+                </div>
+              </figcaption>
+              <div
+                class="plot"
+                tabindex="0"
+                role="slider"
+                aria-labelledby="traffic-title"
+                aria-describedby="traffic-hint"
+                aria-valuemin="1"
+                aria-valuemax="60"
+                aria-valuenow="60"
+              >
+                <div class="y-axis" aria-hidden="true"></div>
+                <div class="x-axis" aria-hidden="true"></div>
+                <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="raw-fill" x2="0" y2="1">
+                      <stop stop-color="currentColor" stop-opacity=".18" />
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".01" />
+                    </linearGradient>
+                    <linearGradient id="semantic-fill" x2="0" y2="1">
+                      <stop stop-color="currentColor" stop-opacity=".2" />
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".02" />
+                    </linearGradient>
+                  </defs>
+                  <path id="raw-area" fill="url(#raw-fill)" />
+                  <path id="semantic-area" fill="url(#semantic-fill)" />
+                  <path id="raw-line" class="raw-key" />
+                  <path id="semantic-line" class="semantic-key" />
+                </svg>
+                <div class="cursor" aria-hidden="true">
+                  <i class="raw-key"></i><i class="semantic-key"></i>
+                  <div class="readout">
+                    <b></b>
+                    <div><span class="key raw-key">Raw CSI</span><strong></strong></div>
+                    <div><span class="key semantic-key">Semantic</span><strong></strong></div>
+                  </div>
+                </div>
+              </div>
+              <span id="traffic-hint">Hover, tap or use the arrow keys to inspect a point in time.</span>
+            </figure>
             <p>
               Estimates use 9 frames/s per stream for both methods and the measured bytes per frame. They exclude one-time synchronization and assume
               sufficient network capacity.
