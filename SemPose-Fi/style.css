@@ -1,4 +1,11 @@
 /* SemPose-Fi project page */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/manrope-latin.woff2") format("woff2");
+}
 :root {
   --dark: #071326;
   --ink: #10213b;
