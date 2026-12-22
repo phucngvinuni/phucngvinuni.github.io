@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% if page.redirect %}
+      {% if page.redirect == true %}
+        {% assign redirect = site.baseurl | append: '/' %}
+      {% elsif page.redirect contains '://' %}
+        {% assign redirect = page.redirect %}
+      {% else %}
+        {% assign redirect = page.redirect | relative_url %}
+      {% endif %}
+      <meta http-equiv="refresh" content="3; url={{ redirect }}">
+    {% endif %}
+    {% include metadata.liquid %}
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="icon" type="image/png" href="{{ '/assets/img/phuc/icon.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/img/phuc/icon.png' | relative_url }}">
+    <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
+    <script defer src="{{ '/assets/js/site.js' | relative_url | bust_file_cache }}"></script>
+    {% if page.url == '/' %}
+      <script defer src="{{ '/assets/js/room.min.js' | relative_url | bust_file_cache }}"></script>
+    {% endif %}
+    {% if site.enable_google_analytics and site.google_analytics %}
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', '{{ site.google_analytics }}');
+      </script>
+    {% endif %}
+    {% if page.url contains '/projects/' and page.url != '/projects/' %}
+      <link rel="stylesheet" href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}">
+      {% include scripts/mathjax.liquid %}
+    {% endif %}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    {% include site_header.liquid %}
+    <main id="content" class="wrap" tabindex="-1">
+      {{ content }}
+    </main>
+    {% include site_footer.liquid %}
+  </body>
+</html>

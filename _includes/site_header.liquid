@@ -1,0 +1,26 @@
+{% assign menu = 'Publications,Projects,CV,News' | split: ',' %}
+<header class="site-header">
+  <div class="wrap">
+    <a
+      class="site-name"
+      href="{{ '/' | relative_url }}"
+      {% if page.url == '/' %}
+        aria-current="page"
+      {% endif %}
+      >Nguyen Hong Phuc</a
+    >
+    <nav aria-label="Main">
+      {% for item in menu %}
+        {% assign path = item | downcase | prepend: '/' | append: '/' %}
+        <a
+          href="{{ path | relative_url }}"
+          {% if page.url contains path %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- item -}}
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

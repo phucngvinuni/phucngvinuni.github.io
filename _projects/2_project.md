@@ -2,6 +2,8 @@
 layout: page
 title: WinCart – Edge AI Smart Shopping Assistant & Indoor Navigation
 description: "Top 20 Finalist at IoT Challenge 2025 (FPT Software & Silicon Labs). Real-time BLE indoor positioning with Triplet Metric Learning + KNN, quantized on-device LLM on Raspberry Pi, and A* pathfinding."
+summary: "A shopping cart that finds its way with Bluetooth beacons and answers questions with a language model running on a Raspberry Pi. Top 20 at the 2025 IoT Challenge."
+cover: assets/img/thumbs/cover-wincart.webp
 img: assets/img/projects/wincart/wincart_ui_map.jpg
 importance: 3
 category: work

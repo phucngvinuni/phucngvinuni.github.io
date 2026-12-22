@@ -1,80 +1,80 @@
 ---
-layout: default
+layout: site
 ---
-<div class="post folio-cv">
-  <header class="folio-mast">
-    <p class="folio-kicker">{{ site.first_name }} {{ site.last_name }}</p>
-    <h1 class="post-title">Curriculum vitae</h1>
-    <p class="folio-deck">Electrical Engineering undergraduate at VinUniversity.</p>
-    {% if page.cv_pdf %}
-      <a class="folio-download" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}" download>Download CV (PDF)</a>
-    {% endif %}
-  </header>
+{% capture says %}<p>The two-page version is a PDF. Everything else is below.</p>{% if page.cv_pdf %}<p><a class="button" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}">Download PDF</a></p>{% endif %}{% endcapture %}
+{% include page_head.liquid pose='cv' w='393' title='Curriculum vitae' text=says %}
 
-  <article class="cv">
-    {% if site.data.resume %}
-      {% for data in site.data.resume %}
-        {% if site.jsonresume and site.jsonresume.size > 0 %}
-          {% unless site.jsonresume contains data[0] %}
-            {% continue %}
-          {% endunless %}
-        {% endif %}
-        {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-        <a class="anchor" id="{{ data[0] }}"></a>
-        <div class="card mt-3 p-3">
-          <h2 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h2>
-          <div>
-            {% case data[0] %}
-              {% when 'basics' %}
-                {% include resume/basics.liquid %}
-              {% when 'education' %}
-                {% include resume/education.liquid %}
-              {% when 'work' %}
-                {% include resume/work.liquid %}
-              {% when 'volunteer' %}
-                {% include resume/volunteer.liquid %}
-              {% when 'projects' %}
-                {% include resume/projects.liquid %}
-              {% when 'awards' %}
-                {% include resume/awards.liquid %}
-              {% when 'skills' %}
-                {% include resume/skills.liquid %}
-              {% when 'publications' %}
-                {% include resume/publications.liquid %}
-              {% when 'languages' %}
-                {% include resume/languages.liquid %}
-              {% when 'interests' %}
-                {% include resume/interests.liquid %}
-              {% when 'certificates' %}
-                {% include resume/certificates.liquid %}
-              {% when 'references' %}
-                {% include resume/references.liquid %}
-            {% endcase %}
-          </div>
-        </div>
-      {% endfor %}
-    {% else %}
-      {% for entry in site.data.cv %}
-        <a class="anchor" id="{{ entry.title }}"></a>
-        <div class="card mt-3 p-3">
-          <h2 class="card-title font-weight-medium">{{ entry.title }}</h2>
-          <div>
-            {% if entry.type == 'list' %}
-              {% include cv/list.liquid %}
-            {% elsif entry.type == 'map' %}
-              {% include cv/map.liquid %}
-            {% elsif entry.type == 'nested_list' %}
-              {% include cv/nested_list.liquid %}
-            {% elsif entry.type == 'time_table' %}
-              {% include cv/time_table.liquid %}
-            {% elsif entry.type == 'list_groups' %}
-              {% include cv/list_groups.liquid %}
-            {% else %}
-              {{ entry.contents }}
-            {% endif %}
-          </div>
-        </div>
-      {% endfor %}
-    {% endif %}
-  </article>
-</div>
+{% for entry in site.data.cv %}
+  {% if entry.title == 'Honors and Awards' %}
+    <section class="cv-section" aria-labelledby="papers">
+      <h2 id="papers">Publications</h2>
+      <div class="papers compact">{% bibliography --group_by none %}</div>
+    </section>
+  {% endif %}
+  {% assign slug = entry.title | slugify %}
+  <section class="cv-section" aria-labelledby="{{ slug }}">
+    <h2 id="{{ slug }}">{{ entry.title }}</h2>
+    <div>
+      {% case entry.type %}
+        {% when 'map' %}
+          <dl class="facts">
+            {% for item in entry.contents %}
+              <div>
+                <dt>{{ item.name }}</dt>
+                <dd>
+                  {% if item.value contains '://' %}
+                    <a href="{{ item.value }}">{{ item.value | remove: 'https://' }}</a>
+                  {% elsif item.name == 'Email' %}
+                    <a href="mailto:{{ item.value }}">{{ item.value }}</a>
+                  {% else %}
+                    {{ item.value }}
+                  {% endif %}
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% when 'time_table' %}
+          <ul class="ledger">
+            {% for item in entry.contents %}
+              <li>
+                <span class="when">{{ item.year }}</span>
+                <div>
+                  {% if item.title %}
+                    <h3>{{ item.title }}</h3>
+                  {% endif %}
+                  {% if item.institution %}
+                    <p>{{ item.institution }}</p>
+                  {% endif %}
+                  {% assign lines = item.description | default: item.items %}
+                  {% if lines %}
+                    <ul>
+                      {% for line in lines %}
+                        <li>{{ line }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% when 'nested_list' %}
+          <dl class="facts">
+            {% for item in entry.contents %}
+              <div>
+                <dt>{{ item.title }}</dt>
+                <dd>{{ item.items | join: ', ' }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% when 'list' %}
+          <ul>
+            {% for item in entry.contents %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          {{ entry.contents }}
+      {% endcase %}
+    </div>
+  </section>
+{% endfor %}

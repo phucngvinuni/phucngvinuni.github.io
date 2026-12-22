@@ -1,0 +1,14 @@
+{
+  "name": "room",
+  "private": true,
+  "description": "Source of the 3D room on the home page",
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/room.min.js"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

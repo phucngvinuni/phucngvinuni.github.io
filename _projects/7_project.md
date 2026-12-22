@@ -2,6 +2,8 @@
 layout: page
 title: Privacy-Preserving Thermal Fall Detection on Edge AI
 description: "Research internship at HKU AIoT Lab. Thermal fall detection on NVIDIA Jetson Orin (6.7 to 20.8 FPS, display latency under 0.3 s), a 91,800-frame multimodal dataset, and an empty-frame false-positive rate reduced from 40.7% to 1.5%."
+summary: "My internship project at the HKU AIoT Lab. Runs at 20.8 frames per second on a Jetson Orin, and false alarms on empty frames fell from 40.7% to 1.5%."
+cover: assets/img/thumbs/cover-fall.webp
 img: assets/img/projects/fall-detection/thermal_fall_cover.jpg
 importance: 1
 category: research

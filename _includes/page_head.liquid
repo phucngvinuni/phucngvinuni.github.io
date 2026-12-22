@@ -1,0 +1,8 @@
+{% comment %} Page title with the character saying the intro. Pass pose, title and text. {% endcomment %}
+<header class="page-head">
+  <div>
+    <h1>{{ include.title }}</h1>
+    <div class="bubble">{{ include.text }}</div>
+  </div>
+  <img src="{{ include.pose | prepend: '/assets/img/phuc/' | append: '.webp' | relative_url }}" alt="" width="{{ include.w }}" height="760">
+</header>

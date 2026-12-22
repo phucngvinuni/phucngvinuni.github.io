@@ -2,6 +2,8 @@
 layout: page
 title: Smart Marine Aquaculture – Nha Trang
 description: "Field-deployable embedded systems, underwater imaging, bioacoustics, and 5-parameter water-quality sensing infrastructure."
+summary: "Water-quality probes, underwater cameras and hydrophones, tested in four stages from a lab in Hanoi to sea cages near Nha Trang."
+cover: assets/img/thumbs/nha-phu.webp
 img: assets/img/projects/smart-aquaculture/smart-marine-aquaculture.jpg
 importance: 2
 category: research
