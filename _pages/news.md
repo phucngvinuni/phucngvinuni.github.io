@@ -11,6 +11,7 @@ description: "Research news, paper acceptances and awards from Nguyen Hong Phuc.
 {% assign newest_first = site.news | sort: 'date' | reverse %}
 {% assign news_years = newest_first | group_by_exp: "item", "item.date | date: '%Y'" %}
 {% for year in news_years %}
+
 <section class="year" aria-labelledby="year-{{ year.name }}">
   <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
   <ul class="ledger short">
