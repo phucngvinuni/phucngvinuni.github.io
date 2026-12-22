@@ -1,9 +1,5 @@
-{%- assign folio_subpage = false -%}
-{%- if page.url == '/publications/' or page.url == '/cv/' or page.url == '/news/' or page.url == '/acknowledgements/' or page.url contains '/projects/' -%}
-  {%- assign folio_subpage = true -%}
-{%- endif -%}
 <!doctype html>
-<html lang="{{ site.lang }}"{% if folio_subpage %} data-folio-theme="blueprint"{% endif %}>
+<html lang="{{ site.lang }}">
   <!-- Head -->
   <head>
     {% if page.redirect %}
@@ -17,22 +13,15 @@
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
     {% include head.liquid %}
-    {% if folio_subpage %}
-      <link rel="stylesheet" href="{{ '/assets/css/folio-subpages.css' | relative_url | bust_file_cache }}">
-      <script src="{{ '/assets/js/folio-subpages.js' | relative_url | bust_file_cache }}"></script>
-    {% endif %}
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% if folio_subpage %} folio-page{% endif %}">
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 
-    {% if folio_subpage %}{% include folio_atmosphere.liquid %}{% endif %}
-
     <!-- Content -->
-    <div class="container mt-5{% if folio_subpage %} folio-main{% endif %}" role="main">
-      {% if folio_subpage %}{% include folio_controls.liquid %}{% endif %}
+    <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

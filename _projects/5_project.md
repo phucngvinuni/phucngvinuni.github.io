@@ -2,6 +2,8 @@
 layout: page
 title: Quadcopter Design, FEA Simulation & Teensy 4.1 Flight Controller
 description: "ELEC3030 Intelligent Physical Systems at VinUniversity. Custom 400Hz C++ flight controller firmware, Madgwick IMU sensor fusion, ANSYS structural FEA, and Carbon Fiber CNC frame optimization."
+summary: "A quadcopter with our own flight controller in C++ on a Teensy 4.1, running at 400 Hz."
+cover: assets/img/thumbs/cover-drone.webp
 img: assets/img/projects/drone/drone_hardware_assembly.jpg
 importance: 5
 category: work

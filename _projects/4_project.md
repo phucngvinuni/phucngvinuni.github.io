@@ -2,6 +2,8 @@
 layout: page
 title: Deep JSCC for Visible Light Communication
 description: "Hardware-in-the-loop Deep JSCC transmitting semantic features via analog light intensity using a custom 8-bit R-2R DAC."
+summary: "Sends images as light. A neural network drives an LED through a DAC we built, and a second network recovers the picture."
+cover: assets/img/thumbs/vlc.webp
 img: assets/img/projects/vlc/vlc_hardware_setup.jpg
 importance: 4
 category: work

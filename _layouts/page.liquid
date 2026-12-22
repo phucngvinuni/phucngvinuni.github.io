@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: site
 ---
 {% if page._styles %}
   <!-- Page/Post style -->
@@ -8,37 +8,27 @@ layout: default
   </style>
 {% endif %}
 
-<div class="post">
-  <header class="post-header">
-    {% if page.project_intro %}
-      {% include project_intro.liquid img=page.img title=page.title icons=page.icons description=page.description %}
-      <hr>
-      {% if page.repository %}
-        <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-          {% for repo in page.repository %}
-            {% include repository/repo.liquid repository=repo %}
-          {% endfor %}
-        </div>
-        <hr>
-      {% endif %}
-    {% else %}
-      <h1 class="post-title">{{ page.title }}</h1>
-      <p class="post-description">{{ page.description }}</p>
+<article class="project-page">
+  <header class="project-head">
+    {% if page.collection == 'projects' %}
+      <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    {% if page.github %}
+      <p class="paper-links"><a href="{{ page.github }}">Code on GitHub</a></p>
     {% endif %}
   </header>
 
-  <article>
+  <div class="prose">
     {{ content }}
-  </article>
+  </div>
 
   {% if page.related_publications %}
-    <h2>References</h2>
-    <div class="publications">
-      {% bibliography --cited_in_order %}
-    </div>
+    {% capture cited %}{% bibliography --cited_in_order %}{% endcapture %}
+    {% if cited contains 'class="paper' %}
+      <h2>References</h2>
+      <div class="papers">{{ cited }}</div>
+    {% endif %}
   {% endif %}
-
-  {% if site.giscus and page.giscus_comments %}
-    {% include giscus.liquid %}
-  {% endif %}
-</div>
+</article>

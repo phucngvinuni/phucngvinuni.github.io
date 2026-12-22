@@ -1,20 +1,17 @@
 ---
-layout: default
+layout: site
 permalink: /acknowledgements/
-title: acknowledgements
-nav: true
+title: Acknowledgements
+nav: false
 nav_order: 5
 description: "A note of thanks to my mentors, collaborators, teachers, family and friends."
 ---
 
-<article class="post folio-thanks">
-  <header class="folio-mast">
-    <p class="folio-kicker">Acknowledgements</p>
-    <h1 class="post-title">With thanks</h1>
-    <p class="folio-deck">None of this would have been possible without the immeasurable support I have received from my family, friends, mentors, and teachers throughout my life. I am deeply grateful to each of you.</p>
-  </header>
+<article class="thanks">
+  {% capture says %}<p>None of this would have been possible without the immeasurable support I have received from my family, friends, mentors, and teachers throughout my life. I am deeply grateful to each of you.</p>{% endcapture %}
+{% include page_head.liquid pose='bow' w='396' title='With thanks' text=says %}
 
-  <div class="folio-prose">
+  <div class="thanks-list">
     <section>
       <h2><a href="https://www.tcd.ie/scss/people/academic-staff/nguyenva/">Prof. Nguyen Van Dinh</a></h2>
       <p>Thank you for being the best supervisor I could have hoped for during my undergraduate years. Your patience, dedication, and thoughtful guidance have shaped the way I think about research and have meant more to me than words can express.</p>

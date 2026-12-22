@@ -2,6 +2,7 @@
 layout: page
 title: Multi-Room Wi-Fi CSI Testbed
 description: "An ongoing capstone building a controlled multi-room dataset to study how Wi-Fi pose estimation generalizes across environments."
+summary: "My capstone. Our team of four is recording Wi-Fi signals, 3D poses and room scans to measure how pose models behave when the room changes."
 importance: 0
 category: research
 ---

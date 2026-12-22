@@ -2,6 +2,8 @@
 layout: page
 title: 1.8 GHz Microstrip Hybrid Ring (Rat-Race) Coupler
 description: "ELEC3020 Electromagnetic Fields & Waves at VinUniversity. RF passive microwave network on Rogers Kappa 438, 1.5λg microstrip ring, full-wave S-parameter simulation, and Vector Network Analyzer (VNA) validation."
+summary: "A 1.8 GHz microwave coupler, designed, simulated, fabricated and measured on a network analyzer."
+cover: assets/img/thumbs/cover-coupler.webp
 img: assets/img/projects/rf-coupler/coupler_pcb_layout.jpg
 importance: 6
 category: work

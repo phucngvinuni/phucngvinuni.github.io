@@ -52,9 +52,7 @@
       "startDate": "2023-10-01",
       "endDate": "",
       "summary": "Research on Wi-Fi sensing and task-oriented semantic communications with Prof. Van-Dinh Nguyen, focusing on cross-environment robustness, efficient CSI representations, and edge deployment.",
-      "highlights": [
-        "Lead student researcher on a VinUniversity-funded smart aquaculture project ($3,500)."
-      ],
+      "highlights": ["Lead student researcher on a VinUniversity-funded smart aquaculture project ($3,500)."],
       "location": "Ha Noi, Vietnam"
     },
     {
@@ -91,13 +89,7 @@
       "startDate": "2023-10-01",
       "endDate": "",
       "score": "3.76/4.00",
-      "courses": [
-        "Signals and Systems",
-        "Wireless Communications",
-        "Machine Learning & Deep Learning",
-        "Embedded Systems",
-        "Computer Architecture"
-      ],
+      "courses": ["Signals and Systems", "Wireless Communications", "Machine Learning & Deep Learning", "Embedded Systems", "Computer Architecture"],
       "honors": [
         "Ranked 1st in ECE Cohort 4",
         "President's List (twice)",
@@ -200,7 +192,7 @@
     },
     {
       "name": "TinySense+: Entropy-Aware CSI Compression for Scalable and Adaptive Wi-Fi Sensing",
-      "publisher": "IEEE Transactions on Mobile Computing (under review; preprint)",
+      "publisher": "Preprint, under review",
       "releaseDate": "2026-11-05",
       "url": "https://arxiv.org/abs/2601.15838v2",
       "summary": "Journal extension led by P. H. Nguyen, building on TinySense (T. Gian et al., IEEE PerCom 2026). A VQ-GAN and causal Transformer compress CSI at adjustable rates for Wi-Fi pose estimation."
@@ -252,40 +244,17 @@
     {
       "name": "Programming Languages",
       "level": "Proficient",
-      "keywords": [
-        "Python",
-        "C/C++",
-        "Verilog",
-        "MATLAB",
-        "LaTeX"
-      ]
+      "keywords": ["Python", "C/C++", "Verilog", "MATLAB", "LaTeX"]
     },
     {
       "name": "Frameworks & AI",
       "level": "Proficient",
-      "keywords": [
-        "PyTorch",
-        "TensorFlow",
-        "Scikit-learn",
-        "OpenCV",
-        "PennyLane",
-        "Qiskit"
-      ]
+      "keywords": ["PyTorch", "TensorFlow", "Scikit-learn", "OpenCV", "PennyLane", "Qiskit"]
     },
     {
       "name": "Tools & Hardware",
       "level": "Advanced",
-      "keywords": [
-        "Docker",
-        "Git",
-        "Vivado",
-        "Altium",
-        "PSpice",
-        "Arduino",
-        "Raspberry Pi",
-        "Linux",
-        "Teensy 4.1"
-      ]
+      "keywords": ["Docker", "Git", "Vivado", "Altium", "PSpice", "Arduino", "Raspberry Pi", "Linux", "Teensy 4.1"]
     }
   ],
   "languages": [
