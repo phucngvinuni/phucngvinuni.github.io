@@ -30,3 +30,33 @@ card: projects
     {% endfor %}
   </div>
 </section>
+
+<section class="record" aria-labelledby="try">
+  <h2 id="try">To try in your browser</h2>
+  <dl>
+    <div>
+      <dt><a href="{{ '/wave/' | relative_url }}">Wave at me</a></dt>
+      <dd>Feels your hand with sound, the way Wi-Fi sensing does with radio.</dd>
+    </div>
+    <div>
+      <dt><a href="{{ '/#game' | relative_url }}">Be the model</a></dt>
+      <dd>Guess what I am doing from the Wi-Fi signal, in rooms you cannot see.</dd>
+    </div>
+    <div>
+      <dt><a href="{{ '/csi/' | relative_url }}">CSI viewer</a></dt>
+      <dd>Opens a Wi-Fi recording from an ESP32 and cleans its phase.</dd>
+    </div>
+    <div>
+      <dt><a href="{{ '/projects/4_project/' | relative_url }}">Send a digit by light</a></dt>
+      <dd>Draw one, and our trained network sends it as 16 brightness levels.</dd>
+    </div>
+    <div>
+      <dt><a href="{{ '/projects/3_project/' | relative_url }}">Train a network</a></dt>
+      <dd>Watch my C++ layers learn to read digits in a few seconds.</dd>
+    </div>
+    <div>
+      <dt><a href="{{ '/research/' | relative_url }}">Seven research ideas</a></dt>
+      <dd>Each with a small model that shows what the paper changes.</dd>
+    </div>
+  </dl>
+</section>

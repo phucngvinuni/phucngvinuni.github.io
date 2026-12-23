@@ -1,0 +1,100 @@
+---
+layout: site
+permalink: /csi/
+title: CSI viewer
+description: "Open a log of Wi-Fi channel state information from an ESP32 in the browser. Shows strength, cleaned phase and movement over time. The file stays on your computer."
+script: viewer.min.js
+card: csi
+---
+
+{% capture says %}
+<p id="viewer-say" aria-live="polite">Give me a CSI log from an ESP32 and I will draw it. The file stays on your computer. Below is an example.</p>
+<p class="actions">
+  <button type="button" class="button" id="viewer-open">Open a log</button>
+  <button type="button" class="toggle" id="viewer-example">Show the example</button>
+  <input type="file" id="viewer-file" accept=".csv,.txt,.log" hidden />
+</p>
+{% endcapture %} {% include page_head.liquid pose='read' w='361' title='CSI viewer' text=says %}
+
+<section id="viewer" class="viewer" aria-label="The recording" hidden>
+  <dl class="readout">
+    <div>
+      <dt>Packets</dt>
+      <dd data-out="packets"></dd>
+    </div>
+    <div>
+      <dt>Length</dt>
+      <dd data-out="seconds"></dd>
+    </div>
+    <div>
+      <dt>Usual rate</dt>
+      <dd data-out="rate"></dd>
+    </div>
+    <div>
+      <dt>Longest gap</dt>
+      <dd data-out="gap"></dd>
+    </div>
+    <div>
+      <dt>Subcarriers</dt>
+      <dd data-out="subcarriers"></dd>
+    </div>
+    <div>
+      <dt>Channel</dt>
+      <dd data-out="channel"></dd>
+    </div>
+    <div>
+      <dt>Signal</dt>
+      <dd data-out="rssi"></dd>
+    </div>
+  </dl>
+  <div class="toy-controls">
+    <label hidden
+      >Sender
+      <select data-part="mac"></select
+    ></label>
+    <label hidden
+      >Training field
+      <select data-part="field"></select
+    ></label>
+    <label><input type="checkbox" data-part="level" checked /> Remove gain jumps</label>
+    <button type="button" class="play" data-part="save">Save as a picture</button>
+    <output data-out="value"></output>
+  </div>
+  <p class="small" data-out="note"></p>
+
+  <figure>
+    <h2>Strength</h2>
+    <p class="small">
+      Time runs to the right, and every row is one subcarrier. Someone who moves leaves waves. Dark columns are gaps without packets.
+    </p>
+    <canvas data-part="strength" role="img" aria-label="Signal strength for every subcarrier over time"></canvas>
+  </figure>
+  <figure>
+    <h2>Phase, without the clock error</h2>
+    <p class="small">
+      The clocks of sender and receiver never agree, so a straight line is fitted to every packet and removed. What is left is the shape of the
+      channel.
+    </p>
+    <canvas data-part="phase" role="img" aria-label="Cleaned phase for every subcarrier over time"></canvas>
+  </figure>
+  <figure>
+    <h2>Movement</h2>
+    <p class="small">How fast the strength changes, averaged over the subcarriers. A still room stays dark. Faster movement reaches higher.</p>
+    <canvas data-part="movement" role="img" aria-label="Spectrum of the changes in strength over time"></canvas>
+  </figure>
+</section>
+
+<section aria-labelledby="reads">
+  <h2 id="reads">What it reads</h2>
+  <div class="now">
+    <p>
+      Text that was saved from the serial port of an ESP32 with <a href="https://github.com/espressif/esp-csi">esp-csi</a> or
+      <a href="https://github.com/StevenMHernandez/ESP32-CSI-Tool">ESP32-CSI-Tool</a>. The older chips and the newer ones write different columns, and
+      both work, with or without the header line.
+    </p>
+    <p>
+      The way it cleans the phase is also the first step of <a href="{{ '/research/#cmambapose' | relative_url }}">C-MambaPose</a>. If it fails on
+      your log, <a href="mailto:{{ site.email }}">send me a few lines</a>.
+    </p>
+  </div>
+</section>

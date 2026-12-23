@@ -15,6 +15,7 @@ C = [
     ("news", "News", "Papers, awards and moves since I started at VinUniversity.", "phuc/news.webp", "pose"),
     ("thanks", "With thanks", "To my mentors, colleagues, teachers, family and friends.", "phuc/bow.webp", "pose"),
     ("wave", "Wave at me", "This page can feel your hand move, without a camera.", "phuc/wave.webp", "pose"),
+    ("csi", "CSI viewer", "Open a Wi-Fi recording from an ESP32 in your browser.", "phuc/read.webp", "pose"),
     ("aquaculture", "Smart marine aquaculture", "From tanks in Hanoi to floating cages at sea.", "thumbs/nha-phu.webp", "photo"),
     (
         "wincart",

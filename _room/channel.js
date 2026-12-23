@@ -88,7 +88,7 @@ const STOPS = [
   [0.88, 248, 170, 72],
   [1, 255, 238, 196],
 ];
-const LUT = new Uint8Array(256 * 3);
+export const LUT = new Uint8Array(256 * 3);
 for (let i = 0; i < 256; i++) {
   const t = i / 255;
   let k = 0;

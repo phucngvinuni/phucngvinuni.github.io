@@ -1193,6 +1193,63 @@ main > .hero {
 .readout dd {
   font: 600 1.45rem/1.3 var(--serif);
 }
+/* CSI viewer */
+.viewer .readout {
+  grid-template-columns: repeat(7, auto);
+  border: 0;
+  padding: 0;
+}
+.viewer .readout dd {
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+.viewer .toy-controls {
+  margin-top: 18px;
+  min-height: 40px;
+}
+.viewer label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.viewer input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--clay);
+}
+.viewer select {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.viewer .play {
+  margin: 0;
+}
+.viewer figure {
+  margin-top: 36px;
+}
+.viewer h2 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+.viewer figure .small {
+  max-width: 78ch;
+  margin-bottom: 12px;
+}
+.viewer canvas {
+  width: 100%;
+  height: 250px;
+  cursor: crosshair;
+}
+.dropping body {
+  outline: 6px dashed var(--clay);
+  outline-offset: -14px;
+}
+
 /* Wave at me */
 .actions {
   display: flex;
@@ -1479,6 +1536,15 @@ main > .page-head ~ section {
 }
 .project-grid .project p {
   font-size: 0.95rem;
+}
+@media (min-width: 761px) {
+  .project-grid .project:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: center;
+  }
 }
 
 .cv-section {
@@ -2265,6 +2331,12 @@ main > .page-head ~ .cv-section {
   }
   #session .session-view canvas {
     height: 330px;
+  }
+  .viewer .readout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .viewer canvas {
+    height: 200px;
   }
   .ports,
   .readout.four {

@@ -13,7 +13,6 @@ images = lambda path, n: np.fromfile(root + path, np.uint8, 16 + n * 784)[16:].r
 labels = lambda path, n: np.fromfile(root + path, np.uint8, 8 + n)[8:]
 x = np.concatenate([images("train-images-idx3-ubyte", TRAIN), images("MNIST/t10k-images.idx3-ubyte", TEST)])
 y = np.concatenate([labels("train-labels-idx1-ubyte", TRAIN), labels("MNIST/t10k-labels.idx1-ubyte", TEST)])
-assert x[:, :4].max() == 0 or True
 x = x[:, 2:26, 2:26]  # the outer two pixels are almost always empty
 x = (np.round(x / 255 * 7) / 7 * 255).astype(np.uint8)  # eight shades are enough
 rows = -(-len(x) // WIDE)
