@@ -1,6 +1,6 @@
 /* "Now you be the model": match a signal from an unseen room to four labelled examples from the lab.
    The first two questions stay in the lab. The rest move to rooms the examples never covered. */
-import { rooms } from "./rooms.js";
+import { rooms } from "./places.js";
 import { Stage, FAR, place, advance, getHero } from "./stage.js";
 import { Strip, SUB, makeLink, limits } from "./channel.js";
 
@@ -85,6 +85,7 @@ export function startGame() {
   let start = null;
   let answered = false;
   let score = { lab: 0, new: 0 };
+  let marks = [];
   let since = 0;
   let raf = 0;
   let last = 0;
@@ -133,6 +134,7 @@ export function startGame() {
     const name = roomName();
     const right = value === truth;
     if (right) score[name === "lab" ? "lab" : "new"]++;
+    marks.push(right ? "🟩" : "🟥");
     for (const b of cards) {
       b.disabled = true;
       if (b.dataset.value === truth) b.setAttribute("data-mark", "right");
@@ -177,9 +179,28 @@ export function startGame() {
     quiz = newQuiz();
     turnNo = 0;
     score = { lab: 0, new: 0 };
+    marks = [];
     root.removeAttribute("data-done");
     find("#game-end").hidden = true;
     ask();
+  });
+
+  /* On a phone this opens the share menu, elsewhere it copies the text. */
+  const share = find("#game-share");
+  share.addEventListener("click", async () => {
+    const link = new URL("#game", document.querySelector('link[rel="canonical"]')?.href || location.href).href;
+    const text = `From Wi-Fi alone, I guessed ${score.lab + score.new} of ${QUESTIONS.length} movements right.\nLab ${marks
+      .slice(0, 2)
+      .join("")} New rooms ${marks.slice(2).join("")}\n${link}`;
+    try {
+      if (navigator.share && matchMedia("(hover: none)").matches) return await navigator.share({ text });
+      await navigator.clipboard.writeText(text);
+      share.textContent = "Copied, paste it anywhere";
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      share.textContent = "This browser does not allow copying";
+    }
+    setTimeout(() => (share.textContent = "Share my result"), 2600);
   });
 
   function tick(now) {

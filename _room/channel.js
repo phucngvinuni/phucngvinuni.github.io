@@ -105,16 +105,17 @@ export function limits(columns) {
   return [all[floor(all.length * 0.02)], all[floor(all.length * 0.985)]];
 }
 
-/* A heat map with time on x and subcarriers on y, kept as a ring buffer. */
+/* A heat map with time on x and one row per subcarrier (or per pitch), kept as a ring buffer. */
 export class Strip {
-  constructor(canvas, columns) {
+  constructor(canvas, columns, rows = SUB) {
     this.canvas = canvas;
     this.columns = columns;
+    this.rows = rows;
     this.ctx = canvas.getContext("2d");
-    this.image = this.ctx.createImageData(columns, SUB);
+    this.image = this.ctx.createImageData(columns, rows);
     this.buffer = document.createElement("canvas");
     this.buffer.width = columns;
-    this.buffer.height = SUB;
+    this.buffer.height = rows;
     this.bufferCtx = this.buffer.getContext("2d");
     this.head = 0;
     this.range = [0, 1];
@@ -128,7 +129,7 @@ export class Strip {
     const [low, high] = this.range;
     const span = high - low || 1;
     const { data } = this.image;
-    for (let k = 0; k < SUB; k++) {
+    for (let k = 0; k < this.rows; k++) {
       const v = max(0, min(255, round((255 * (strength[k] - low)) / span))) * 3;
       const o = (k * this.columns + x) * 4;
       data[o] = LUT[v];
@@ -151,12 +152,12 @@ export class Strip {
   }
   /* Newest column on the right. */
   draw() {
-    const { ctx, buffer, columns, head } = this;
+    const { ctx, buffer, columns, rows, head } = this;
     const { width: w, height: h } = this.canvas;
     this.bufferCtx.putImageData(this.image, 0, 0);
     const cut = round(((columns - head) / columns) * w);
     ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(buffer, head, 0, columns - head, SUB, 0, 0, cut, h);
-    if (head) ctx.drawImage(buffer, 0, 0, head, SUB, cut, 0, w - cut, h);
+    ctx.drawImage(buffer, head, 0, columns - head, rows, 0, 0, cut, h);
+    if (head) ctx.drawImage(buffer, 0, 0, head, rows, cut, 0, w - cut, h);
   }
 }

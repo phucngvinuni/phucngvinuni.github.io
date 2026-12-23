@@ -17,6 +17,16 @@
     {% if page.script %}
       <script defer src="{{ page.script | prepend: '/assets/js/' | relative_url | bust_file_cache }}"></script>
     {% endif %}
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/*.pdf" } }] },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     {% if site.google_analytics %}
       <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
       <script>

@@ -1,0 +1,85 @@
+---
+layout: site
+permalink: /wave/
+title: Wave at me
+description: "This page feels your hand move without a camera. It listens to the echo of a tone that is too high for most adults to hear, the way Wi-Fi sensing listens to the echo of radio."
+script: sonar.min.js
+card: wave
+---
+
+{% capture says %}
+<p id="wave-say" aria-live="polite">This page can feel your hand move, without a camera. Press start, then push your hand towards the screen.</p>
+<p class="actions">
+  <button type="button" class="button" id="wave-start">Start with my microphone</button>
+  <button type="button" class="toggle" id="wave-example">Show an example</button>
+</p>
+{% endcapture %} {% include page_head.liquid pose='stand' w='312' title='Wave at me' text=says %}
+
+<section aria-label="What the microphone hears">
+  <div class="echo">
+    <canvas
+      id="echo"
+      role="img"
+      aria-label="The last seconds of sound around the tone. A trace above the middle line comes from something that is moving closer, and a trace below it from something that is moving away."
+    ></canvas>
+    <span>Moving closer</span>
+    <span>Moving away</span>
+    <b id="echo-label">Simulated example</b>
+  </div>
+  <dl class="readout four">
+    <div>
+      <dt>Your hand</dt>
+      <dd id="wave-way"></dd>
+    </div>
+    <div>
+      <dt>Speed</dt>
+      <dd id="wave-speed"></dd>
+    </div>
+    <div>
+      <dt>Shift of this tone</dt>
+      <dd id="wave-sound"></dd>
+    </div>
+    <div>
+      <dt>Same hand on 5 GHz Wi-Fi</dt>
+      <dd id="wave-wifi"></dd>
+    </div>
+  </dl>
+  <p class="small">
+    Nothing is recorded or sent. It works best with the speakers of a laptop at about half volume, and it does not work with headphones. Children and
+    pets may hear the tone.
+  </p>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">How this works</h2>
+  <div class="now">
+    <p>
+      Your speaker plays one steady tone near 19 kHz. The microphone hears the tone itself, and a faint echo from everything around it. When your hand
+      comes closer, its echo arrives at a slightly higher pitch. When it moves away, the pitch is lower. This is the Doppler effect, the reason a
+      siren changes its pitch as it drives past.
+    </p>
+    <p>
+      The picture shows a narrow band of sound around the tone, and time runs to the right. The bright line in the middle is the tone. Anything above
+      it is coming closer. Anything below it is moving away.
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="wifi">
+  <h2 id="wifi">What this has to do with Wi-Fi</h2>
+  <div class="now">
+    <p>
+      A browser cannot read Wi-Fi signals, so this page uses sound. The idea is the same. A sound wave at this pitch is about 2 cm long and a wave of
+      5 GHz Wi-Fi about 6 cm, so a hand leaves a similar trace in both.
+    </p>
+    <p>
+      Radio also passes through walls, and it comes back with echoes from the whole room. Telling the person from the room is the problem
+      <a href="{{ '/research/#measure' | relative_url }}">I work on</a>.
+    </p>
+    <p class="small">
+      Sensing hands with the speaker and microphone of a laptop is not my idea. It comes from
+      <a href="https://www.microsoft.com/en-us/research/publication/soundwave-using-doppler-effect-sense-gestures/">SoundWave</a>, a project at
+      Microsoft Research from 2012. I wrote this version for the browser.
+    </p>
+  </div>
+</section>

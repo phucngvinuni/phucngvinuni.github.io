@@ -1,16 +1,27 @@
-/* Draws the still poses in assets/img/phuc. Open poses.html after "npm run poses" and call
-   sprite("read", [0.5, 0.12, 4.3, 0.79]) for the painted one, or sprite(..., true) for the Wi-Fi view.
-   The four numbers are the camera: turn, height, distance and the height it looks at. */
-import { Eye, Node, Painter, Vec, box, cylinder, ink, pack, toon, torus } from "./ink.js";
+/* The poses of the character in the page heads, and how each one is looked at.
+   sprites.js draws them to files, and host.js makes them move. */
+import { Eye, Node, Vec, at, box, cylinder, ink, pack, toon, torus } from "./ink.js";
 import { router } from "./rooms.js";
 import { animate } from "./character.js";
 import { drawHero, drawSkeleton, getHero } from "./stage.js";
 
 const { PI, sin, cos, min } = Math;
-const painter = new Painter(document.querySelector("canvas"), true);
-painter.resize(1500, 1000);
 const hero = getHero();
-const eye = new Eye(24, 1.5);
+
+/* camera: turn, height, distance and the height it looks at. frame: the part of the picture that is kept. */
+export const WIDTH = 1500;
+export const HEIGHT = 1000;
+const VIEWS = {
+  read: { camera: [0.5, 0.12, 4.3, 0.79], frame: [510, 80, 921, 946] },
+  build: { camera: [-0.45, 0.14, 4.3, 0.79], frame: [572, 73, 958, 945], mood: "happy" },
+  cv: { camera: [0.3, 0.06, 4.3, 0.84], frame: [474, 98, 927, 975], mood: "happy" },
+  news: { camera: [-0.75, 0.05, 4.3, 0.79], frame: [568, 79, 1031, 949], mood: "wow" },
+  think: { camera: [0.35, 0.08, 4.3, 0.79], frame: [571, 74, 930, 947] },
+  stand: { camera: [0.25, 0.05, 4.3, 0.84], frame: [568, 99, 928, 975] },
+  wave: { camera: [0.2, 0.06, 4.3, 0.84], frame: [535, 100, 904, 975], mood: "happy" },
+  bow: { camera: [-0.6, 0.05, 4.3, 0.75], frame: [637, 131, 1049, 921], mood: "happy" },
+  lost: { camera: [0.4, 0.3, 4.3, 0.62], frame: [521, 166, 901, 838], mood: "wow" },
+};
 
 const place = (node, x, y, z, rx = 0, ry = 0, rz = 0) => {
   node.position.set(x, y, z);
@@ -26,6 +37,7 @@ const both = (f) => {
 
 /* Each pose moves the joints and returns what the character holds. */
 const POSES = {
+  stand() {},
   read({ head, spine }) {
     both((a, s) => {
       a.shoulder.rotation.set(-0.75, 0, s * 0.12);
@@ -48,7 +60,6 @@ const POSES = {
     });
     head.rotation.set(0.1, 0, 0.06);
     L.leg.hip.rotation.x = -0.12;
-    hero.setMood("happy");
     const held = place(router("#ff8a4c"), 0, 0.66, 0.36);
     held.size = 1.4;
     return held;
@@ -59,7 +70,6 @@ const POSES = {
     L.arm.shoulder.rotation.set(0.3, 0, 0.75);
     L.arm.elbow.rotation.set(-0.2, 0, -1.75);
     head.rotation.z = 0.07;
-    hero.setMood("happy");
     hero.root.settle();
     const hand = R.arm.wrist.out(0, -0.04, 0.02);
     return new Node().add(
@@ -74,7 +84,6 @@ const POSES = {
     L.arm.elbow.rotation.set(-0.2, 0, -1.7);
     spine.rotation.x = -0.05;
     head.rotation.x = -0.1;
-    hero.setMood("wow");
     hero.root.settle();
     const [x, y, z] = R.arm.wrist.out(0, -0.03, 0);
     const rim = torus(0.15, 0.014, 10, 30)
@@ -99,7 +108,6 @@ const POSES = {
     spine.rotation.x = 0.62;
     head.rotation.x = 0.1;
     hips.position.z = -0.05;
-    hero.setMood("happy");
   },
   lost({ head }) {
     animate(hero.rig, "crouch", PI / 0.62);
@@ -107,35 +115,40 @@ const POSES = {
       a.shoulder.rotation.set(-1.2, 0, s * 0.1);
       a.elbow.rotation.set(-1.0, 0, -s * 0.5);
     });
-    hero.setMood("wow");
     head.rotation.set(-0.32, 0, 0.12);
   },
   wave() {
     animate(hero.rig, "wave", 0.62);
-    hero.setMood("happy");
   },
 };
 
-window.sprite = (name, [turn, height, distance, y], wifi = false) => {
+/* Puts the character in a pose. Returns what it holds, and the camera. */
+export function strike(name) {
   animate(hero.rig, "stand", 0);
   hero.root.position.set(0, 0, 0);
   hero.root.rotation.set(0, 0, 0);
-  hero.setMood("calm");
+  const { camera, frame, mood = "calm" } = VIEWS[name];
+  hero.setMood(mood);
   const held = POSES[name](hero.rig);
-  const pose = hero.pose();
+  const [turn, height, distance, y] = camera;
+  const eye = new Eye(24, WIDTH / HEIGHT);
   const target = new Vec(0, y, 0);
   eye.look(target.clone().add(new Vec(sin(turn) * cos(height), sin(height), cos(turn) * cos(height)), distance), target);
+  return { held: held && pack(new Node().add(held)), eye, frame, mood };
+}
+
+export function paintPose(painter, { eye, held }, wifi, time = 0.7, lift = 0) {
+  const pose = hero.pose();
   painter.begin(eye);
   painter.vector("uSource", [-1.6, 0.9, 1.2]);
   painter.vector("uLight", [-0.413, 0.661, 0.62]);
   painter.color("uShade", "#b9a3bd");
   painter.color("uTint", "#ffffff");
   painter.number("uReach", wifi ? 99 : 0);
-  painter.number("uTime", 0.7);
+  painter.number("uTime", time);
   painter.number("uReveal", 0);
   drawHero(painter);
-  if (held) painter.draw(pack(new Node().add(held)));
+  if (held) painter.draw(held, { matrices: at([0, lift, 0]) });
   drawHero(painter, true);
   if (wifi) drawSkeleton(painter, pose);
-};
-window.ready = true;
+}

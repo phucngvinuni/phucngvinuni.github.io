@@ -1,4 +1,5 @@
 /* Three little dioramas, each at its own hour of the day. Units are roughly metres. */
+import { rooms } from "./places.js";
 import { Node, toon, ink, pack, picture, box as roundBox, cylinder, plane, sphere } from "./ink.js";
 
 const { sin, cos, PI, random, floor } = Math;
@@ -330,69 +331,12 @@ function corridor(g, { w, d }) {
   return s.walls;
 }
 
-/* What the simulated channel and the camera need to know about each room. */
-export const rooms = {
-  lab: {
-    furnish: lab,
-    w: 3.7,
-    d: 3.0,
-    h: 2.0,
-    tx: [-1.5, 0.79, 0.12],
-    rx: [1.5, 1.0, 0.95],
-    path: [0.72, 0.52],
-    centre: [0.22, 0.16],
-    reflectors: [
-      [-1.47, 0.68, -0.55, 0.9],
-      [1.2, 0.35, -1.36, 0.8],
-      [1.2, 1.3, -1.48, 0.7],
-    ],
-    light: [-0.35, 0.85, 0.7],
-    shade: "#c4b6cf",
-    tint: "#ffffff",
-  },
-  bedroom: {
-    furnish: bedroom,
-    w: 3.2,
-    d: 2.9,
-    h: 2.0,
-    tx: [-1.32, 0.74, -0.18],
-    rx: [1.22, 1.2, 1.05],
-    path: [0.5, 0.36],
-    centre: [-0.38, 0.5],
-    reflectors: [
-      [0.83, 0.3, -0.5, 1.3],
-      [-1.3, 0.6, -0.62, 0.8],
-      [-0.08, 0.3, -1.22, 0.4],
-    ],
-    light: [-0.6, 0.7, 0.62],
-    shade: "#b793b4",
-    tint: "#fff0e4",
-  },
-  corridor: {
-    furnish: corridor,
-    w: 4.9,
-    d: 1.75,
-    h: 2.0,
-    tx: [-2.2, 1.3, 0.48],
-    rx: [2.2, 1.3, 0.42],
-    path: [1.45, 0.2],
-    centre: [0, 0.3],
-    reflectors: [
-      [0.95, 0.77, -0.7, 1.3],
-      [2.1, 0.8, -0.86, 1.0],
-      [-1.1, 0.4, -0.65, 0.6],
-    ],
-    light: [-0.45, 0.8, 0.75],
-    shade: "#9a9fd6",
-    tint: "#e4e9ff",
-  },
-};
-
 /* The furniture, packed for drawing. A room is only built when somebody looks into it. */
 export function furnish(room) {
   if (room.drawing) return room.drawing;
   const g = new Node();
-  room.walls = room.furnish(g, room);
+  const build = room === rooms.lab ? lab : room === rooms.bedroom ? bedroom : corridor;
+  room.walls = build(g, room);
   for (const [spot, color, turn] of [
     [room.tx, "#ff8a4c", room.tx[0] < 0 ? 1 : -1],
     [room.rx, "#58b07a", -0.7],

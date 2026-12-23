@@ -802,7 +802,7 @@ caption {
 }
 .calculator {
   --raw: #245ee4;
-  --semantic: #00877d;
+  --semantic: #007a71;
   scroll-margin-top: 20px;
   display: grid;
   grid-template-columns: minmax(295px, 1fr) minmax(0, 1.85fr);

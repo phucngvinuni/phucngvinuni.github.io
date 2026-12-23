@@ -2,7 +2,8 @@
    Two stages can share the world: each sets the scene up again before it draws. */
 import { Eye, Node, Painter, Vec, along, at, cylinder, disc, ink, pack, sphere, toon } from "./ink.js";
 import { buildCharacter, animate, EDGES } from "./character.js";
-import { rooms, furnish } from "./rooms.js";
+import { rooms } from "./places.js";
+import { furnish } from "./rooms.js";
 import { distance } from "./channel.js";
 
 const { sin, cos, max, min, hypot, atan2 } = Math;

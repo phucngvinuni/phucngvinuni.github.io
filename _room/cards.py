@@ -14,6 +14,7 @@ C = [
     ("cv", "CV", "Research, publications, education and awards.", "phuc/cv.webp", "pose"),
     ("news", "News", "Papers, awards and moves since I started at VinUniversity.", "phuc/news.webp", "pose"),
     ("thanks", "With thanks", "To my mentors, colleagues, teachers, family and friends.", "phuc/bow.webp", "pose"),
+    ("wave", "Wave at me", "This page can feel your hand move, without a camera.", "phuc/wave.webp", "pose"),
     ("aquaculture", "Smart marine aquaculture", "From tanks in Hanoi to floating cages at sea.", "thumbs/nha-phu.webp", "photo"),
     (
         "wincart",

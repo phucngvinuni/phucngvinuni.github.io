@@ -659,6 +659,8 @@ export class Eye {
   constructor(angle, shape = 1) {
     this.half = tan((angle * PI) / 360);
     this.shape = shape;
+    /* The part of the picture to draw, as left, top, right and bottom from 0 to 1. */
+    this.crop = [0, 0, 1, 1];
     this.position = new Vec();
     this.right = new Vec();
     this.up = new Vec();
@@ -682,7 +684,7 @@ export class Eye {
     const sy = 1 / this.half;
     const a = -(far + near) / (far - near);
     const c = (-2 * far * near) / (far - near);
-    return [
+    const m = [
       r.x * sx,
       u.x * sy,
       b.x * a,
@@ -700,5 +702,11 @@ export class Eye {
       -b.dot(p) * a + c,
       b.dot(p),
     ];
+    const [left, top, right, bottom] = this.crop;
+    for (let i = 0; i < 16; i += 4) {
+      m[i] = (m[i] - (left + right - 1) * m[i + 3]) / (right - left);
+      m[i + 1] = (m[i + 1] - (1 - top - bottom) * m[i + 3]) / (bottom - top);
+    }
+    return m;
   }
 }
