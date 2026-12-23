@@ -27,7 +27,7 @@
 >
   {% if entry.thumb %}
     <img
-      class="paper-thumb"
+      class="paper-thumb{% if entry.thumb_tone %} {{ entry.thumb_tone }}{% endif %}"
       src="{{ entry.thumb | prepend: '/assets/img/thumbs/' | relative_url }}"
       alt=""
       width="480"
@@ -111,6 +111,9 @@
       {%- endif %}
       {% if entry.code -%}
         <a href="{{ entry.code }}">Code</a>
+      {%- endif %}
+      {% if entry.demo -%}
+        <a href="{{ entry.demo | prepend: '/research/#' | relative_url }}">Try the idea</a>
       {%- endif %}
       {% if entry.abstract %}
         <details>

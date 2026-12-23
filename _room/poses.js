@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { shared } from "./toon.js";
-import { buildCharacter, animate } from "./character.js";
+import { buildCharacter, animate, EDGES } from "./character.js";
 import { buildRooms } from "./rooms.js";
 const r = new THREE.WebGLRenderer({ canvas: document.querySelector("#c"), antialias: true, alpha: true, preserveDrawingBuffer: true });
 r.setSize(1500, 1000, false);
@@ -56,10 +56,33 @@ const rb = (w, h, d, c, x, y, z) => {
   return m;
 };
 window.clearProp = () => prop.clear();
-window.sprite = (name, cam) => {
+/* The skeleton that the Wi-Fi view shows. */
+const skeleton = new THREE.Group();
+s.add(skeleton);
+function drawSkeleton() {
+  const at = ch.pose().map((v) => new THREE.Vector3(...v));
+  for (const [a, b] of EDGES) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0105, at[a].distanceTo(at[b]) || 0.001, 8), new THREE.MeshBasicMaterial({ color: "#fff3dc", depthTest: false, transparent: true }));
+    m.position.copy(at[a]).add(at[b]).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), at[b].clone().sub(at[a]).normalize());
+    m.renderOrder = 10;
+    skeleton.add(m);
+  }
+  at.forEach((v, i) => {
+    if (i === 9) return;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.024, 14, 10), new THREE.MeshBasicMaterial({ color: "#ff9a52", depthTest: false, transparent: true }));
+    m.position.copy(v);
+    m.renderOrder = 11;
+    skeleton.add(m);
+  });
+}
+window.sprite = (name, cam, wifi) => {
   for (const k in rooms) rooms[k].group.visible = false;
   prop.clear();
-  shared.uReach.value = 0;
+  skeleton.clear();
+  shared.uReach.value = wifi ? 99 : 0;
+  shared.uTime.value = 0.7;
+  shared.uSource.value.set(-1.6, 0.9, 1.2);
   shared.uTint.value.set("#ffffff");
   shared.uShade.value.set("#b9a3bd");
   shared.uLight.value.set(-0.5, 0.8, 0.75).normalize();
@@ -147,6 +170,14 @@ window.sprite = (name, cam) => {
     m.rotation.set(1.25, 0, 0);
     prop.add(m);
   }
+  if (name === "think") {
+    A.shoulder.rotation.set(-1.02, 0, -0.16);
+    A.elbow.rotation.set(-1.95, 0, -0.42);
+    B.shoulder.rotation.set(-0.5, 0, -0.16);
+    B.elbow.rotation.set(-1.0, 0, 1.05);
+    g.head.rotation.set(-0.06, -0.1, -0.1);
+    g.R.leg.hip.rotation.x = -0.1;
+  }
   if (name === "bow") {
     both((a, s) => {
       a.shoulder.rotation.set(-0.5, 0, s * 0.1);
@@ -167,6 +198,7 @@ window.sprite = (name, cam) => {
     g.head.rotation.x = -0.32;
     g.head.rotation.z = 0.12;
   }
+  if (wifi) drawSkeleton();
   const [az, el, dist, y] = cam;
   cam_.position.set(dist * Math.sin(az) * Math.cos(el), y + dist * Math.sin(el), dist * Math.cos(az) * Math.cos(el));
   cam_.lookAt(0, y, 0);

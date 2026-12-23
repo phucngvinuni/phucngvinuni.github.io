@@ -78,7 +78,7 @@
     U+FEFF, U+FFFD;
 }
 
-/* Paper, ink, and the clay of the hoodie */
+/* Paper, ink, and the clay of the hoodie. --edge is every drawn outline. */
 :root {
   color-scheme: light;
   --paper: #faf7f0;
@@ -86,10 +86,14 @@
   --wash: #f1ebdf;
   --line: #ddd4c4;
   --ink: #231d20;
+  --edge: #231d20;
   --soft: #625857;
   --clay: #b8431f;
   --glow: #fbe3c8;
   --night: #40568f;
+  --on-clay: #fff;
+  --good: #2f7d4f;
+  --charge: #f0b441;
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "Be Vietnam Pro", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -107,6 +111,7 @@
   box-sizing: border-box;
 }
 html {
+  background: var(--paper);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 24px;
 }
@@ -229,6 +234,7 @@ button {
   text-decoration: none;
   font-weight: 600;
   padding: 10px 18px;
+  border: 0;
   border-radius: 8px;
 }
 .button:hover {
@@ -250,6 +256,7 @@ button {
 .site-header nav {
   display: flex;
   gap: 26px;
+  margin-left: auto;
 }
 .site-header nav a {
   color: var(--ink);
@@ -262,6 +269,93 @@ button {
 }
 .site-header nav a[aria-current] {
   border-color: var(--clay);
+}
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 2px solid var(--clay);
+  border-radius: 8px;
+  color: var(--clay);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 6px 12px;
+}
+.view-switch path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.view-switch:hover {
+  background: var(--glow);
+}
+.view-switch[aria-pressed="true"] {
+  background: var(--clay);
+  color: var(--on-clay);
+}
+
+/* Wi-Fi view: the page in the colors of the signal strip. A wave spreads from the button that was pressed. */
+:root[data-view="wifi"] {
+  color-scheme: dark;
+  --paper: #0e0c2e;
+  --card: #191645;
+  --wash: #1d1a4e;
+  --line: #3a3580;
+  --ink: #f7ecd9;
+  --edge: #7189de;
+  --soft: #c1b9dc;
+  --clay: #ff9d57;
+  --glow: #2b1c58;
+  --night: #a9bdff;
+  --on-clay: #0e0c2e;
+  --good: #6fd39b;
+  --charge: #f5ab4b;
+}
+:root[data-view="wifi"] :is(.project, .panel) img,
+:root[data-view="wifi"] .paper-thumb {
+  filter: url(#as-signal);
+}
+:root[data-view="wifi"] .paper-thumb.light {
+  filter: url(#as-signal-light);
+}
+.on-wifi,
+:root[data-view="wifi"] .on-paper {
+  display: none;
+}
+:root[data-view="wifi"] .on-wifi {
+  display: block;
+}
+.wavefront {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  pointer-events: none;
+  view-transition-name: wavefront;
+}
+.wavefront circle {
+  fill: none;
+  stroke: #ff9a52;
+  stroke-width: 5;
+}
+.wavefront circle + circle {
+  stroke: #7189de;
+  stroke-width: 2;
+  opacity: 0.7;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(wavefront),
+::view-transition-new(wavefront) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-sweep="back"]::view-transition-old(root) {
+  z-index: 1;
 }
 
 main > section,
@@ -298,7 +392,7 @@ main > .hero {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
 }
 .who h1 {
   font-size: 1.3rem;
@@ -382,7 +476,7 @@ main > .hero {
   width: 100%;
   height: 58px;
   margin-top: 10px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 4px;
   background: #161442;
 }
@@ -426,7 +520,7 @@ main > .hero {
 }
 .toggle[aria-pressed="true"] {
   background: var(--clay);
-  color: #fff;
+  color: var(--on-clay);
 }
 .play {
   margin-left: auto;
@@ -476,7 +570,7 @@ main > .hero {
   width: 184px;
   aspect-ratio: 4/3;
   object-fit: cover;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 4px;
   background: #fff;
 }
@@ -608,7 +702,7 @@ main > .hero {
 /* Wi-Fi demos */
 .pair {
   position: relative;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--edge);
   background: var(--ink);
 }
 .pair video {
@@ -620,14 +714,14 @@ main > .hero {
   inset: 0 auto 0 50%;
   width: 6px;
   margin-left: -3px;
-  background: var(--ink);
+  background: var(--edge);
 }
 .tag {
   position: absolute;
   bottom: 12px;
   left: 12px;
   background: var(--card);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 8px;
   padding: 3px 12px;
   font-size: 0.9rem;
@@ -649,7 +743,7 @@ main > .hero {
 }
 .blind video {
   width: 100%;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--edge);
   background: var(--ink);
 }
 .blind h3 {
@@ -673,6 +767,118 @@ main > .hero {
   font-size: 0.93rem;
 }
 
+/* The guessing game */
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 44px;
+  align-items: center;
+  margin-top: 64px;
+}
+.game-intro {
+  grid-column: 1/-1;
+  max-width: 74ch;
+}
+.game h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+.game-stage {
+  position: relative;
+  height: 460px;
+}
+.game-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.game-status {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.game-signal {
+  position: relative;
+}
+.game-signal canvas {
+  width: 100%;
+  height: 112px;
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  background: #161442;
+}
+.playhead {
+  position: absolute;
+  inset: 2px auto 2px 0;
+  width: 3px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #161442;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.examples button {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  padding: 6px 6px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.examples canvas {
+  width: 100%;
+  height: 52px;
+  border-radius: 3px;
+  margin-bottom: 7px;
+  background: #161442;
+}
+.examples button:not(:disabled):hover {
+  background: var(--glow);
+}
+.examples button:disabled {
+  cursor: default;
+  color: var(--soft);
+  border-color: var(--line);
+}
+.examples [data-mark="right"]:disabled {
+  color: var(--ink);
+  border-color: var(--good);
+  box-shadow: 0 0 0 2px var(--good);
+}
+.examples [data-mark="wrong"]:disabled {
+  color: var(--ink);
+  border-color: var(--clay);
+  border-style: dashed;
+}
+.game-answer {
+  min-height: 118px;
+  margin-top: 14px;
+}
+.game-answer .button {
+  margin-top: 10px;
+}
+.game-score {
+  font: 600 1.32rem/1.35 var(--serif);
+  margin-bottom: 8px;
+}
+.game-end p + p {
+  margin-bottom: 12px;
+}
+.game[data-done] :is(.game-status, .game-signal, .examples, .game-answer) {
+  display: none;
+}
+.game[data-flat] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.game[data-flat] .game-stage {
+  display: none;
+}
+
 /* Hardware, laid out as a manga page */
 .manga {
   display: grid;
@@ -693,7 +899,7 @@ main > .hero {
 }
 .panels path {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--edge);
   stroke-width: 4;
   vector-effect: non-scaling-stroke;
   stroke-linejoin: miter;
@@ -740,7 +946,7 @@ main > .hero {
   left: 16px;
   top: 16px;
   background: var(--card);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 8px;
   padding: 5px 14px;
   font-weight: 600;
@@ -749,7 +955,7 @@ main > .hero {
 .note {
   position: relative;
   background: var(--card);
-  border: 3px solid var(--ink);
+  border: 3px solid var(--edge);
   padding: 14px 18px 16px;
 }
 .note h3 a {
@@ -826,6 +1032,211 @@ main > .hero {
   margin-top: 6px;
 }
 
+/* Research: an idea on the left, a small working model of it on the right */
+.lead {
+  max-width: 62ch;
+  font: 400 1.2rem/1.5 var(--serif);
+  color: var(--soft);
+}
+.idea {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px 56px;
+  align-items: center;
+  margin-top: 52px;
+}
+.idea h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+.idea p + p {
+  margin-top: 12px;
+}
+.toy {
+  background: var(--card);
+  border: 3px solid var(--edge);
+  border-radius: 8px;
+  padding: 18px 20px 16px;
+}
+.toy canvas {
+  width: 100%;
+}
+.toy .tall {
+  height: 292px;
+}
+.toy .tokens {
+  height: 92px;
+}
+.toy figcaption {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.toy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+.toy-controls output {
+  font: 400 0.93rem/1.4 var(--mono);
+}
+.toy-text {
+  margin-top: 10px;
+}
+#budget .toy-text {
+  min-height: 5em;
+}
+.range {
+  display: block;
+  margin-top: 14px;
+}
+.range span {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.range input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--clay);
+  cursor: pointer;
+}
+.readout {
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.readout dt {
+  font: 400 0.84rem/1.4 var(--sans);
+  color: var(--soft);
+}
+.readout dd {
+  font: 600 1.45rem/1.3 var(--serif);
+}
+.strips {
+  display: grid;
+  gap: 4px;
+}
+.strips canvas {
+  height: 62px;
+  border-radius: 4px;
+  background: #161442;
+}
+.strips span {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.scale svg {
+  width: 100%;
+  fill: var(--night);
+}
+.scale .one {
+  fill: var(--clay);
+  margin-top: 18px;
+}
+.scale p {
+  margin-top: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pictures canvas {
+  aspect-ratio: 4/3;
+  border-radius: 4px;
+  background: #000;
+}
+.pictures [tabindex] {
+  cursor: grab;
+  touch-action: none;
+}
+.pictures [tabindex]:active {
+  cursor: grabbing;
+}
+.pictures span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+.time i {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+}
+.key {
+  white-space: nowrap;
+}
+.key::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  vertical-align: -0.05em;
+  background: var(--charge);
+}
+.key.send::before {
+  background: var(--night);
+}
+.key.fresh::before {
+  background: var(--clay);
+}
+.key.kept::before {
+  background: var(--night);
+  opacity: 0.45;
+}
+.key + .key {
+  margin-left: 18px;
+}
+.frames {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 5px;
+}
+.frames i {
+  aspect-ratio: 80/62;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  transition: background-color 0.25s;
+}
+.frames .kept {
+  background: color-mix(in srgb, var(--night) 45%, transparent);
+  border-color: transparent;
+}
+.frames .fresh {
+  background: var(--clay);
+  border-color: transparent;
+}
+.now > p {
+  max-width: 74ch;
+}
+.now > p + p {
+  margin-top: 12px;
+}
+
 /* Inner pages: the character says the introduction */
 .page-head {
   margin-top: 26px;
@@ -833,7 +1244,7 @@ main > .hero {
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 3px solid var(--edge);
 }
 .page-head > div:first-child {
   padding-bottom: 34px;
@@ -849,7 +1260,7 @@ main > .hero {
   position: relative;
   margin-top: 22px;
   background: var(--card);
-  border: 3px solid var(--ink);
+  border: 3px solid var(--edge);
   border-radius: 22px;
   padding: 18px 24px;
   max-width: 640px;
@@ -868,7 +1279,7 @@ main > .hero {
 }
 .bubble::before {
   border-width: 0 0 21px 32px;
-  border-left-color: var(--ink);
+  border-left-color: var(--edge);
   margin-left: 0;
 }
 .bubble::after {
@@ -897,7 +1308,7 @@ main > .page-head ~ section {
 .project img {
   aspect-ratio: 16/9;
   object-fit: cover;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 4px;
   background: #fff;
 }
@@ -1160,7 +1571,7 @@ main > .page-head ~ .cv-section {
   right: 8px;
   top: 8px;
   background: var(--card);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 8px;
   padding: 5px 12px;
 }
@@ -1208,6 +1619,36 @@ main > .page-head ~ .cv-section {
     gap: 18px;
     margin-top: 36px;
   }
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px;
+  }
+  .game-stage {
+    height: 74vw;
+    margin-inline: -14px;
+  }
+  .game-signal canvas {
+    height: 84px;
+  }
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .examples canvas {
+    height: 40px;
+  }
+  .idea {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+  .toy {
+    padding: 14px 14px 12px;
+  }
+  .toy .tall {
+    height: 250px;
+  }
+  .frames {
+    gap: 3px;
+  }
   .pair .tag {
     font-size: 0.78rem;
     padding: 1px 8px;
@@ -1229,12 +1670,25 @@ main > .page-head ~ .cv-section {
     font-size: 1.7rem;
   }
   .site-header .wrap {
-    flex-direction: column;
-    padding-block: 16px 8px;
-    gap: 4px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-block: 14px 6px;
+    gap: 6px 12px;
   }
   .site-header nav {
-    gap: 20px;
+    order: 1;
+    flex-basis: 100%;
+    margin: 0;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 0.93rem;
+  }
+  .site-header nav a {
+    padding-block: 8px;
+  }
+  .view-switch {
+    font-size: 0.86rem;
+    padding: 5px 10px;
   }
   main > section,
   .split {
@@ -1293,7 +1747,7 @@ main > .page-head ~ .cv-section {
     position: relative;
     inset: auto;
     clip-path: none;
-    border: 3px solid var(--ink);
+    border: 3px solid var(--edge);
   }
   .panel img,
   .panel video {
@@ -1328,7 +1782,7 @@ main > .page-head ~ .cv-section {
   #motion-choice {
     order: 2;
   }
-  .toggle {
+  .room-controls .toggle {
     order: 3;
   }
   .n1,
@@ -1416,6 +1870,6 @@ main > .page-head ~ .cv-section {
     display: none;
   }
 }
-.hot {
+:root:not([data-view="wifi"]) .hot {
   --clay: #9c3614;
 }

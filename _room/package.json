@@ -3,7 +3,9 @@
   "private": true,
   "description": "Source of the 3D room on the home page",
   "scripts": {
-    "build": "esbuild main.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/room.min.js"
+    "build": "npm run room && npm run ideas",
+    "room": "esbuild main.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/room.min.js",
+    "ideas": "esbuild ideas.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/ideas.min.js"
   },
   "dependencies": {
     "three": "0.188.0"

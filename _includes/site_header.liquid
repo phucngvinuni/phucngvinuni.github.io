@@ -1,4 +1,4 @@
-{% assign menu = 'Publications,Projects,CV,News' | split: ',' %}
+{% assign menu = 'Research,Publications,Projects,CV,News' | split: ',' %}
 <header class="site-header">
   <div class="wrap">
     <a
@@ -22,5 +22,11 @@
         </a>
       {% endfor %}
     </nav>
+    <button type="button" class="view-switch" aria-pressed="false">
+      <svg viewBox="0 0 24 20" width="20" height="17" aria-hidden="true">
+        <path d="M2.5 7.6a13.4 13.4 0 0 1 19 0M6 11.4a8.5 8.5 0 0 1 12 0M9.4 15a3.7 3.7 0 0 1 5.2 0" />
+      </svg>
+      <span class="nb">Wi-Fi view</span>
+    </button>
   </div>
 </header>

@@ -9,6 +9,7 @@ export const shared = {
   uSource: { value: new THREE.Vector3() },
   uReach: { value: 0 },
   uTime: { value: 0 },
+  uReveal: { value: 0 },
 };
 
 const vertex = `
@@ -25,7 +26,7 @@ const vertex = `
 
 const fragment = `
   uniform vec3 uColor, uLight, uShade, uTint, uSource;
-  uniform float uReach, uTime, uGloss, uFlat, uBody, uIsHull, uHasMap, uAlpha;
+  uniform float uReach, uTime, uReveal, uGloss, uFlat, uBody, uIsHull, uHasMap, uAlpha;
   uniform sampler2D uMap;
   varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying vec3 vV;
   void main(){
@@ -46,6 +47,11 @@ const fragment = `
 
     float d = distance(vW, uSource);
     float seen = smoothstep(uReach + .02, uReach - .02, d);
+    /* In the guessing game the wave uncovers the painted world, and nobody shows before it arrives. */
+    if (uReveal > .5) {
+      if (uBody > .5 && seen < .5) discard;
+      seen = 1.0 - seen;
+    }
     float rim = pow(1.0 - max(dot(n, vV), 0.0), 1.6);
     float ring = smoothstep(.86, 1.0, sin(d * 15.0 - uTime * 7.0));
     vec3 night = vec3(.010,.013,.050) + vec3(.012,.016,.045) * max(l, 0.0);

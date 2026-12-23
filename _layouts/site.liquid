@@ -12,14 +12,20 @@
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
     {% include metadata.liquid %}
+    <meta name="theme-color" content="#faf7f0">
+    <script>
+      try {
+        if (localStorage.getItem('view') === 'wifi') document.documentElement.setAttribute('data-view', 'wifi');
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
     <link rel="icon" type="image/png" href="{{ '/assets/img/phuc/icon.png' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/img/phuc/icon.png' | relative_url }}">
     <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
     <script defer src="{{ '/assets/js/site.js' | relative_url | bust_file_cache }}"></script>
-    {% if page.url == '/' %}
-      <script defer src="{{ '/assets/js/room.min.js' | relative_url | bust_file_cache }}"></script>
+    {% if page.script %}
+      <script defer src="{{ page.script | prepend: '/assets/js/' | relative_url | bust_file_cache }}"></script>
     {% endif %}
     {% if site.enable_google_analytics and site.google_analytics %}
       <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
@@ -44,5 +50,6 @@
       {{ content }}
     </main>
     {% include site_footer.liquid %}
+    {% include signal_filters.liquid %}
   </body>
 </html>

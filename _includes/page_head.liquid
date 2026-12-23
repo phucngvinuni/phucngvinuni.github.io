@@ -1,8 +1,10 @@
-{% comment %} Page title with the character saying the intro. Pass pose, title and text. {% endcomment %}
+{% comment %} Page title with the character saying the intro. Pass pose, w, title and text. {% endcomment %}
+{% assign drawing = include.pose | prepend: '/assets/img/phuc/' %}
 <header class="page-head">
   <div>
     <h1>{{ include.title }}</h1>
     <div class="bubble">{{ include.text }}</div>
   </div>
-  <img src="{{ include.pose | prepend: '/assets/img/phuc/' | append: '.webp' | relative_url }}" alt="" width="{{ include.w }}" height="760">
+  <img class="on-paper" src="{{ drawing | append: '.webp' | relative_url }}" alt="" width="{{ include.w }}" height="760">
+  <img class="on-wifi" src="{{ drawing | append: '-wifi.webp' | relative_url }}" alt="" width="{{ include.w }}" height="760" loading="lazy">
 </header>

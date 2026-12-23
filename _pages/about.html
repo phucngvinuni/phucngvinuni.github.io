@@ -2,20 +2,27 @@
 layout: site
 title: about
 permalink: /
+script: room.min.js
 description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity working on wireless sensing and semantic communications. First author at IEEE INFOCOM 2027."
 ---
 
 <section class="hero" aria-labelledby="name">
   <div class="intro">
     <div class="who">
-      <img src="{{ '/assets/img/thumbs/portrait.webp' | relative_url }}" alt="Portrait of Nguyen Hong Phuc" width="240" height="240" />
+      <img
+        class="on-paper"
+        src="{{ '/assets/img/thumbs/portrait.webp' | relative_url }}"
+        alt="Portrait of Nguyen Hong Phuc"
+        width="240"
+        height="240"
+      />
+      <img class="on-wifi" src="{{ '/assets/img/phuc/face-wifi.webp' | relative_url }}" alt="" width="240" height="240" loading="lazy" />
       <h1 id="name">Nguyen Hong Phuc</h1>
     </div>
     <p class="statement">Hi, I’m Phuc.</p>
     <p>
       I’m in my final year of Electrical Engineering at VinUniversity in Hanoi, and I work on wireless sensing and semantic communications. I want
-      Wi-Fi to find people in rooms the model has never seen, to send only the part of the signal that matters, and to do it on small devices. I’m
-      also exploring quantum communications.
+      Wi-Fi to find people in rooms the model has never seen, to send only the part of the signal that matters, and to do it on small devices.
     </p>
     <p><strong>I’m looking for a funded PhD position starting in Fall 2027.</strong></p>
     <ul class="contact">
@@ -146,6 +153,45 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
         <li><strong>“Walking around.”</strong> I stood up and came closer. Partial.</li>
       </ol>
       <p class="small">Three clips I selected, so a demo and not a benchmark.</p>
+    </div>
+  </div>
+
+  <div class="game" id="game" hidden>
+    <div class="game-intro">
+      <h3>Now you be the model</h3>
+      <p>
+        Below are four labelled signals from the lab. Use them to tell what I am doing in a room you cannot see. Simulated in your browser, like the
+        room at the top of the page.
+      </p>
+    </div>
+    <div class="game-stage">
+      <canvas id="game-room" role="img" aria-label="A dark room. After you answer, a wave from the router uncovers it."></canvas>
+    </div>
+    <div class="game-board">
+      <p id="game-status" class="game-status" aria-live="polite"></p>
+      <div class="game-signal">
+        <canvas id="game-strip" role="img" aria-label="Four seconds of simulated Wi-Fi signal from the hidden room"></canvas>
+        <i class="playhead" hidden></i>
+      </div>
+      <div class="examples" role="group" aria-label="Pick the matching example from the lab">
+        <button type="button" data-value="walk"><canvas></canvas>Walking</button>
+        <button type="button" data-value="wave"><canvas></canvas>Waving</button>
+        <button type="button" data-value="crouch"><canvas></canvas>Crouching</button>
+        <button type="button" data-value="empty"><canvas></canvas>Nobody there</button>
+      </div>
+      <div class="game-answer">
+        <p id="game-result" aria-live="polite"></p>
+        <button type="button" id="game-next" class="button" hidden>Next signal</button>
+      </div>
+      <div id="game-end" class="game-end" hidden>
+        <p id="game-score" class="game-score"></p>
+        <p><span id="game-verdict"></span></p>
+        <p>
+          On the MM-Fi benchmark, the pose error of SemPose-Fi in a new environment is 354.0 mm. After it adapts to the new signal, without any
+          labels, it is 266.4 mm. <a href="https://arxiv.org/abs/2612.22460">Read the paper</a>
+        </p>
+        <button type="button" id="game-again" class="button">Play again</button>
+      </div>
     </div>
   </div>
 </section>

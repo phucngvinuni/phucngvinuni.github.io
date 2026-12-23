@@ -278,7 +278,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/css/site.css", "assets/js/room.min.js", "assets/js/search/*.js", "assets/libs/**/*"]
+  exclude: ["robots.txt", "assets/css/site.css", "assets/js/room.min.js", "assets/js/ideas.min.js", "assets/js/search/*.js", "assets/libs/**/*"]
   uglifier_args:
     harmony: true
 
@@ -365,6 +365,8 @@ filtered_bibtex_keywords:
     home,
     topic,
     thumb,
+    thumb_tone,
+    demo,
     tldr,
   ]
 

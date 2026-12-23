@@ -7,7 +7,7 @@ nav: true
 nav_order: 2
 ---
 
-{% capture says %}<p>Most of these ask the same question: how much does a sensor need to send for the other side to understand it? Citations are on <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>.</p>{% endcapture %}
+{% capture says %}<p>Most of these ask the same question: how much does a sensor need to send for the other side to understand it? You can <a href="{{ '/research/' | relative_url }}">try some of the ideas</a>. Citations are on <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>.</p>{% endcapture %}
 {% include page_head.liquid pose='read' w='361' title='Publications' text=says %}
 
 <div class="choice filters" id="paper-filter" role="group" aria-label="Filter papers">

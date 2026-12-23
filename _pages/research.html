@@ -1,0 +1,242 @@
+---
+layout: site
+permalink: /research/
+title: Research
+description: "How Nguyen Hong Phuc works on Wi-Fi sensing and semantic communications: what to measure, what to send, and how to run it on small devices. With small models to try in the browser."
+script: ideas.min.js
+---
+
+{% capture says %}
+<p>My work comes back to three questions: what to measure, what to send, and how to do it on a small device.</p>
+<p>The figures here are small models that run in your browser. Move things and see what happens.</p>
+{% endcapture %} {% include page_head.liquid pose='think' w='313' title='Research' text=says %}
+
+<section aria-labelledby="measure">
+  <h2 id="measure">What to measure</h2>
+  <p class="lead">A Wi-Fi signal carries the person and the room together. I want to keep the part that belongs to the person.</p>
+
+  <article class="idea" id="cmambapose">
+    <div>
+      <h3>Fix the clocks, keep the phase</h3>
+      <p>
+        At 5 GHz a wave is about 6 cm long, so a hand that moves 3 cm can shift its echo by a full cycle. That makes the phase of the signal very
+        sensitive to movement. It is also hard to use, because two routers never share a clock, and every packet arrives with a random tilt and shift.
+      </p>
+      <p>
+        Fit a straight line to each packet and subtract it, and the movement appears. <span class="nb">C-MambaPose</span> then carries the phase through the whole network. In
+        a new environment its error is 298.5 mm. With signal strength alone it is 365.5 mm.
+      </p>
+      <p class="paper-links"><a href="{{ '/publications/#nguyen2026cmambapose' | relative_url }}">C-MambaPose, IEEE RIVF 2026</a></p>
+    </div>
+    <figure id="clocks" class="toy">
+      <canvas class="tall" role="img" aria-label="Phase against subcarrier for the last 26 packets, one line per packet"></canvas>
+      <div class="toy-controls"><button type="button" class="toggle" aria-pressed="false">Remove the clock error</button></div>
+      <figcaption>
+        Phase in radians across the 56 subcarriers. One line is one packet, and the newest is orange. Someone is walking through a simulated lab.
+      </figcaption>
+    </figure>
+  </article>
+
+  <article class="idea" id="sempose">
+    <div>
+      <h3>Tell the room from the person</h3>
+      <p>
+        The same walk looks different in every room, because walls and furniture reflect the signal in their own way. A model trained in one room
+        learns that room too.
+      </p>
+      <p>
+        SemPose-Fi learns two codebooks, one for the pose and one for the room. In a new room it adapts from unlabelled signal, while the pose decoder
+        on the server stays as it was. On the MM-Fi benchmark this takes the error in an unseen environment from 354.0 to 266.4 mm.
+      </p>
+      <p class="paper-links">
+        <a href="https://phucngvinuni.github.io/SemPose-Fi/">SemPose-Fi, IEEE INFOCOM 2027</a> <a href="{{ '/#game' | relative_url }}">Try to be the model</a>
+      </p>
+    </div>
+    <figure id="three-rooms" class="toy">
+      <div class="strips">
+        <canvas data-room="lab" role="img" aria-label="Signal of a walk in the lab"></canvas>
+        <span>Lab</span>
+        <canvas data-room="bedroom" role="img" aria-label="Signal of the same walk in the bedroom"></canvas>
+        <span>Bedroom</span>
+        <canvas data-room="corridor" role="img" aria-label="Signal of the same walk in the corridor"></canvas>
+        <span>Corridor</span>
+      </div>
+      <figcaption>One person walking at the same pace in three simulated rooms. Time runs to the right, and each row is one subcarrier.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section aria-labelledby="send">
+  <h2 id="send">What to send</h2>
+  <p class="lead">Once a device knows what matters in a signal, it can leave the rest behind.</p>
+
+  <article class="idea" id="payload">
+    <div>
+      <h3>193 bytes instead of 41,059</h3>
+      <p>
+        In SemPose-Fi the device sends only the codes for the pose. The codes for the room, and the raw signal, stay on the device. We measured this
+        on a Raspberry Pi 4 and a server 24.6 km apart in northern Vietnam.
+      </p>
+      <p class="paper-links"><a href="https://phucngvinuni.github.io/SemPose-Fi/#deployment">The deployment</a></p>
+    </div>
+    <figure class="toy scale">
+      <svg viewBox="0 0 710 30" role="img" aria-label="213 small squares">
+        <defs>
+          <pattern id="byte" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="8" /></pattern>
+        </defs>
+        <rect width="710" height="30" fill="url(#byte)" />
+      </svg>
+      <p>Raw signal for one frame, 213 squares</p>
+      <svg class="one" viewBox="0 0 710 10" role="img" aria-label="One small square"><rect width="8" height="8" /></svg>
+      <p>Pose codes for the same frame, one square</p>
+      <figcaption>Drawn to scale. Every square is 193 bytes.</figcaption>
+    </figure>
+  </article>
+
+  <article class="idea" id="tinysense">
+    <div>
+      <h3>Short codes for likely signals</h3>
+      <p>
+        TinySense+ turns Wi-Fi measurements into a sequence of numbers from a small dictionary. If the device can guess the next number, it can send it
+        in fewer bits. If the server can guess it too, the device can stop early.
+      </p>
+      <p class="paper-links"><a href="{{ '/publications/#nguyen2026tinysenseplus' | relative_url }}">TinySense+, preprint</a></p>
+    </div>
+    <figure id="budget" class="toy">
+      <canvas class="tokens" role="img" aria-label="A row of 32 codes. The width of each code is the number of bits it takes."></canvas>
+      <label class="range">
+        <span>Add one step at a time</span>
+        <input type="range" min="0" max="4" step="1" value="0" />
+      </label>
+      <p class="toy-text" data-out="text" aria-live="polite"></p>
+      <dl class="readout">
+        <div>
+          <dt>Bits per code</dt>
+          <dd data-out="bits"></dd>
+        </div>
+        <div>
+          <dt>Compression</dt>
+          <dd data-out="size"></dd>
+        </div>
+        <div>
+          <dt>Joints within 20% (PCK20)</dt>
+          <dd data-out="pck"></dd>
+        </div>
+      </dl>
+      <figcaption>The three numbers are from the ablation on MM-Fi in the preprint. The row of codes is an illustration.</figcaption>
+    </figure>
+  </article>
+
+  <article class="idea" id="chronosc">
+    <div>
+      <h3>A video in one picture</h3>
+      <p>
+        To answer a question such as “what moved first?”, a receiver does not need the whole video. ChronoSC removes the background from each frame,
+        turns the hue a little further each time, and keeps the brightest value at every pixel. Color now means time, and one picture is enough.
+      </p>
+      <p>
+        At 0 dB, a pretrained vision-language model answers 76.2% of the questions correctly from that picture. It gets 80.1% when the whole video is
+        sent, which costs 8 times the bandwidth.
+      </p>
+      <p class="paper-links"><a href="{{ '/publications/#nguyen2026chronosc' | relative_url }}">ChronoSC, IEEE ICCE 2026</a></p>
+    </div>
+    <figure id="stacking" class="toy">
+      <div class="pictures">
+        <div>
+          <canvas
+            data-part="video"
+            tabindex="0"
+            role="img"
+            aria-label="A video of a ball and a box. Drag either one, or move the ball with the arrow keys."
+          ></canvas>
+          <span>The video. Drag the ball or the box</span>
+        </div>
+        <div>
+          <canvas data-part="still" role="img" aria-label="The last eight frames stacked into one picture, with color showing time"></canvas>
+          <span>The picture that is sent</span>
+        </div>
+      </div>
+      <p class="time"><span>First</span><i data-part="legend"></i><span>Last</span></p>
+      <figcaption>The stacking step of the paper, running on the last 8 frames.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section aria-labelledby="small">
+  <h2 id="small">How to do it on a small device</h2>
+  <p class="lead">Sensors run on little power, and some of them only on what they can harvest.</p>
+
+  <article class="idea" id="energy-aware">
+    <div>
+      <h3>Charge now, or send now?</h3>
+      <p>
+        A node that lives on harvested radio energy has to split its time. Charge too long and there is no time left to send. Send too long and the
+        battery is empty. The best split also moves with the channel.
+      </p>
+      <p>
+        We let the node store energy across slots, and choose the split and the power together from the state of its battery and its queue of data.
+      </p>
+      <p class="paper-links">
+        <a href="{{ '/publications/#ngo2025energyaware' | relative_url }}">Energy-aware resource allocation, IEEE Communications Letters 2025</a>
+      </p>
+    </div>
+    <figure id="energy" class="toy">
+      <canvas class="tall" role="img" aria-label="Average data sent against the share of time spent charging, and sixty time slots with the battery level"></canvas>
+      <label class="range">
+        <span>Time spent charging: <output data-out="share"></output></span>
+        <input type="range" min="5" max="95" step="1" value="15" />
+      </label>
+      <div class="toy-controls">
+        <button type="button" class="toggle" aria-pressed="false">Let the node decide</button>
+        <output data-out="rate"></output>
+      </div>
+      <figcaption>
+        Top: average data sent. Bottom: sixty slots, <b class="key charge">charging</b> and <b class="key send">sending</b>, with the battery level as
+        a line. One node with made-up channels that always has data waiting. Its decision rule is a simple one, not the algorithm from the paper.
+      </figcaption>
+    </figure>
+  </article>
+
+  <article class="idea" id="reuse">
+    <div>
+      <h3>Never encode the same frame twice</h3>
+      <p>
+        A fall detector looks at the last 20 frames, again and again. Most of them were there the last time. At the HKU AIoT Lab I kept the features of
+        frames the network had already seen, so each step encodes 4 frames instead of 20. With a few other changes this took the system from 6.7 to 20.8
+        frames per second on a Jetson Orin.
+      </p>
+      <p class="paper-links"><a href="{{ '/projects/7_project/' | relative_url }}">Thermal fall detection</a></p>
+    </div>
+    <figure id="cache" class="toy">
+      <div class="frames" role="img" aria-label="A row of frames with a window of 20 moving along it"></div>
+      <label class="range">
+        <span>Move the window by</span>
+        <input type="range" min="1" max="12" step="1" value="4" />
+      </label>
+      <p class="toy-text">
+        <b class="key fresh"><output data-out="new"></output> encoded now</b> <b class="key kept"><output data-out="kept"></output> reused</b>
+      </p>
+      <figcaption>The deployed system moves by 4 frames.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section aria-labelledby="now">
+  <h2 id="now">What I am working on now</h2>
+  <div class="now">
+    <p>
+      I lead a <a href="{{ '/projects/8_project/' | relative_url }}">capstone team of four</a> that is recording Wi-Fi signals, 3D poses and room scans
+      in several rooms. We want to measure how pose models behave when the room changes, with the room itself on record.
+    </p>
+    <p>
+      I also work with <a href="https://cswu.me/">Prof. Chenshu Wu</a> at the HKU AIoT Lab on fall detection that protects privacy, and with
+      <a href="https://www.tcd.ie/scss/people/academic-staff/nguyenva/">Prof. Van-Dinh Nguyen</a> on Wi-Fi sensing and semantic communications.
+    </p>
+    <p><strong>I’m looking for a funded PhD position starting in Fall 2027.</strong></p>
+    <ul class="contact">
+      <li><a class="button" href="mailto:{{ site.email }}">Email me</a></li>
+      <li><a href="{{ '/assets/pdf/NguyenHongPhuc_CV.pdf' | relative_url }}">CV (PDF)</a></li>
+      <li><a href="{{ '/publications/' | relative_url }}">Publications</a></li>
+    </ul>
+  </div>
+</section>
