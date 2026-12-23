@@ -13,7 +13,7 @@ let hero;
 export const getHero = () => (hero ??= buildCharacter());
 
 /* The estimated skeleton and the pulses on their way: many copies of one shape, each with its own matrix. */
-const copies = (n, shape, color) => {
+export const copies = (n, shape, color) => {
   const root = new Node();
   for (let i = 0; i < n; i++) {
     const one = ink(shape, toon(color), 0);
@@ -41,8 +41,7 @@ const getParts = () =>
     pulses: copies(5, sphere(0.021, 12, 10), "#ff8a4c"),
   });
 /* pose: 17 points. seen: which of them to draw. The neck and the nose share a spot, so one dot is enough. */
-export function drawSkeleton(painter, pose, seen = pose.map(() => true)) {
-  const { bones, dots } = getParts();
+export function drawSkeleton(painter, pose, seen = pose.map(() => true), { bones, dots } = getParts()) {
   painter.over(bones, [NOWHERE, ...EDGES.map(([a, b]) => (seen[a] && seen[b] ? along(pose[a], pose[b]) : NOWHERE))]);
   painter.over(dots, [NOWHERE, ...pose.map((p, i) => (seen[i] && i !== 9 ? at(p) : NOWHERE))]);
 }
@@ -146,21 +145,17 @@ export class Stage {
     const [x, y] = this.eye.project(...this.room.tx);
     return [box.left + ((x + 1) / 2) * box.width, box.top + ((1 - y) / 2) * box.height];
   }
-  draw() {
-    if (!this.canvas.clientWidth) return;
+  /* Everything before the first stroke: the camera, the light, and where the character stands. */
+  begin() {
     const { room, reach, clock, reveal, painter, eye } = this;
     const furniture = furnish(room);
-    const { shadow, pulses } = getParts();
     this.aim();
     /* Walls between the camera and the room are left out. */
     for (const wall of room.walls) {
       const [nx, nz] = wall.inward;
       wall.visible = (eye.position.x + (nx * room.w) / 2) * nx + (eye.position.z + (nz * room.d) / 2) * nz > 0;
     }
-    const someone = this.motion !== "empty";
-    const [x, z] = place(room, someone ? this.motion : "walk", this.at, this.facing);
-    const pose = getHero().pose();
-
+    const spot = place(room, this.motion === "empty" ? "walk" : this.motion, this.at, this.facing);
     painter.begin(eye);
     painter.vector("uSource", room.tx);
     painter.vector(
@@ -172,23 +167,35 @@ export class Stage {
     painter.number("uReach", reach);
     painter.number("uTime", clock);
     painter.number("uReveal", reveal ? 1 : 0);
-
+    return { furniture, spot, pose: getHero().pose() };
+  }
+  /* Five pulses on their way from the transmitter to the body and on to the receiver. */
+  drawPulses(pose) {
+    const { room, clock, painter } = this;
+    painter.draw(getParts().pulses, {
+      plain: true,
+      matrices: [
+        NOWHERE,
+        ...[10, 13, 16, 3, 7].map((j, n) => {
+          const l1 = distance(room.tx, pose[j]);
+          const l2 = distance(pose[j], room.rx);
+          const s = ((clock * 0.36 + n * 0.2) % 1) * (l1 + l2);
+          const [from, to, u] = s < l1 ? [room.tx, pose[j], s / l1] : [pose[j], room.rx, (s - l1) / l2];
+          return at(from.map((v, i) => v + (to[i] - v) * u));
+        }),
+      ],
+    });
+  }
+  draw() {
+    if (!this.canvas.clientWidth) return;
+    const { room, reach, reveal, painter } = this;
+    const { shadow } = getParts();
+    const someone = this.motion !== "empty";
+    const { furniture, spot, pose } = this.begin();
+    const [x, z] = spot;
     painter.draw(furniture);
     if (someone) drawHero(painter);
-    if (!reveal)
-      painter.draw(pulses, {
-        plain: true,
-        matrices: [
-          NOWHERE,
-          ...[10, 13, 16, 3, 7].map((j, n) => {
-            const l1 = distance(room.tx, pose[j]);
-            const l2 = distance(pose[j], room.rx);
-            const s = ((clock * 0.36 + n * 0.2) % 1) * (l1 + l2);
-            const [from, to, u] = s < l1 ? [room.tx, pose[j], s / l1] : [pose[j], room.rx, (s - l1) / l2];
-            return at(from.map((v, i) => v + (to[i] - v) * u));
-          }),
-        ],
-      });
+    if (!reveal) this.drawPulses(pose);
     if (!someone) return;
     if (!reveal || distance([x, 0, z], room.tx) < reach) painter.draw(shadow, { clear: true, matrices: at([x, 0.022, z]) });
     drawHero(painter, true);
@@ -198,5 +205,32 @@ export class Stage {
         pose,
         pose.map((v) => distance(v, room.tx) < reach)
       );
+  }
+  /* Drag, or use the arrow keys, to look around. */
+  orbit(changed) {
+    const { canvas } = this;
+    const level = (v) => max(0.12, min(1.15, v));
+    let drag = null;
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      canvas.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch };
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
+      this.yaw = drag.yaw - (e.clientX - drag.x) * 0.0075;
+      if (e.pointerType === "mouse") this.pitch = level(drag.pitch + (e.clientY - drag.y) * 0.005);
+      changed();
+    });
+    canvas.addEventListener("lostpointercapture", () => (drag = null));
+    canvas.addEventListener("keydown", (e) => {
+      const turn = { ArrowLeft: 0.12, ArrowRight: -0.12 }[e.key] || 0;
+      const rise = { ArrowUp: 0.08, ArrowDown: -0.08 }[e.key] || 0;
+      if (!turn && !rise) return;
+      this.yaw += turn;
+      this.pitch = level(this.pitch + rise);
+      e.preventDefault();
+      changed();
+    });
   }
 }

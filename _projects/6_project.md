@@ -5,6 +5,7 @@ description: "A hybrid ring coupler on Rogers Kappa 438, designed, simulated in 
 intro: "A ring of copper that splits a radio signal in two. The halves come out in step or exactly opposed, depending on where the signal goes in. We designed it, simulated it, had it made and measured it."
 summary: "A 1.8 GHz microwave coupler, designed, simulated, made and measured twice, because the first measurement was wrong."
 cover: assets/img/thumbs/cover-coupler.webp
+tone: light
 img: assets/img/projects/rf-coupler/board.webp
 importance: 6
 category: work

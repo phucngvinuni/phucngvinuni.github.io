@@ -37,7 +37,6 @@ function startRoom() {
   let sensing = false;
   let toured = !playing || pageSensing();
   let blink = 2.4;
-  let drag = null;
   let lastPose = null;
 
   const poseAt = (s) => {
@@ -138,28 +137,7 @@ function startRoom() {
     sync();
   });
 
-  const clampPitch = (v) => max(0.12, min(1.15, v));
-  canvas.addEventListener("pointerdown", (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
-    canvas.setPointerCapture(e.pointerId);
-    drag = { x: e.clientX, y: e.clientY, yaw: stage.yaw, pitch: stage.pitch };
-  });
-  canvas.addEventListener("pointermove", (e) => {
-    if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
-    stage.yaw = drag.yaw - (e.clientX - drag.x) * 0.0075;
-    if (e.pointerType === "mouse") stage.pitch = clampPitch(drag.pitch + (e.clientY - drag.y) * 0.005);
-    if (!playing) draw();
-  });
-  canvas.addEventListener("lostpointercapture", () => (drag = null));
-  canvas.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") stage.yaw += 0.12;
-    else if (e.key === "ArrowRight") stage.yaw -= 0.12;
-    else if (e.key === "ArrowUp") stage.pitch = clampPitch(stage.pitch + 0.08);
-    else if (e.key === "ArrowDown") stage.pitch = clampPitch(stage.pitch - 0.08);
-    else return;
-    e.preventDefault();
-    draw();
-  });
+  stage.orbit(() => playing || draw());
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     cancelAnimationFrame(raf);

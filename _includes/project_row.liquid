@@ -2,7 +2,16 @@
 {% if item.redirect %}{% assign link = item.redirect %}{% else %}{% assign link = item.url | relative_url %}{% endif %}
 <article class="project{% unless item.img %} no-thumb{% endunless %}">
   {% if item.img %}
-    <img src="{{ item.cover | default: item.img | relative_url }}" alt="" loading="lazy" width="640" height="400">
+    <img
+      {% if item.tone %}
+        class="{{ item.tone }}"
+      {% endif %}
+      src="{{ item.cover | default: item.img | relative_url }}"
+      alt=""
+      loading="lazy"
+      width="640"
+      height="400"
+    >
   {% endif %}
   <div>
     <h3>

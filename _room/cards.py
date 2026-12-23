@@ -23,12 +23,12 @@ C = [
         "projects/wincart/screen.webp",
         "photo",
     ),
-    ("scratch", "Neural networks from scratch", "Two networks in C++ that read handwritten digits.", "projects/nn_scratch.webp", "photo"),
+    ("scratch", "Neural networks from scratch", "Watch one learn to read digits in your browser.", "thumbs/cover-scratch.webp", "photo"),
     ("light", "Pictures sent by light", "Draw a digit and send it as 16 brightness levels of an LED.", "thumbs/vlc.webp", "photo"),
     ("drone", "A quadcopter with its own flight controller", "Written in C++, running 400 times a second.", "projects/drone/yaw-test.webp", "photo"),
     ("coupler", "A 1.8 GHz rat-race coupler", "Designed, simulated, made and measured twice.", "projects/rf-coupler/board.webp", "photo"),
     ("fall", "Thermal fall detection on a Jetson Orin", "One line of code caused most of its false alarms.", "thumbs/cover-fall.webp", "photo"),
-    ("testbed", "Multi-room Wi-Fi testbed", "Measuring how pose models behave when the room changes.", "phuc/room.webp", "room"),
+    ("testbed", "Multi-room Wi-Fi testbed", "Measuring how pose models behave when the room changes.", "thumbs/cover-testbed.webp", "photo"),
     ("seeing", "Seeing with Wi-Fi", "A camera view rebuilt from the signal of two home routers.", "thumbs/wifi-full.webp", "photo"),
 ]
 POS = {"aquaculture": "26%", "fall": "84%", "wincart": "62%", "light": "40%"}

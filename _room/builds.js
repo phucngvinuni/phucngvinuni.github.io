@@ -1,5 +1,6 @@
 /* The interactive figures on the project pages. Build: see README.md in this folder. */
 import { $, TAU, animate, css, fit, mix, reduced } from "./figure.js";
+import { drawingPad } from "./pad.js";
 
 const { sin, cos, abs, max, min, round, floor, sqrt, exp, log10, hypot, random, PI } = Math;
 const clamp = (v, a, b) => max(a, min(b, v));
@@ -87,50 +88,6 @@ export function makeLink(data) {
   };
 }
 
-/* Centers a drawing the way the MNIST digits are centered: 20 pixels tall or wide, by its center of mass. */
-function toDigit(canvas) {
-  const n = canvas.width;
-  const { data } = canvas.getContext("2d").getImageData(0, 0, n, n);
-  let x0 = n;
-  let x1 = -1;
-  let y0 = n;
-  let y1 = -1;
-  for (let y = 0; y < n; y++)
-    for (let x = 0; x < n; x++)
-      if (data[(y * n + x) * 4] > 30) {
-        x0 = min(x0, x);
-        x1 = max(x1, x);
-        y0 = min(y0, y);
-        y1 = max(y1, y);
-      }
-  if (x1 < 0) return null;
-  const size = max(x1 - x0, y1 - y0) + 1;
-  const small = document.createElement("canvas");
-  small.width = small.height = 28;
-  const c = small.getContext("2d", { willReadFrequently: true });
-  c.imageSmoothingQuality = "high";
-  const place = (dx, dy) => {
-    c.fillStyle = "#000";
-    c.fillRect(0, 0, 28, 28);
-    const k = 20 / size;
-    /* Halve the drawing first, so thin lines survive the reduction. */
-    c.drawImage(canvas, x0, y0, size, size, 14 - ((x1 - x0 + 1) * k) / 2 + dx, 14 - ((y1 - y0 + 1) * k) / 2 + dy, 20, 20);
-    return c.getImageData(0, 0, 28, 28).data;
-  };
-  let d = place(0, 0);
-  let sum = 0;
-  let mx = 0;
-  let my = 0;
-  for (let i = 0; i < 784; i++) {
-    const v = d[i * 4];
-    sum += v;
-    mx += v * (i % 28);
-    my += v * floor(i / 28);
-  }
-  d = place(round(13.5 - mx / sum), round(13.5 - my / sum));
-  return Float32Array.from({ length: 784 }, (_, i) => d[i * 4] / 255);
-}
-
 async function light(root) {
   const pad = $("[data-part=pad]", root);
   const out = $("[data-part=out]", root);
@@ -141,34 +98,25 @@ async function light(root) {
   const data = await (await fetch(root.dataset.src)).json();
   const net = makeLink(data);
   const levels = data.dac.length;
-  const p = pad.getContext("2d", { willReadFrequently: true });
   const o = out.getContext("2d");
-  pad.width = pad.height = 280;
   out.width = out.height = 28;
   const picture = o.createImageData(28, 28);
   let sent = [];
   let got = [];
   let shown = 0;
   let clock = 0;
-  let drawing = false;
-  let empty = true;
+  let timer = 0;
+  /* A seven, so there is something to see at once. */
+  const seven = [
+    [75, 80],
+    [205, 80],
+    [128, 226],
+  ];
+  const sketch = drawingPad(pad, seven, (drawing) => {
+    clearTimeout(timer);
+    if (!drawing) timer = setTimeout(send, 450);
+  });
 
-  const wipe = () => {
-    p.fillStyle = "#000";
-    p.fillRect(0, 0, 280, 280);
-    empty = true;
-  };
-  const line = (x0, y0, x1, y1) => {
-    p.strokeStyle = "#fff";
-    p.lineWidth = 21;
-    p.lineCap = "round";
-    p.lineJoin = "round";
-    p.beginPath();
-    p.moveTo(x0, y0);
-    p.lineTo(x1, y1);
-    p.stroke();
-    empty = false;
-  };
   function show() {
     /* Levels that have not arrived yet sit in the middle of the range. */
     const code = Float32Array.from({ length: 16 }, (_, i) => (i < shown ? clamp((got[i] - data.low) / (data.high - data.low), 0, 1) : 0.5));
@@ -180,7 +128,7 @@ async function light(root) {
     o.putImageData(picture, 0, 0);
   }
   function send() {
-    const digit = empty ? null : toDigit(pad);
+    const digit = sketch.digit();
     if (!digit) return;
     const code = net.encode(digit);
     const strength = +noise.value;
@@ -255,50 +203,15 @@ async function light(root) {
     c.textBaseline = "bottom";
     c.fillText("16 light levels", cx, h - 3);
   }
-  const at = (e) => {
-    const r = pad.getBoundingClientRect();
-    return [((e.clientX - r.left) / r.width) * 280, ((e.clientY - r.top) / r.height) * 280];
-  };
-  let from = null;
-  let fresh = false;
-  pad.addEventListener("pointerdown", (e) => {
-    if (!fresh) wipe();
-    fresh = true;
-    drawing = true;
-    from = at(e);
-    pad.setPointerCapture(e.pointerId);
-    line(...from, from[0] + 0.1, from[1]);
-    e.preventDefault();
-  });
-  pad.addEventListener("pointermove", (e) => {
-    if (!drawing) return;
-    const to = at(e);
-    line(...from, ...to);
-    from = to;
-  });
-  let timer = 0;
-  const lift = () => {
-    if (!drawing) return;
-    drawing = false;
-    clearTimeout(timer);
-    timer = setTimeout(send, 450);
-  };
-  pad.addEventListener("pointerup", lift);
-  pad.addEventListener("pointercancel", lift);
   again.addEventListener("click", send);
   clear.addEventListener("click", () => {
-    wipe();
-    fresh = true;
+    sketch.clear();
     sent = [];
     shown = 0;
     show();
     draw(0);
   });
   noise.addEventListener("change", send);
-  wipe();
-  /* A seven, so there is something to see at once. */
-  line(75, 80, 205, 80);
-  line(205, 80, 128, 226);
   root.classList.add("ready");
   let first = true;
   animate(root, (dt) => {

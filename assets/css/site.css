@@ -345,8 +345,11 @@ button {
 :root[data-view="wifi"] .paper-thumb {
   filter: url(#as-signal);
 }
-:root[data-view="wifi"] .paper-thumb.light {
+:root[data-view="wifi"] :is(.paper-thumb, .project img).light {
   filter: url(#as-signal-light);
+}
+:root[data-view="wifi"] .project img.own {
+  filter: none;
 }
 .on-wifi,
 :root[data-view="wifi"] .on-paper {
@@ -1790,6 +1793,136 @@ main > .page-head ~ .cv-section {
   margin-top: 10px;
   cursor: pointer;
 }
+#learn h3 {
+  margin: 0 0 14px;
+}
+.learn {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px 32px;
+  align-items: start;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 14px 22px;
+  align-items: end;
+}
+.lesson [data-part="now"] {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  background: #000;
+}
+.lesson [data-part="filters"] {
+  aspect-ratio: 80/11;
+}
+.lesson [data-part="curve"] {
+  grid-column: 1/-1;
+  height: 208px;
+}
+.lesson span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: 10px 18px;
+}
+.reading [data-part="pad"] {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #000;
+  cursor: crosshair;
+  touch-action: none;
+}
+.reading p {
+  grid-column: 1/-1;
+  font: 600 1.32rem/1.35 var(--serif);
+}
+.reading ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: digit -1;
+  align-self: stretch;
+  display: grid;
+}
+.prose .reading li {
+  counter-increment: digit;
+  display: grid;
+  grid-template-columns: 1.1em minmax(0, 1fr);
+  align-items: center;
+  margin: 0;
+  font: 400 0.84rem/1 var(--mono);
+}
+.reading li::before {
+  content: counter(digit);
+}
+.reading li::after {
+  content: "";
+  height: 62%;
+  min-width: 2px;
+  width: calc(100% * var(--share, 0));
+  background: var(--night);
+  border-radius: 1px;
+}
+.reading .best::after {
+  background: var(--clay);
+}
+#session .session-view {
+  position: relative;
+}
+#session .session-view canvas {
+  height: 470px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#session [data-part="strip"] {
+  height: 54px;
+  border-radius: 4px;
+  background: #161442;
+  transition: opacity 0.25s;
+}
+#session fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  border: 0;
+  margin: 14px 0 0;
+  padding: 0;
+}
+#session legend {
+  float: left;
+  padding: 0;
+  font-weight: 600;
+}
+#session label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+#session input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--clay);
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  padding: 1px 9px;
+  font-size: 0.82rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
 .key.soft::before {
   background: var(--soft);
   opacity: 0.6;
@@ -2123,6 +2256,15 @@ main > .page-head ~ .cv-section {
   }
   #ring canvas {
     height: 420px;
+  }
+  .learn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson [data-part="curve"] {
+    height: 170px;
+  }
+  #session .session-view canvas {
+    height: 330px;
   }
   .ports,
   .readout.four {

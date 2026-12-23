@@ -534,7 +534,7 @@ export class Painter {
     this.canvas = canvas;
     this.uploaded = new Map();
     this.textures = new Map();
-    const program = gl.createProgram();
+    const program = (this.program = gl.createProgram());
     for (const [type, source] of [
       [gl.VERTEX_SHADER, vertex],
       [gl.FRAGMENT_SHADER, fragment],
