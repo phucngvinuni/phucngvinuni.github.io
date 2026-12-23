@@ -62,7 +62,10 @@ s.add(skeleton);
 function drawSkeleton() {
   const at = ch.pose().map((v) => new THREE.Vector3(...v));
   for (const [a, b] of EDGES) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0105, at[a].distanceTo(at[b]) || 0.001, 8), new THREE.MeshBasicMaterial({ color: "#fff3dc", depthTest: false, transparent: true }));
+    const m = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0105, 0.0105, at[a].distanceTo(at[b]) || 0.001, 8),
+      new THREE.MeshBasicMaterial({ color: "#fff3dc", depthTest: false, transparent: true })
+    );
     m.position.copy(at[a]).add(at[b]).multiplyScalar(0.5);
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), at[b].clone().sub(at[a]).normalize());
     m.renderOrder = 10;
@@ -70,7 +73,10 @@ function drawSkeleton() {
   }
   at.forEach((v, i) => {
     if (i === 9) return;
-    const m = new THREE.Mesh(new THREE.SphereGeometry(0.024, 14, 10), new THREE.MeshBasicMaterial({ color: "#ff9a52", depthTest: false, transparent: true }));
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(0.024, 14, 10),
+      new THREE.MeshBasicMaterial({ color: "#ff9a52", depthTest: false, transparent: true })
+    );
     m.position.copy(v);
     m.renderOrder = 11;
     skeleton.add(m);

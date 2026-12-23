@@ -24,8 +24,8 @@ card: research
         sensitive to movement. It is also hard to use, because two routers never share a clock, and every packet arrives with a random tilt and shift.
       </p>
       <p>
-        Fit a straight line to each packet and subtract it, and the movement appears. <span class="nb">C-MambaPose</span> then carries the phase through the whole network. In
-        a new environment its error is 298.5 mm. With signal strength alone it is 365.5 mm.
+        Fit a straight line to each packet and subtract it, and the movement appears. <span class="nb">C-MambaPose</span> then carries the phase
+        through the whole network. In a new environment its error is 298.5 mm. With signal strength alone it is 365.5 mm.
       </p>
       <p class="paper-links"><a href="{{ '/publications/#nguyen2026cmambapose' | relative_url }}">C-MambaPose, IEEE RIVF 2026</a></p>
     </div>
@@ -50,7 +50,8 @@ card: research
         on the server stays as it was. On the MM-Fi benchmark this takes the error in an unseen environment from 354.0 to 266.4 mm.
       </p>
       <p class="paper-links">
-        <a href="https://phucngvinuni.github.io/SemPose-Fi/">SemPose-Fi, IEEE INFOCOM 2027</a> <a href="{{ '/#game' | relative_url }}">Try to be the model</a>
+        <a href="https://phucngvinuni.github.io/SemPose-Fi/">SemPose-Fi, IEEE INFOCOM 2027</a>
+        <a href="{{ '/#game' | relative_url }}">Try to be the model</a>
       </p>
     </div>
     <figure id="three-rooms" class="toy">
@@ -98,8 +99,8 @@ card: research
     <div>
       <h3>Short codes for likely signals</h3>
       <p>
-        TinySense+ turns Wi-Fi measurements into a sequence of numbers from a small dictionary. If the device can guess the next number, it can send it
-        in fewer bits. If the server can guess it too, the device can stop early.
+        TinySense+ turns Wi-Fi measurements into a sequence of numbers from a small dictionary. If the device can guess the next number, it can send
+        it in fewer bits. If the server can guess it too, the device can stop early.
       </p>
       <p class="paper-links"><a href="{{ '/publications/#nguyen2026tinysenseplus' | relative_url }}">TinySense+, preprint</a></p>
     </div>
@@ -182,7 +183,11 @@ card: research
       </p>
     </div>
     <figure id="energy" class="toy">
-      <canvas class="tall" role="img" aria-label="Average data sent against the share of time spent charging, and sixty time slots with the battery level"></canvas>
+      <canvas
+        class="tall"
+        role="img"
+        aria-label="Average data sent against the share of time spent charging, and sixty time slots with the battery level"
+      ></canvas>
       <label class="range">
         <span>Time spent charging: <output data-out="share"></output></span>
         <input type="range" min="5" max="95" step="1" value="15" />
@@ -202,8 +207,9 @@ card: research
     <div>
       <h3>Never encode the same frame twice</h3>
       <p>
-        A fall detector looks at the last 20 frames, again and again. Most of them were there the last time. At the HKU AIoT Lab I kept the features of
-        frames the network had already seen, so each step encodes 4 frames instead of 20. The system now runs at 20.8 frames per second on a Jetson Orin.
+        A fall detector looks at the last 20 frames, again and again. Most of them were there the last time. At the HKU AIoT Lab I kept the features
+        of frames the network had already seen, so each step encodes 4 frames instead of 20. The system now runs at 20.8 frames per second on a Jetson
+        Orin.
       </p>
       <p class="paper-links"><a href="{{ '/projects/7_project/' | relative_url }}">Thermal fall detection</a></p>
     </div>
@@ -225,8 +231,8 @@ card: research
   <h2 id="now">What I am working on now</h2>
   <div class="now">
     <p>
-      I lead a <a href="{{ '/projects/8_project/' | relative_url }}">capstone team of four</a> that is recording Wi-Fi signals, 3D poses and room scans
-      in several rooms. We want to measure how pose models behave when the room changes, with the room itself on record.
+      I lead a <a href="{{ '/projects/8_project/' | relative_url }}">capstone team of four</a> that is recording Wi-Fi signals, 3D poses and room
+      scans in several rooms. We want to measure how pose models behave when the room changes, with the room itself on record.
     </p>
     <p>
       I also work with <a href="https://cswu.me/">Prof. Chenshu Wu</a> at the HKU AIoT Lab on fall detection that protects privacy, and with

@@ -4,7 +4,7 @@ title: Neural networks from scratch
 description: "A convolutional network and a feedforward network in C++ that learn to read handwritten digits, without machine learning libraries."
 intro: "Two networks in C++ that learn to read handwritten digits, without any machine learning library."
 summary: "A convolutional network and a feedforward network in C++ that read handwritten digits, with no machine learning libraries."
-img: assets/img/projects/nn_scratch.png
+img: assets/img/projects/nn_scratch.webp
 importance: 7
 category: work
 links:

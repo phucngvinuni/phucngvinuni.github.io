@@ -243,8 +243,8 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
     <article class="note n1">
       <h3><a href="{{ '/projects/7_project/' | relative_url }}">Catching falls with 80 by 62 pixels</a></h3>
       <p>
-        At the HKU AIoT Lab I made a thermal fall detector run live on a Jetson Orin, at 20.8 frames per second, and recorded 91,800 frames for it. The
-        color view is only there for comparison. <a href="{{ '/assets/pdf/Thermal_Fall_Detection_Report.pdf' | relative_url }}">Report (PDF)</a>
+        At the HKU AIoT Lab I made a thermal fall detector run live on a Jetson Orin, at 20.8 frames per second, and recorded 91,800 frames for it.
+        The color view is only there for comparison. <a href="{{ '/assets/pdf/Thermal_Fall_Detection_Report.pdf' | relative_url }}">Report (PDF)</a>
       </p>
     </article>
     <article class="note n2">
@@ -253,7 +253,9 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
     </article>
     <article class="note n3">
       <h3><a href="{{ '/projects/4_project/' | relative_url }}">Pictures sent by an LED</a></h3>
-      <p>A neural network encodes an image into light levels through a DAC we built, and a second network recovers it. You can draw one and send it.</p>
+      <p>
+        A neural network encodes an image into light levels through a DAC we built, and a second network recovers it. You can draw one and send it.
+      </p>
     </article>
   </div>
 </section>
@@ -291,7 +293,7 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
       {% assign newest = site.news | sort: 'date' | reverse %} {% for item in newest limit: 5 %}
       <li>
         <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
-        <div>{{ item.content | emojify }}</div>
+        <div>{{ item.content }}</div>
       </li>
       {% endfor %}
     </ul>

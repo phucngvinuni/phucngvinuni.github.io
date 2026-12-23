@@ -38,10 +38,7 @@
     change.ready
       .then(() => {
         const circle = [0, reach].map((r) => `circle(${r}px at ${x}px ${y}px)`);
-        page.animate(
-          { clipPath: on ? circle : circle.reverse() },
-          { ...timing, pseudoElement: `::view-transition-${on ? "new" : "old"}(root)` }
-        );
+        page.animate({ clipPath: on ? circle : circle.reverse() }, { ...timing, pseudoElement: `::view-transition-${on ? "new" : "old"}(root)` });
       })
       .catch(() => {});
     change.finished.finally(() => {

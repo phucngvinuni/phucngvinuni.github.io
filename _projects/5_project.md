@@ -5,7 +5,7 @@ description: "Frame, electronics and firmware for a small quadcopter. The flight
 intro: "A small quadcopter that we designed, printed, wired and programmed. The flight software is ours too. It is written in C++ and runs 400 times a second on a Teensy 4.1."
 summary: "A quadcopter with our own flight controller in C++ on a Teensy 4.1, running at 400 Hz."
 cover: assets/img/thumbs/cover-drone.webp
-img: assets/img/projects/drone/drone_loop_timing.jpg
+img: assets/img/projects/drone/drone_loop_timing.webp
 importance: 5
 category: work
 script: builds.min.js
@@ -19,7 +19,7 @@ facts:
 card: drone
 ---
 
-{% include photo.liquid src='drone/drone_loop_timing.jpg' w='1280' h='720' alt='A hand tilts a red and blue quadcopter while a laptop shows the same tilt as a drawing' caption='The laptop draws the angle that the drone thinks it has.' %}
+{% include photo.liquid src='drone/drone_loop_timing.webp' w='1280' h='720' alt='A hand tilts a red and blue quadcopter while a laptop shows the same tilt as a drawing' caption='The laptop draws the angle that the drone thinks it has.' %}
 
 ## Knowing which way is up
 

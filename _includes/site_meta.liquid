@@ -12,6 +12,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title }}</title>
+{% if page.redirect %}
+  <meta http-equiv="refresh" content="0; url={{ page.redirect }}">
+{% endif %}
 <meta name="description" content="{{ about }}">
 <meta name="author" content="{{ name }}">
 <link rel="canonical" href="{{ address }}">

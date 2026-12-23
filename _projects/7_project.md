@@ -5,7 +5,7 @@ description: "Internship project at the HKU AIoT Lab. A fall detector that sees 
 intro: "My internship project at the HKU AIoT Lab. The detector sees only heat, so there are no faces in its pictures. I made it run live on a small computer and stop raising alarms in empty rooms."
 summary: "My internship project at the HKU AIoT Lab. It runs at 20.8 frames per second on a Jetson Orin. One line of preprocessing caused most of its false alarms."
 cover: assets/img/thumbs/cover-fall.webp
-img: assets/img/projects/fall-detection/thermal_fall_cover.jpg
+img: assets/img/projects/fall-detection/thermal_fall_cover.webp
 importance: 1
 category: research
 script: builds.min.js
@@ -24,7 +24,7 @@ facts:
 card: fall
 ---
 
-<video controls playsinline preload="none" width="1602" height="640" poster="{{ '/assets/img/projects/fall-detection/demo_poster.jpg' | relative_url }}">
+<video controls playsinline preload="none" width="1200" height="480" poster="{{ '/assets/img/projects/fall-detection/demo_poster.webp' | relative_url }}">
   <source src="{{ '/assets/video/thermal_fall_detection_demo.mp4' | relative_url }}" type="video/mp4">
 </video>
 
@@ -62,28 +62,28 @@ The cause was in the preprocessing. The code clipped every temperature to betwee
   <figcaption>With the original range the head, the chest and a warm laptop turn into the same white patch. The frame is drawn for this page. The two false-alarm rates are measured, on 91,800 real frames.</figcaption>
 </figure>
 
-| Detector version | What changed | False alarms, empty frames |
-| :--------------- | :----------- | :------------------------- |
-| v1 | First version | 40.7% |
-| v3 | More data and training | 34.3% |
-| v4 | Clip range from 20–30 to 15–37 °C | 3.6% |
-| v4 full | The whole network trained on all 45 sessions | 1.5% |
-| v4 augmented | Also trained for differences between sensors. This one runs on the Jetson | 4.1% |
+| Detector version | What changed                                                              | False alarms, empty frames |
+| :--------------- | :------------------------------------------------------------------------ | :------------------------- |
+| v1               | First version                                                             | 40.7%                      |
+| v3               | More data and training                                                    | 34.3%                      |
+| v4               | Clip range from 20–30 to 15–37 °C                                         | 3.6%                       |
+| v4 full          | The whole network trained on all 45 sessions                              | 1.5%                       |
+| v4 augmented     | Also trained for differences between sensors. This one runs on the Jetson | 4.1%                       |
 
 F1 for one person rose from 0.688 to 0.749 over the same versions. The test frames come from the same recordings as the training frames, so these numbers are an upper bound. Testing on whole unseen sessions comes next.
 
-{% include photo.liquid src='fall-detection/temp_distribution.png' w='1986' h='1183' alt='Two curves of pixel temperature. Background peaks near 20 degrees, people spread from 18 to 32 degrees.' caption='Pixel temperatures in the dataset. People reach past 30 °C, where the old range ended.' %}
+{% include photo.liquid src='fall-detection/temp_distribution.webp' w='1400' h='834' alt='Two curves of pixel temperature. Background peaks near 20 degrees, people spread from 18 to 32 degrees.' caption='Pixel temperatures in the dataset. People reach past 30 °C, where the old range ended.' %}
 
 ## From a laggy demo to a live view
 
 The first version ran at about 12 frames per second, and the picture was about 3 seconds old. Four changes made it live, and none of them touched the trained weights.
 
-| Change                                | Before         | After                           |
-| :------------------------------------ | :------------- | :------------------------------ |
-| Frames in each decision               | 40             | 20                              |
-| How often it decides                  | Every frame    | Every 4th frame                 |
-| Features of frames it has seen before | Computed again | Kept, so 4 encodes and not 20   |
-| Number format                         | 32-bit         | 16-bit                          |
+| Change                                | Before         | After                         |
+| :------------------------------------ | :------------- | :---------------------------- |
+| Frames in each decision               | 40             | 20                            |
+| How often it decides                  | Every frame    | Every 4th frame               |
+| Features of frames it has seen before | Computed again | Kept, so 4 encodes and not 20 |
+| Number format                         | 32-bit         | 16-bit                        |
 
 It now runs at 20.8 frames per second, and the picture is less than 0.3 seconds behind on the local network. Over an SSH tunnel it was still 2 seconds behind, so the last part of the delay was in the connection and not in the model. You can [move the window yourself]({{ '/research/#reuse' | relative_url }}).
 

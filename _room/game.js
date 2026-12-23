@@ -111,7 +111,9 @@ export function startGame() {
       b.disabled = false;
       b.removeAttribute("data-mark");
     }
-    status.textContent = `Signal ${turnNo + 1} of ${QUESTIONS.length}, from ${NAMES[name]}${name === "lab" ? "" : ", a room with no examples"}. What am I doing?`;
+    status.textContent = `Signal ${turnNo + 1} of ${QUESTIONS.length}, from ${NAMES[name]}${
+      name === "lab" ? "" : ", a room with no examples"
+    }. What am I doing?`;
     if (stage) {
       stage.setRoom(name);
       stage.motion = motion;

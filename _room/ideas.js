@@ -12,9 +12,21 @@ const ROOMS = {
   bedroom: { w: 3.2, d: 2.9, h: 2, tx: [-1.32, 0.74, -0.18], rx: [1.22, 1.2, 1.05], path: [0.5, 0.36], centre: [-0.38, 0.5] },
   corridor: { w: 4.9, d: 1.75, h: 2, tx: [-2.2, 1.3, 0.48], rx: [2.2, 1.3, 0.42], path: [1.45, 0.2], centre: [0, 0.3] },
 };
-ROOMS.lab.reflectors = [[-1.47, 0.68, -0.55, 0.9], [1.2, 0.35, -1.36, 0.8], [1.2, 1.3, -1.48, 0.7]];
-ROOMS.bedroom.reflectors = [[0.83, 0.3, -0.5, 1.3], [-1.3, 0.6, -0.62, 0.8], [-0.08, 0.3, -1.22, 0.4]];
-ROOMS.corridor.reflectors = [[0.95, 0.77, -0.7, 1.3], [2.1, 0.8, -0.86, 1], [-1.1, 0.4, -0.65, 0.6]];
+ROOMS.lab.reflectors = [
+  [-1.47, 0.68, -0.55, 0.9],
+  [1.2, 0.35, -1.36, 0.8],
+  [1.2, 1.3, -1.48, 0.7],
+];
+ROOMS.bedroom.reflectors = [
+  [0.83, 0.3, -0.5, 1.3],
+  [-1.3, 0.6, -0.62, 0.8],
+  [-0.08, 0.3, -1.22, 0.4],
+];
+ROOMS.corridor.reflectors = [
+  [0.95, 0.77, -0.7, 1.3],
+  [2.1, 0.8, -0.86, 1],
+  [-1.1, 0.4, -0.65, 0.6],
+];
 
 /* 17 joints of a person of about 1.4 m, walking along z = facing direction, at x, z */
 function walker(x, z, turn, t) {
@@ -119,7 +131,7 @@ function clocks(root) {
       c.lineWidth = i === packets.length - 1 ? 3 : 1.7;
       c.beginPath();
       for (let k = 0; k < SUB; k++) {
-        const v = raw[k] - e * (mean + slope * (k - mid)) ;
+        const v = raw[k] - e * (mean + slope * (k - mid));
         c.lineTo(mix(left, right, k / (SUB - 1)), y(v));
       }
       c.stroke();
@@ -167,9 +179,27 @@ function threeRooms(root) {
 /* ---------- 3. Bits per index. Numbers from Table IX of the TinySense+ preprint. ---------- */
 const STAGES = [
   { bits: 8, size: 215, pck: 41.21, keep: 1, text: "Every index costs the same 8 bits." },
-  { bits: 4.82, size: 356, pck: 41.21, keep: 1, text: "A small Transformer predicts the next index. Likely ones get short codes. The accuracy does not change, because nothing is lost." },
-  { bits: 3.21, size: 535, pck: 44.01, keep: 1, text: "The encoder is trained to be predictable, so the codes get shorter still, and the pose gets better too." },
-  { bits: 2.42, size: 710, pck: 42.73, keep: 0.75, text: "The device sends the first three quarters. The server fills in the rest with the same predictor." },
+  {
+    bits: 4.82,
+    size: 356,
+    pck: 41.21,
+    keep: 1,
+    text: "A small Transformer predicts the next index. Likely ones get short codes. The accuracy does not change, because nothing is lost.",
+  },
+  {
+    bits: 3.21,
+    size: 535,
+    pck: 44.01,
+    keep: 1,
+    text: "The encoder is trained to be predictable, so the codes get shorter still, and the pose gets better too.",
+  },
+  {
+    bits: 2.42,
+    size: 710,
+    pck: 42.73,
+    keep: 0.75,
+    text: "The device sends the first three quarters. The server fills in the rest with the same predictor.",
+  },
   { bits: 1.69, size: 1015, pck: 40.36, keep: 0.5, text: "Only half is sent. The rate can change while running, without retraining the encoder." },
 ];
 function budget(root) {
