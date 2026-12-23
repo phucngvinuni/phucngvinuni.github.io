@@ -299,21 +299,23 @@ button {
 }
 
 /* Wi-Fi view: the page in the colors of the signal strip. A wave spreads from the button that was pressed. */
-:root[data-view="wifi"] {
-  color-scheme: dark;
-  --paper: #0e0c2e;
-  --card: #191645;
-  --wash: #1d1a4e;
-  --line: #3a3580;
-  --ink: #f7ecd9;
-  --edge: #7189de;
-  --soft: #c1b9dc;
-  --clay: #ff9d57;
-  --glow: #2b1c58;
-  --night: #a9bdff;
-  --on-clay: #0e0c2e;
-  --good: #6fd39b;
-  --charge: #f5ab4b;
+@media screen {
+  :root[data-view="wifi"] {
+    color-scheme: dark;
+    --paper: #0e0c2e;
+    --card: #191645;
+    --wash: #1d1a4e;
+    --line: #3a3580;
+    --ink: #f7ecd9;
+    --edge: #7189de;
+    --soft: #c1b9dc;
+    --clay: #ff9d57;
+    --glow: #2b1c58;
+    --night: #a9bdff;
+    --on-clay: #0e0c2e;
+    --good: #6fd39b;
+    --charge: #ef7fb0;
+  }
 }
 :root[data-view="wifi"] :is(.project, .panel) img,
 :root[data-view="wifi"] .paper-thumb {
@@ -1271,8 +1273,8 @@ main > .hero {
   background: var(--night);
   opacity: 0.45;
 }
-.key + .key {
-  margin-left: 18px;
+.keys .key {
+  margin-right: 18px;
 }
 .frames {
   display: grid;
@@ -2084,10 +2086,55 @@ main > .page-head ~ .cv-section {
 @media print {
   .room,
   .site-header nav,
+  .view-switch,
   .clip,
+  .game,
+  .toy,
+  .echo,
   .skip,
-  .host {
+  .host,
+  .filters,
+  .button,
+  .paper-links,
+  .on-wifi {
+    display: none !important;
+  }
+  :root[data-view="wifi"] .on-paper {
+    display: block;
+  }
+  :root[data-view="wifi"] img {
+    filter: none !important;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .bubble {
+    border: 0;
+    padding: 0;
+    min-height: 0;
+  }
+  .bubble::before,
+  .bubble::after {
     display: none;
+  }
+  main > .page-head ~ .cv-section {
+    margin-top: 26px;
+  }
+  .ledger > li,
+  .paper,
+  .project {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }
 :root:not([data-view="wifi"]) .hot {

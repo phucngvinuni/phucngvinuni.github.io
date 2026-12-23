@@ -33,7 +33,7 @@ A Madgwick filter combines them. It follows the gyroscope from moment to moment 
   <dl class="readout">
     <div><dt>Average error of the filter</dt><dd data-out="error"></dd></div>
   </dl>
-  <figcaption><b class="key soft">True angle</b> <b class="key charge">Accelerometer</b> <b class="key send">Gyroscope alone</b> <b class="key fresh">Filter</b><br>A simplified filter for one angle with made-up sensor errors. Move the slider to the left end and the error grows without limit.</figcaption>
+  <figcaption><span class="keys"><b class="key soft">True angle</b> <b class="key charge">Accelerometer</b> <b class="key send">Gyroscope alone</b> <b class="key fresh">Filter</b></span><br>A simplified filter for one angle with made-up sensor errors. Move the slider to the left end and the error grows without limit.</figcaption>
 </figure>
 
 {% include photo.liquid src='drone/filter-test.webp' w='716' h='720' alt='Four plots of roll and pitch. A noisy line jumps around a smooth one.' caption='Roll and pitch from the real drone. The smooth lines come from the filter.' %}

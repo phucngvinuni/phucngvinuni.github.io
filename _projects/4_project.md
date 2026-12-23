@@ -41,7 +41,7 @@ card: light
     <button type="button" class="play" data-act="clear">Clear</button>
     <label class="range"><span>Noise, from measured to 8 times stronger</span><input type="range" min="1" max="8" step="0.5" value="1"></label>
   </div>
-  <figcaption>This is the network from our repository, running in your browser. The noise comes from readings we took on the real link. Red marks are the levels sent, and blue bars are the readings.</figcaption>
+  <figcaption>This is the network from our repository, running in your browser. The noise comes from readings we took on the real link. The marks are the levels sent, and the bars are the readings.</figcaption>
 </figure>
 
 ## Why not send bits?

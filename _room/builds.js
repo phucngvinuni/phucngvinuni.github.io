@@ -765,8 +765,10 @@ function aisles(root) {
         c.fillStyle = shelf(x, y) ? css("--night") : css("--wash");
         c.fillRect(x * s + 1.5, y * v + 1.5, s - 3, v - 3);
       }
-    c.fillStyle = css("--glow");
+    c.globalAlpha = 0.24;
+    c.fillStyle = css("--clay");
     for (const [x, y] of found.seen) if (!shelf(x, y)) c.fillRect(x * s + 1.5, y * v + 1.5, s - 3, v - 3);
+    c.globalAlpha = 1;
     c.strokeStyle = css("--clay");
     c.lineWidth = 5;
     c.lineCap = "round";

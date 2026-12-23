@@ -22,7 +22,7 @@ card: wincart
 <figure class="toy" id="aisles">
   <div class="choice" role="group" aria-label="What are you looking for?"></div>
   <canvas role="img" aria-label="A map of a supermarket with shelves, and the shortest way from the cart to the product"></canvas>
-  <figcaption>The map from our demo, with A* search. The way is <output data-out="steps"></output> long, and light squares are the ones the search looked at. Pick a product or any square.</figcaption>
+  <figcaption>The map from our demo, with A* search. The way is <output data-out="steps"></output> long, and tinted squares are the ones the search looked at. Pick a product or any square.</figcaption>
 </figure>
 
 ## Where am I?
