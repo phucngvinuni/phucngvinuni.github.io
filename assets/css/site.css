@@ -425,7 +425,7 @@ main > .hero {
 .stage {
   position: relative;
   height: 520px;
-  margin-inline: 0 -34px;
+  margin-inline: 0 -30px;
 }
 .stage canvas,
 .stage img {
@@ -1535,16 +1535,132 @@ main > .page-head ~ .cv-section {
   margin: 0 !important;
   box-shadow: none !important;
 }
-.project-meta-box {
-  background: none !important;
-  border: 0 !important;
-  border-block: 1px solid var(--line) !important;
-  padding: 18px 0;
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 40px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
-.project-meta-box .row > [class*="col"] {
-  flex: 0 1 calc(25% - 15px);
-  font-size: 0.93rem;
+.fact-row dt {
+  font-size: 1.02rem;
+}
+.fact-row dd {
+  color: var(--soft);
+  font-size: 0.95rem;
   line-height: 1.5;
+}
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 20px;
+  align-items: flex-start;
+}
+.photos .photo {
+  flex: 1 1 300px;
+  margin: 0;
+}
+.photos img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+}
+.photos img[src*="sensor-manifold"],
+.photos img[src*="system-assembly"] {
+  object-position: 50% 55%;
+}
+.prose > .photo img {
+  max-height: 620px;
+  width: auto;
+}
+.prose .toy {
+  margin-top: 26px;
+}
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: 18px;
+  align-items: start;
+}
+.link [data-part="pad"],
+.link [data-part="out"] {
+  aspect-ratio: 1;
+  background: #000;
+  border-radius: 4px;
+}
+.link [data-part="pad"] {
+  cursor: crosshair;
+  touch-action: none;
+}
+.link [data-part="out"] {
+  image-rendering: pixelated;
+}
+.link [data-part="beam"] {
+  height: 236px;
+}
+.link span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.toy-controls .range {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.toy-controls .play {
+  margin: 0;
+}
+.clip-view {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 22px;
+  align-items: center;
+}
+.clip-view [data-part="view"] {
+  aspect-ratio: 80/62;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+.clip-view [data-part="hist"] {
+  height: 110px;
+  margin-bottom: 8px;
+}
+.clip-view .range {
+  margin-top: 8px;
+}
+.clip-view .choice {
+  gap: 4px;
+}
+#ring canvas {
+  height: 330px;
+  margin-top: 8px;
+}
+.ports {
+  grid-template-columns: repeat(4, auto);
+}
+.ports dt::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  margin-right: 6px;
+  vertical-align: 0.25em;
+  background: var(--tone, var(--ink));
+}
+.ports dd {
+  font-size: 1.2rem;
+}
+#aisles canvas {
+  max-width: 560px;
+  aspect-ratio: 8/7;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.key.soft::before {
+  background: var(--soft);
+  opacity: 0.6;
 }
 .project-page > h2 {
   margin: 56px 0 18px;
@@ -1776,7 +1892,7 @@ main > .page-head ~ .cv-section {
   .choice:first-child {
     order: 0;
   }
-  .play {
+  .room-controls .play {
     order: 1;
   }
   #motion-choice {
@@ -1857,8 +1973,25 @@ main > .page-head ~ .cv-section {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .project-meta-box .row > [class*="col"] {
-    flex-basis: calc(50% - 10px);
+  .link {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .link .beam {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .link [data-part="beam"] {
+    height: 176px;
+  }
+  .clip-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ring canvas {
+    height: 420px;
+  }
+  .ports {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 @media print {

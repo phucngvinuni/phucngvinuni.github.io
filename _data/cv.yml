@@ -41,9 +41,9 @@
       year: Jul. 2026 - Present
       description:
         - Selected as 1 of 40 students for a fully funded summer research internship; supervised by Prof. Chenshu Wu on privacy-preserving fall detection using low-resolution thermal (62×80 IRA) sensing.
-        - Re-architected the real-time inference pipeline for NVIDIA Jetson Orin, raising throughput from 6.7 to 20.8 FPS and cutting display latency from 3 s to under 0.3 s, via a CNN feature cache (−80% encode calls), window/stride tuning, and AMP FP16.
+        - Re-architected the real-time inference pipeline for NVIDIA Jetson Orin. It runs at 20.8 FPS with a display latency under 0.3 s, down from 3 s, via a CNN feature cache (−80% encode calls), window/stride tuning, and AMP FP16.
         - Built a 45-session, 91,800-frame thermal + RGB + depth dataset with a zero-manual-annotation labelling pipeline (YOLOv8n-Pose on RGB, projected into thermal space and thermally gated).
-        - Benchmarked six detector versions at IoU@0.5. The false-positive rate on empty frames fell from 40.7% to 1.5%. Correcting the thermal clipping range alone reduced it from 34.3% to 3.6%.
+        - Benchmarked six detector versions at IoU@0.5. Correcting the thermal clipping range alone cut the false-positive rate on empty frames from 34.3% to 3.6%. The best version reached 1.5%, and the deployed one 4.1%.
     - title: Undergraduate Research Assistant
       institution: <a href="https://icclabo.github.io/icc/" target="_blank">Intelligence, Computing and Communication Lab (ICCL)</a>, VinUniversity & Trinity College Dublin
       year: Oct. 2023 - Present

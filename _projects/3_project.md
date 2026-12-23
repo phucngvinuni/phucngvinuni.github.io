@@ -1,25 +1,22 @@
 ---
 layout: page
-title: Neural Network From Scratch
-description: "C++, C, Mathematics — Completed"
-summary: "A convolutional network in C++ and a feedforward network in C that read handwritten digits, with no machine learning libraries."
+title: Neural networks from scratch
+description: "A convolutional network and a feedforward network in C++ that learn to read handwritten digits, without machine learning libraries."
+intro: "Two networks in C++ that learn to read handwritten digits, without any machine learning library."
+summary: "A convolutional network and a feedforward network in C++ that read handwritten digits, with no machine learning libraries."
 img: assets/img/projects/nn_scratch.png
 importance: 7
 category: work
-github: https://github.com/phucngvinuni/CNNfrom_scratchcpp
-github_stars: phucngvinuni/CNNfrom_scratchcpp
+links:
+  - name: Convolutional network
+    url: https://github.com/phucngvinuni/CNNfrom_scratchcpp
+  - name: Feedforward network
+    url: https://github.com/phucngvinuni/NeuralNetworkCppfromScratch
+card: scratch
 ---
 
-Implemented a **Convolutional Neural Network (CNN)** in C++ and a **Feedforward Neural Network** in C for MNIST digit classification, without using any external machine learning libraries.
+I wanted to know what a framework does for me, so I wrote it myself.
 
-**Highlights:**
-- Full backpropagation implementation from scratch
-- Matrix operations and optimization algorithms (SGD, momentum)
-- Achieves competitive accuracy on MNIST dataset
-- Demonstrates deep understanding of neural network internals
+The convolutional network has its own tensor class, convolution, max pooling and fully connected layers, softmax and cross-entropy. Every layer computes its own gradients, and the training loop updates the weights with them. It trains on the MNIST digits.
 
-**Technologies:** C++, C, Mathematics, MNIST
-
-**GitHub:**
-- [CNN in C++](https://github.com/phucngvinuni/CNNfrom_scratchcpp)
-- [NN in C](https://github.com/phucngvinuni/NeuralNetworkCppfromScratch)
+The feedforward network came first. It uses Eigen for the matrices and does the rest by hand, forward and backward. Its README explains the math in Vietnamese.

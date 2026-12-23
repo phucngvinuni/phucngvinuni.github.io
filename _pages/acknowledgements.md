@@ -5,6 +5,7 @@ title: Acknowledgements
 nav: false
 nav_order: 5
 description: "A note of thanks to my mentors, collaborators, teachers, family and friends."
+card: thanks
 ---
 
 <article class="thanks">

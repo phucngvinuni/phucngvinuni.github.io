@@ -1,0 +1,53 @@
+{% comment %} Titles, share cards and structured data. Set card in a page's front matter to pick its picture in assets/img/cards. {% endcomment %}
+{% assign name = 'Nguyen Hong Phuc' %}
+{% if page.url == '/' %}
+  {% assign page_title = name | append: ', Wi-Fi sensing and semantic communications' %}
+{% else %}
+  {% assign page_title = page.title | append: ' | ' | append: name %}
+{% endif %}
+{% assign address = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign card = page.card | default: 'home' %}
+{% assign card_url = card | prepend: '/assets/img/cards/' | append: '.jpg' | absolute_url %}
+{% assign about = page.description | default: site.description | strip | escape %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ about }}">
+<meta name="author" content="{{ name }}">
+<link rel="canonical" href="{{ address }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ name }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ about }}">
+<meta property="og:url" content="{{ address }}">
+<meta property="og:image" content="{{ card_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% if page.url == '/' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Nguyen Hong Phuc",
+        "alternateName": ["Phuc Hong Nguyen", "Phuc H. Nguyen", "Nguyễn Hồng Phúc"],
+        "url": "{{ '/' | absolute_url }}",
+        "image": "{{ '/assets/img/thumbs/portrait.webp' | absolute_url }}",
+        "email": "mailto:{{ site.email }}",
+        "description": "{{ about }}",
+        "affiliation": [
+          { "@type": "CollegeOrUniversity", "name": "VinUniversity", "url": "https://vinuni.edu.vn/" },
+          { "@type": "ResearchOrganization", "name": "HKU AIoT Lab", "url": "https://aiot.hku.hk/" }
+        ],
+        "knowsAbout": ["Wi-Fi sensing", "Channel state information", "Semantic communications", "Human pose estimation", "Edge AI"],
+        "sameAs": [
+          "https://scholar.google.com/citations?user={{ site.scholar_userid }}",
+          "https://github.com/{{ site.github_username }}",
+          "https://www.linkedin.com/in/{{ site.linkedin_username }}"
+        ]
+      }
+    }
+  </script>
+{% endif %}

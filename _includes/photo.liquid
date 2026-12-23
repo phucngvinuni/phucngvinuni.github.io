@@ -1,0 +1,14 @@
+{% comment %} A picture with a caption. Pass src (under assets/img/projects), alt, w, h and caption. {% endcomment %}
+<figure class="photo">
+  <img
+    src="{{ include.src | prepend: '/assets/img/projects/' | relative_url }}"
+    alt="{{ include.alt }}"
+    width="{{ include.w }}"
+    height="{{ include.h }}"
+    loading="lazy"
+    data-zoomable
+  >
+  {% if include.caption %}
+    <figcaption>{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>

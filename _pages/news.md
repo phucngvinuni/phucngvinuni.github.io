@@ -3,6 +3,7 @@ layout: site
 title: News
 permalink: /news/
 description: "Research news, paper acceptances and awards from Nguyen Hong Phuc."
+card: news
 ---
 
 {% capture says %}<p>Papers, awards and moves since I started at VinUniversity.</p>{% endcapture %}

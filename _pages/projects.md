@@ -5,6 +5,7 @@ permalink: /projects/
 description: "Wi-Fi sensing, thermal fall detection, sensors on sea cages, visible-light links and a quadcopter, built by Nguyen Hong Phuc and his teams."
 nav: true
 nav_order: 3
+card: projects
 ---
 
 {% capture says %}<p>Systems I have built, alone or with a team. Some of them got wet.</p>{% endcapture %}

@@ -2,56 +2,9 @@
    They are explanations with made-up inputs, not the trained models. Build: see README.md in this folder. */
 import { Strip, SUB, makeLink, limits } from "./channel.js";
 
-const { sin, cos, abs, max, min, round, floor, log2, hypot, random, PI } = Math;
-const TAU = PI * 2;
-const $ = (s, root = document) => root.querySelector(s);
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const ratio = () => min(2, devicePixelRatio || 1);
-const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const mix = (a, b, t) => a + (b - a) * t;
+import { $, TAU, animate, css, fit, mix, ratio, reduced } from "./figure.js";
 
-/* Calls draw(dt) on every frame while the figure is on screen, or once when motion is reduced. */
-function animate(root, draw) {
-  let raf = 0;
-  let last = 0;
-  let seen = false;
-  const tick = (now) => {
-    raf = requestAnimationFrame(tick);
-    const dt = min(0.06, (now - last) / 1000);
-    if (dt < 0.015) return;
-    last = now;
-    draw(dt);
-  };
-  const sync = () => {
-    cancelAnimationFrame(raf);
-    if (seen && !document.hidden && !reduced.matches) {
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
-    }
-  };
-  new IntersectionObserver((e) => {
-    seen = e[e.length - 1].isIntersecting;
-    sync();
-  }).observe(root);
-  document.addEventListener("visibilitychange", sync);
-  reduced.addEventListener("change", sync);
-  const still = () => draw(0);
-  new ResizeObserver(still).observe(root);
-  new MutationObserver(still).observe(document.documentElement, { attributes: true, attributeFilter: ["data-view"] });
-}
-function fit(canvas) {
-  const r = ratio();
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  if (canvas.width !== round(w * r) || canvas.height !== round(h * r)) {
-    canvas.width = round(w * r);
-    canvas.height = round(h * r);
-  }
-  const c = canvas.getContext("2d");
-  c.setTransform(r, 0, 0, r, 0, 0);
-  c.clearRect(0, 0, w, h);
-  return [c, w, h];
-}
+const { sin, cos, abs, max, min, round, floor, log2, hypot, random, PI } = Math;
 
 /* ---------- rooms and a walking stick figure ---------- */
 const ROOMS = {

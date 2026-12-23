@@ -4,6 +4,7 @@ permalink: /research/
 title: Research
 description: "How Nguyen Hong Phuc works on Wi-Fi sensing and semantic communications: what to measure, what to send, and how to run it on small devices. With small models to try in the browser."
 script: ideas.min.js
+card: research
 ---
 
 {% capture says %}
@@ -202,8 +203,7 @@ script: ideas.min.js
       <h3>Never encode the same frame twice</h3>
       <p>
         A fall detector looks at the last 20 frames, again and again. Most of them were there the last time. At the HKU AIoT Lab I kept the features of
-        frames the network had already seen, so each step encodes 4 frames instead of 20. With a few other changes this took the system from 6.7 to 20.8
-        frames per second on a Jetson Orin.
+        frames the network had already seen, so each step encodes 4 frames instead of 20. The system now runs at 20.8 frames per second on a Jetson Orin.
       </p>
       <p class="paper-links"><a href="{{ '/projects/7_project/' | relative_url }}">Thermal fall detection</a></p>
     </div>
