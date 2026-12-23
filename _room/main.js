@@ -1,7 +1,7 @@
 /* Home page scenes: the room beside the introduction, and the guessing game further down.
    Everything is simulated in the browser. No recorded data or trained model is loaded.
    Build: see README.md in this folder. */
-import { Stage, FAR, place, advance, getWorld } from "./stage.js";
+import { Stage, FAR, place, advance, getHero } from "./stage.js";
 import { Strip, makeLink, limits } from "./channel.js";
 import { startGame } from "./game.js";
 
@@ -21,7 +21,7 @@ function startRoom() {
     figure.classList.add("still");
     return;
   }
-  const { hero } = getWorld();
+  const hero = getHero();
   const strip = new Strip($("#csi-canvas"), 420);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const playButton = $("#room-play");
@@ -29,13 +29,13 @@ function startRoom() {
   const STEP = 1 / 60;
 
   let link = makeLink(stage.room);
-  let playing = !reduced.matches;
+  let playing = !reduced.matches && !stage.painter.slow;
   let visible = false;
   let raf = 0;
   let last = 0;
   let debt = 0;
   let sensing = false;
-  let toured = reduced.matches || pageSensing();
+  let toured = !playing || pageSensing();
   let blink = 2.4;
   let drag = null;
   let lastPose = null;
@@ -74,6 +74,7 @@ function startRoom() {
     const dt = min(0.06, (now - last) / 1000);
     if (dt < 0.015) return;
     last = now;
+    stage.pace(dt);
     stage.clock += dt;
     debt += dt;
     while (debt >= STEP) {
@@ -178,10 +179,11 @@ function startRoom() {
   }).observe(canvas);
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", () => {
-    playing = !reduced.matches;
+    playing = !reduced.matches && !stage.painter.slow;
     sync();
   });
   figure.classList.add("ready");
 }
-startRoom();
 startGame();
+/* The still picture and the text come first. */
+requestAnimationFrame(() => setTimeout(startRoom));

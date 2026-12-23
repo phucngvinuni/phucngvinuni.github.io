@@ -36,7 +36,26 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
 
   <figure class="room" id="room">
     <div class="stage">
-      <img class="room-still" src="{{ '/assets/img/phuc/room.webp' | relative_url }}" alt="" width="1360" height="1080" />
+      <img
+        class="room-still on-paper"
+        src="{{ '/assets/img/phuc/room.webp' | relative_url }}"
+        srcset="{{ '/assets/img/phuc/room-small.webp' | relative_url }} 760w, {{ '/assets/img/phuc/room.webp' | relative_url }} 1377w"
+        sizes="(max-width: 900px) 96vw, 660px"
+        fetchpriority="high"
+        alt=""
+        width="1377"
+        height="1016"
+      />
+      <img
+        class="room-still on-wifi"
+        src="{{ '/assets/img/phuc/room-wifi.webp' | relative_url }}"
+        srcset="{{ '/assets/img/phuc/room-wifi-small.webp' | relative_url }} 760w, {{ '/assets/img/phuc/room-wifi.webp' | relative_url }} 1377w"
+        sizes="(max-width: 900px) 96vw, 660px"
+        loading="lazy"
+        alt=""
+        width="1377"
+        height="1016"
+      />
       <canvas
         id="room-canvas"
         tabindex="0"

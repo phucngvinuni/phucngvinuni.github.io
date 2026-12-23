@@ -1,6 +1,7 @@
 /* "Now you be the model": match a signal from an unseen room to four labelled examples from the lab.
    The first two questions stay in the lab. The rest move to rooms the examples never covered. */
-import { Stage, FAR, place, advance, getWorld } from "./stage.js";
+import { rooms } from "./rooms.js";
+import { Stage, FAR, place, advance, getHero } from "./stage.js";
 import { Strip, SUB, makeLink, limits } from "./channel.js";
 
 const { min, random, floor, PI } = Math;
@@ -19,7 +20,7 @@ const EXAMPLES = {
 
 /* Four seconds of signal at the receiver, with a little receiver noise. */
 function record(room, motion, start) {
-  const { hero } = getWorld();
+  const hero = getHero();
   const link = makeLink(room);
   const s = { phase: start.phase, along: start.along };
   const out = [];
@@ -75,7 +76,7 @@ export function startGame() {
   const playhead = find(".playhead");
   const cards = [...root.querySelectorAll(".examples button")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const { rooms, hero } = getWorld();
+  const hero = getHero();
   const signal = new Strip(find("#game-strip"), COLUMNS);
   const samples = cards.map((b) => new Strip(b.querySelector("canvas"), COLUMNS));
   let stage = null;
@@ -88,6 +89,7 @@ export function startGame() {
   let raf = 0;
   let last = 0;
   let visible = false;
+  const still = () => reduced.matches || !stage || stage.painter.slow;
 
   const roomName = () => QUESTIONS[turnNo];
   function paint(strip, columns, range) {
@@ -145,18 +147,20 @@ export function startGame() {
     result.textContent = `${right ? "Yes." : "No."} ${DOING[truth]}.${why}`;
     next.textContent = turnNo === QUESTIONS.length - 1 ? "See the result" : "Next signal";
     next.hidden = false;
-    playhead.hidden = reduced.matches || !stage;
-    if (stage && (reduced.matches || !raf)) {
+    playhead.hidden = still();
+    if (stage && (still() || !raf)) {
       stage.reach = FAR + 1;
       stage.draw();
     }
   }
   function finish() {
-    const fell = score.new / 4 < score.lab / 2;
     find("#game-score").textContent = `${score.lab} of 2 in the lab, ${score.new} of 4 in new rooms`;
-    find("#game-verdict").textContent = fell
-      ? "You learned the movements in one room, and they looked different in the next."
-      : "The new rooms did not fool you. They do fool models.";
+    find("#game-verdict").textContent =
+      score.new / 4 < score.lab / 2
+        ? "You learned the movements in one room, and they looked different in the next."
+        : score.new > 2
+          ? "The new rooms did not fool you. They do fool models."
+          : "Hard, even in the lab. A model studies thousands of examples before it can do this.";
     root.setAttribute("data-done", "");
     find("#game-end").hidden = false;
     find("#game-again").focus({ preventScroll: true });
@@ -183,6 +187,7 @@ export function startGame() {
     const dt = min(0.06, (now - last) / 1000);
     if (dt < 0.015) return;
     last = now;
+    stage.pace(dt);
     stage.clock += dt;
     if (answered) {
       stage.reach = min(FAR + 1, stage.reach + dt * 3.4);
@@ -203,7 +208,7 @@ export function startGame() {
   function sync() {
     cancelAnimationFrame(raf);
     raf = 0;
-    if (stage && visible && !document.hidden && !reduced.matches) {
+    if (!still() && visible && !document.hidden) {
       last = performance.now();
       raf = requestAnimationFrame(tick);
     }
@@ -217,21 +222,24 @@ export function startGame() {
     if (stage?.resize()) stage.draw();
   }
 
+  /* The signals are simulated when someone gets close, and the 3D room is made when it comes into view. */
+  const near = (margin, act) =>
+    new IntersectionObserver((list, me) => act(list[list.length - 1].isIntersecting, me), { rootMargin: margin }).observe(root);
   root.hidden = false;
-  const labRange = rangeOf("lab", rooms.lab);
-  cards.forEach((b, i) => paint(samples[i], noisy(record(rooms.lab, b.dataset.value, EXAMPLES[b.dataset.value]), labRange), labRange));
-  ask();
-  new ResizeObserver(layout).observe(root);
-  /* The 3D room is made only when someone scrolls this far. */
-  new IntersectionObserver(
-    (entries) => {
-      visible = entries[entries.length - 1].isIntersecting;
+  near("900px", (close, me) => {
+    if (!close) return;
+    me.disconnect();
+    const labRange = rangeOf("lab", rooms.lab);
+    cards.forEach((b, i) => paint(samples[i], noisy(record(rooms.lab, b.dataset.value, EXAMPLES[b.dataset.value]), labRange), labRange));
+    ask();
+    new ResizeObserver(layout).observe(root);
+    near("150px", (close) => {
+      visible = close;
       if (visible && stage === null) {
         try {
           stage = new Stage(canvas, { reveal: true });
           stage.resize();
-          const name = roomName();
-          stage.setRoom(name);
+          stage.setRoom(roomName());
           stage.motion = quiz[turnNo];
           stage.turn = start.turn;
           stage.at = { phase: start.phase, along: start.along };
@@ -242,9 +250,8 @@ export function startGame() {
         }
       }
       sync();
-    },
-    { rootMargin: "150px" }
-  ).observe(root);
+    });
+  });
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", sync);
 }

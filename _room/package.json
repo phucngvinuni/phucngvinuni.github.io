@@ -1,15 +1,11 @@
 {
   "name": "room",
   "private": true,
-  "description": "Source of the 3D room on the home page",
+  "description": "Source of the moving parts of the site",
   "scripts": {
-    "build": "npm run room && npm run ideas && npm run builds",
-    "room": "esbuild main.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/room.min.js",
-    "ideas": "esbuild ideas.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/ideas.min.js",
-    "builds": "esbuild builds.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/js/builds.min.js"
-  },
-  "dependencies": {
-    "three": "0.188.0"
+    "build": "npm run bundle -- main.js --outfile=../assets/js/room.min.js && npm run bundle -- ideas.js --outfile=../assets/js/ideas.min.js && npm run bundle -- builds.js --outfile=../assets/js/builds.min.js",
+    "poses": "npm run bundle -- poses.js --outfile=poses.min.js",
+    "bundle": "esbuild --bundle --minify --format=iife --target=es2022"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
