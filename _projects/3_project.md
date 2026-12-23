@@ -23,7 +23,7 @@ I wanted to know what a framework does for me, so I wrote it myself.
 The convolutional network has its own tensor class, convolution, max pooling and fully connected layers, softmax and cross-entropy. Every layer computes its own gradients, and the training loop updates the weights with them. It trains on the MNIST digits.
 
 <figure id="learn" class="toy" data-wasm-src="{{ '/assets/js/scratch.wasm' | relative_url | bust_file_cache }}" data-digits-src="{{ '/assets/data/digits.webp' | relative_url | bust_file_cache }}" data-labels-src="{{ '/assets/data/digits.json' | relative_url | bust_file_cache }}">
-  <h3>Watch it learn</h3>
+  <h2>Watch it learn</h2>
   <div class="learn">
     <div class="lesson">
       <div>
