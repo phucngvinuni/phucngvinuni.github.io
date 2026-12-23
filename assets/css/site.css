@@ -1,5 +1,6 @@
 /* Self-hosted under the SIL Open Font License (see assets/fonts). Room Serif is Source Serif 4 with only the
-   weights and sizes used here. It has its own name because the license keeps "Source" for the original. */
+   weights and sizes used here, cut once for headlines and once for text. It has its own name because the license
+   keeps "Source" for the original. */
 @font-face {
   font-family: "Be Vietnam Pro";
   font-weight: 400;
@@ -52,6 +53,24 @@
 }
 
 @font-face {
+  font-family: "Room Serif Display";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url(../fonts/room-serif-display-vietnamese.woff2) format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Room Serif Display";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url(../fonts/room-serif-display-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
   font-family: "Room Serif";
   font-weight: 400 600;
   font-style: normal;
@@ -95,6 +114,7 @@
   --on-clay: #fff;
   --good: #2f7d4f;
   --charge: #f0b441;
+  --display: "Room Serif Display", Georgia, serif;
   --serif: "Room Serif", Georgia, serif;
   --sans: "Be Vietnam Pro", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -156,6 +176,10 @@ dt {
   font-weight: 600;
   line-height: 1.2;
   text-wrap: balance;
+}
+h1,
+h2 {
+  font-family: var(--display);
 }
 h1 {
   font-size: clamp(2.5rem, 5vw, 3.5rem);
@@ -357,8 +381,28 @@ button {
   animation: none;
   mix-blend-mode: normal;
 }
-:root[data-sweep="back"]::view-transition-old(root) {
+[data-sweep="out"]::view-transition-new(root) {
+  animation: sweep-out 0.95s cubic-bezier(0.35, 0.05, 0.45, 1) both;
+}
+[data-sweep="back"]::view-transition-old(root) {
+  animation: sweep-back 0.95s cubic-bezier(0.35, 0.05, 0.45, 1) both;
   z-index: 1;
+}
+@keyframes sweep-out {
+  from {
+    clip-path: circle(0 at var(--sweep-x) var(--sweep-y));
+  }
+  to {
+    clip-path: circle(var(--sweep-reach) at var(--sweep-x) var(--sweep-y));
+  }
+}
+@keyframes sweep-back {
+  from {
+    clip-path: circle(var(--sweep-reach) at var(--sweep-x) var(--sweep-y));
+  }
+  to {
+    clip-path: circle(0 at var(--sweep-x) var(--sweep-y));
+  }
 }
 
 /* From page to page the character changes its pose, and the rest fades. */
@@ -413,13 +457,18 @@ main > .hero {
   border-radius: 50%;
   border: 2px solid var(--edge);
 }
+.who h1,
+.cv-section h2,
+.thanks-list h2 {
+  font-family: var(--serif);
+}
 .who h1 {
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: -0.008em;
 }
 .statement {
-  font: 500 clamp(3.1rem, 6vw, 5rem) / 1.1 var(--serif);
+  font: 500 clamp(3.1rem, 6vw, 5rem) / 1.1 var(--display);
   letter-spacing: -0.026em;
   text-wrap: balance;
   margin-bottom: 22px;

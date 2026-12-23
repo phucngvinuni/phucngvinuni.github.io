@@ -204,7 +204,10 @@ function startPage() {
         if (words.now > 0.8) react(state, words);
       }
       strip.draw();
-      if (at > EXAMPLE.seconds + 1.4) return stop();
+      if (at > EXAMPLE.seconds + 1.4) {
+        stop();
+        return speak("That was the example. Press start to try it with your own hand.");
+      }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

@@ -25,22 +25,16 @@
     const front = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     front.setAttribute("class", "wavefront");
     front.innerHTML = `<circle cx="${x}" cy="${y}" r="0"/>`.repeat(3);
-    const timing = { duration: 950, easing: "cubic-bezier(.35,.05,.45,1)", fill: "both" };
     page.setAttribute("data-sweep", on ? "out" : "back");
+    for (const [name, value] of Object.entries({ x, y, reach })) page.style.setProperty(`--sweep-${name}`, `${value}px`);
     const change = document.startViewTransition(() => {
       apply();
       document.body.append(front);
       [...front.children].forEach((c, i) => {
         const r = [0, reach].map((v) => Math.max(0, v - i * 46) + "px");
-        c.animate({ r: on ? r : r.reverse() }, timing);
+        c.animate({ r: on ? r : r.reverse() }, { duration: 950, easing: "cubic-bezier(.35,.05,.45,1)", fill: "both" });
       });
     });
-    change.ready
-      .then(() => {
-        const circle = [0, reach].map((r) => `circle(${r}px at ${x}px ${y}px)`);
-        page.animate({ clipPath: on ? circle : circle.reverse() }, { ...timing, pseudoElement: `::view-transition-${on ? "new" : "old"}(root)` });
-      })
-      .catch(() => {});
     change.finished.finally(() => {
       front.remove();
       page.removeAttribute("data-sweep");
