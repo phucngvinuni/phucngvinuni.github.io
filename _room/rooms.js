@@ -96,7 +96,7 @@ function tiles(a, b) {
   });
 }
 
-function kit(group) {
+export function kit(group) {
   const put = (shape, color, x, y, z, o = {}) => {
     const m = ink(shape, typeof color === "string" ? toon(color) : color, o.line ?? LINE);
     m.position.set(x, y, z);

@@ -341,14 +341,13 @@ button {
     --charge: #ef7fb0;
   }
 }
-:root[data-view="wifi"] :is(.project, .panel) img,
-:root[data-view="wifi"] .paper-thumb {
+:root[data-view="wifi"] :is(.project, .panel) img {
   filter: url(#as-signal);
 }
-:root[data-view="wifi"] :is(.paper-thumb, .project img).light {
+:root[data-view="wifi"] .project img.light {
   filter: url(#as-signal-light);
 }
-:root[data-view="wifi"] .project img.own {
+:root[data-view="wifi"] .project img:is(.own, .on-wifi) {
   filter: none;
 }
 .on-wifi,
@@ -625,8 +624,8 @@ main > .hero {
 }
 .paper {
   display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 26px;
   padding: 22px 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 16px;
@@ -638,12 +637,12 @@ main > .hero {
   grid-column: 2;
 }
 .paper-thumb {
-  width: 184px;
+  width: 220px;
   aspect-ratio: 4/3;
-  object-fit: cover;
+  align-self: start;
   border: 2px solid var(--edge);
   border-radius: 4px;
-  background: #fff;
+  overflow: hidden;
 }
 .paper.hot {
   background: var(--glow);

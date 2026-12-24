@@ -1,7 +1,11 @@
 {% assign item = include.project %}
 {% if item.redirect %}{% assign link = item.redirect %}{% else %}{% assign link = item.url | relative_url %}{% endif %}
-<article class="project{% unless item.img %} no-thumb{% endunless %}">
-  {% if item.img %}
+<article class="project{% unless item.img or item.drawing %} no-thumb{% endunless %}">
+  {% if item.drawing %}
+    {% assign drawing = item.drawing | prepend: '/assets/img/papers/' %}
+    <img class="on-paper" src="{{ drawing | append: '.webp' | relative_url }}" alt="" loading="lazy" width="640" height="480">
+    <img class="on-wifi" src="{{ drawing | append: '-wifi.webp' | relative_url }}" alt="" loading="lazy" width="640" height="480">
+  {% elsif item.img %}
     <img
       {% if item.tone %}
         class="{{ item.tone }}"

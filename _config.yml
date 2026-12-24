@@ -69,23 +69,4 @@ scholar:
 
 # Fields in papers.bib that are for this site and stay out of the BibTeX people copy.
 filtered_bibtex_keywords:
-  [
-    abbr,
-    abstract,
-    annotation,
-    arxiv,
-    bibtex_show,
-    code,
-    demo,
-    google_scholar_id,
-    home,
-    html,
-    pdf,
-    preview,
-    selected,
-    thumb,
-    thumb_tone,
-    tldr,
-    topic,
-    website,
-  ]
+  [abbr, abstract, annotation, arxiv, bibtex_show, code, demo, drawing, google_scholar_id, home, html, pdf, preview, selected, tldr, topic, website]

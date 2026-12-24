@@ -21,19 +21,16 @@
   {% assign main_link = null %}
 {% endif %}
 <article
-  class="paper{% unless entry.thumb %} no-thumb{% endunless %}{% if entry.key == 'nguyen2026semposefi' %} hot{% endif %}"
+  class="paper{% unless entry.drawing %} no-thumb{% endunless %}{% if entry.key == 'nguyen2026semposefi' %} hot{% endif %}"
   id="{{ entry.key }}"
   data-topic="{{ entry.topic }}{% if first_is_self %} first{% endif %}"
 >
-  {% if entry.thumb %}
-    <img
-      class="paper-thumb{% if entry.thumb_tone %} {{ entry.thumb_tone }}{% endif %}"
-      src="{{ entry.thumb | prepend: '/assets/img/thumbs/' | relative_url }}"
-      alt=""
-      width="480"
-      height="360"
-      loading="lazy"
-    >
+  {% if entry.drawing %}
+    {% assign drawing = entry.drawing | prepend: '/assets/img/papers/' %}
+    <div class="paper-thumb">
+      <img class="on-paper" src="{{ drawing | append: '.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
+      <img class="on-wifi" src="{{ drawing | append: '-wifi.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
+    </div>
   {% endif %}
   <div class="paper-body">
     <h3>

@@ -9,7 +9,7 @@ os.makedirs(O, exist_ok=True)
 C = [
     ("home", "Hi, I’m Phuc.", "Wireless sensing and semantic communications. Looking for a PhD from Fall 2027.", "phuc/room.webp", "room"),
     ("research", "Research", "What to measure, what to send, and how to do it on a small device. With models to try.", "phuc/think.webp", "pose"),
-    ("publications", "Publications", "Wi-Fi sensing, semantic communications and smart aquaculture.", "phuc/read.webp", "pose"),
+    ("publications", "Publications", "Wi-Fi sensing, semantic communications and smart aquaculture.", "", "wall"),
     ("projects", "Projects", "Systems I have built, alone or with a team. Some of them got wet.", "phuc/build.webp", "pose"),
     ("cv", "CV", "Research, publications, education and awards.", "phuc/cv.webp", "pose"),
     ("news", "News", "Papers, awards and moves since I started at VinUniversity.", "phuc/news.webp", "pose"),
@@ -32,6 +32,7 @@ C = [
     ("testbed", "Multi-room Wi-Fi testbed", "Measuring how pose models behave when the room changes.", "thumbs/cover-testbed.webp", "photo"),
     ("seeing", "Seeing with Wi-Fi", "A camera view rebuilt from the signal of two home routers.", "thumbs/wifi-full.webp", "photo"),
 ]
+WALL = ["sempose", "tinysense", "cmambapose", "fisher", "chronosc", "aquasc"]
 POS = {"aquaculture": "26%", "fall": "84%", "wincart": "62%", "light": "40%"}
 T = """<!doctype html><meta charset=utf-8><link rel=stylesheet href="/assets/css/site.css"><style>
 body{{width:1200px;height:630px;overflow:hidden;position:relative;background:#faf7f0}}
@@ -40,6 +41,8 @@ body{{width:1200px;height:630px;overflow:hidden;position:relative;background:#fa
 .u{{font:400 23px/1 var(--mono);color:#b8431f;margin-top:34px}}
 .pose{{position:absolute;right:84px;bottom:-6px;height:560px}} .floor{{position:absolute;left:0;right:0;bottom:0;height:0}}
 .room{{position:absolute;right:-26px;top:34px;width:690px}} .panel2{{position:absolute;right:0;top:0;width:560px;height:630px;clip-path:polygon(90px 0,100% 0,100% 100%,0 100%)}} .panel2 img{{width:100%;height:100%;object-fit:cover}}
+.wall{{width:590px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:9px;background:#231d20;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.wall::before{{content:"";position:absolute;inset:0 auto 0 -9px;width:9px;background:#231d20}} .wall img{{min-height:0}}
 svg{{position:absolute;inset:0}}</style>
 <div class=t><div class=n>Nguyen Hong Phuc</div><h1>{t}</h1><p>{d}</p><div class=u>phucngvinuni.github.io</div></div>{art}"""
 
@@ -55,9 +58,10 @@ async def main():
                 "pose": f'<img class=pose src="{src}">',
                 "room": f'<img class=room src="{src}">',
                 "photo": f'<div class=panel2><img src="{src}" style="object-position:{POS.get(k,"50%")} 50%"></div><svg viewBox="0 0 1200 630"><path d="M730 0 640 630" fill="none" stroke="#231d20" stroke-width="9"/></svg>',
+                "wall": '<div class="panel2 wall">' + "".join(f'<img src="/assets/img/papers/{n}.webp">' for n in WALL) + "</div>",
             }[kind]
-            tw = {"pose": 700, "room": 500, "photo": 520}[kind]
-            fs = 92 if len(t) < 16 else 66 if len(t) < 34 else 58
+            tw = {"pose": 700, "room": 500, "photo": 520, "wall": 500}[kind]
+            fs = 80 if kind == "wall" else 92 if len(t) < 16 else 66 if len(t) < 34 else 58
             await pg.set_content(
                 T.format(
                     t=html.escape(t).replace("rat-race", "<span class=nb>rat-race</span>").replace("Wi-Fi", "<span class=nb>Wi-Fi</span>"),
