@@ -1,22 +1,29 @@
 ---
 layout: site
 ---
-{% if page._styles %}
-  <!-- Page/Post style -->
-  <style type="text/css">
-    {{ page._styles }}
-  </style>
-{% endif %}
-
 <article class="project-page">
   <header class="project-head">
     {% if page.collection == 'projects' %}
       <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
     {% endif %}
     <h1>{{ page.title }}</h1>
-    <p>{{ page.description }}</p>
-    {% if page.github %}
-      <p class="paper-links"><a href="{{ page.github }}">Code on GitHub</a></p>
+    <p>{{ page.intro | default: page.description }}</p>
+    {% if page.links %}
+      <p class="paper-links">
+        {% for link in page.links %}
+          <a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.name }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+    {% if page.facts %}
+      <dl class="fact-row">
+        {% for fact in page.facts %}
+          <div>
+            <dt>{{ fact.name }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
     {% endif %}
   </header>
 

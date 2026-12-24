@@ -1,0 +1,106 @@
+---
+layout: sheet
+permalink: /summary/
+title: Research on one page
+description: "The research of Nguyen Hong Phuc on one page: papers, systems and record."
+file: /assets/pdf/NguyenHongPhuc_one_page.pdf
+---
+
+<header>
+  <img src="{{ '/assets/img/thumbs/portrait.webp' | relative_url }}" alt="Portrait of Nguyen Hong Phuc" width="240" height="240" />
+  <div>
+    <h1>Nguyen Hong Phuc</h1>
+    <p>Electrical Engineering, final year, VinUniversity, Hanoi</p>
+    <p><strong>Looking for a funded PhD position starting in Fall 2027</strong></p>
+  </div>
+  <ul>
+    <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    <li><a href="{{ '/' | absolute_url }}">phucngvinuni.github.io</a></li>
+    <li><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a></li>
+    <li><a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a></li>
+  </ul>
+</header>
+
+<p class="lead">
+  Wi-Fi can find people without a camera, but a model trained in one room often fails in the next. I work on models that adapt to a new room without
+  labels, send only the part of the signal that matters, and run on small devices.
+</p>
+
+<section aria-labelledby="papers">
+  <h2 id="papers">Papers as first author</h2>
+  <div class="strip">
+    <article>
+      <img src="{{ '/assets/img/papers/sempose.webp' | relative_url }}" alt="" width="640" height="480" />
+      <h3><a href="https://arxiv.org/abs/2612.22460">SemPose-Fi</a></h3>
+      <p class="where">IEEE INFOCOM 2027</p>
+      <p>
+        Adapts to a new room without labels. The error in an unseen environment falls from 354.0 to 266.4 mm, with 193 bytes per frame, not
+        41&nbsp;KB.
+      </p>
+    </article>
+    <article>
+      <img src="{{ '/assets/img/papers/tinysense.webp' | relative_url }}" alt="" width="640" height="480" />
+      <h3><a href="https://arxiv.org/abs/2601.15838">TinySense+</a></h3>
+      <p class="where">Preprint, under review</p>
+      <p>Compresses the Wi-Fi signal 535 times for pose sensing. The boxes are drawn to scale. The rate can change without retraining.</p>
+    </article>
+    <article>
+      <img src="{{ '/assets/img/papers/cmambapose.webp' | relative_url }}" alt="" width="640" height="480" />
+      <h3><a href="https://arxiv.org/abs/2606.13700">C-MambaPose</a></h3>
+      <p class="where">IEEE RIVF 2026</p>
+      <p>Keeps the phase of the signal through the whole network. The error in a new environment is 298.5 mm, and 365.5 mm without phase.</p>
+    </article>
+    <article>
+      <img src="{{ '/assets/img/papers/chronosc.webp' | relative_url }}" alt="" width="640" height="480" />
+      <h3><a href="https://arxiv.org/abs/2605.16388">ChronoSC</a></h3>
+      <p class="where">IEEE ICCE 2026</p>
+      <p>
+        Sends one picture for a whole video. Its colors say when. At 0 dB, 76.2% of answers are right with an eighth of the bandwidth, against 80.1%.
+      </p>
+    </article>
+  </div>
+  <p class="also">
+    Also: energy-harvesting sensor nodes (IEEE Communications Letters, 2025) and a survey of smart aquaculture (accepted in Computers and Electronics
+    in Agriculture).
+  </p>
+</section>
+
+<section aria-labelledby="systems">
+  <h2 id="systems">Systems that run</h2>
+  <div class="strip three">
+    <article>
+      <img src="{{ '/assets/img/thumbs/fall-poster.webp' | relative_url }}" alt="" width="640" height="360" />
+      <h3>Fall detection by heat</h3>
+      <p>80 by 62 thermal pixels, live on a Jetson Orin at 20.8 frames per second. Built at the HKU AIoT Lab.</p>
+    </article>
+    <article>
+      <img src="{{ '/assets/img/thumbs/nha-phu.webp' | relative_url }}" alt="" width="640" height="360" />
+      <h3>Sensors on a sea cage</h3>
+      <p>A solar-powered station our team installed in Nha Phu Bay, on a $3,500 student grant that I lead.</p>
+    </article>
+    <article>
+      <img src="{{ '/assets/img/thumbs/vlc.webp' | relative_url }}" alt="" width="640" height="360" />
+      <h3>Pictures sent by an LED</h3>
+      <p>One neural network turns an image into light levels, and a second one recovers it.</p>
+    </article>
+  </div>
+</section>
+
+<section class="last" aria-labelledby="record">
+  <div>
+    <h2 id="record">Record</h2>
+    <ul>
+      <li>Research intern at the HKU AIoT Lab with Prof. Chenshu Wu since July 2026, one of 40 students selected</li>
+      <li>Research assistant with Prof. Van-Dinh Nguyen since October 2023</li>
+      <li>First in the Electrical and Computer Engineering cohort, GPA 3.76 of 4.00, on a full talent scholarship</li>
+      <li>Second prize in Vietnam’s national physics olympiad, and fifth worldwide in the Thomas Jefferson olympiad (2023)</li>
+      <li>Reviewer for IEEE Transactions on Cognitive Communications and Networking, program committee of RIVF 2026</li>
+    </ul>
+  </div>
+  <div class="try">
+    {% include qr_research.svg %}
+    <p>
+      <strong>Try the ideas</strong> in your browser: <a href="{{ '/research/' | absolute_url }}">phucngvinuni.github.io/<wbr />research</a>
+    </p>
+  </div>
+</section>

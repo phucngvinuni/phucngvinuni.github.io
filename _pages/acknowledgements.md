@@ -5,6 +5,7 @@ title: Acknowledgements
 nav: false
 nav_order: 5
 description: "A note of thanks to my mentors, collaborators, teachers, family and friends."
+card: thanks
 ---
 
 <article class="thanks">
@@ -17,7 +18,7 @@ description: "A note of thanks to my mentors, collaborators, teachers, family an
       <p>Thank you for being the best supervisor I could have hoped for during my undergraduate years. Your patience, dedication, and thoughtful guidance have shaped the way I think about research and have meant more to me than words can express.</p>
     </section>
     <section>
-      <h2><a href="https://cswu.me/">Prof. Chenshu Wu</a>, <a href="https://xiezhang.github.io/">Dr. Xie Zhang</a>, and <a href="https://chengxiao-li.github.io/">Chengxiao Li</a> at <a href="https://aiot.hku.hk/">HKU AIoT Lab</a></h2>
+      <h2><a href="https://cswu.me/">Prof. Chenshu Wu</a>, <a href="https://xiezhang.github.io/">Dr. Xie Zhang</a>, and <a href="https://mokems.github.io/">Chengxiao Li</a> at <a href="https://aiot.hku.hk/">HKU AIoT Lab</a></h2>
       <p>I would like to express my sincere gratitude for your invaluable mentorship, continuous support, and insightful guidance throughout my research internship at HKU.</p>
     </section>
     <section>

@@ -2,20 +2,27 @@
 layout: site
 title: about
 permalink: /
+script: room.min.js
 description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity working on wireless sensing and semantic communications. First author at IEEE INFOCOM 2027."
 ---
 
 <section class="hero" aria-labelledby="name">
   <div class="intro">
     <div class="who">
-      <img src="{{ '/assets/img/thumbs/portrait.webp' | relative_url }}" alt="Portrait of Nguyen Hong Phuc" width="240" height="240" />
+      <img
+        class="on-paper"
+        src="{{ '/assets/img/thumbs/portrait.webp' | relative_url }}"
+        alt="Portrait of Nguyen Hong Phuc"
+        width="240"
+        height="240"
+      />
+      <img class="on-wifi" src="{{ '/assets/img/phuc/face-wifi.webp' | relative_url }}" alt="" width="240" height="240" loading="lazy" />
       <h1 id="name">Nguyen Hong Phuc</h1>
     </div>
     <p class="statement">Hi, I’m Phuc.</p>
     <p>
       I’m in my final year of Electrical Engineering at VinUniversity in Hanoi, and I work on wireless sensing and semantic communications. I want
-      Wi-Fi to find people in rooms the model has never seen, to send only the part of the signal that matters, and to do it on small devices. I’m
-      also exploring quantum communications.
+      Wi-Fi to find people in rooms the model has never seen, to send only the part of the signal that matters, and to do it on small devices.
     </p>
     <p><strong>I’m looking for a funded PhD position starting in Fall 2027.</strong></p>
     <ul class="contact">
@@ -29,7 +36,26 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
 
   <figure class="room" id="room">
     <div class="stage">
-      <img class="room-still" src="{{ '/assets/img/phuc/room.webp' | relative_url }}" alt="" width="1360" height="1080" />
+      <img
+        class="room-still on-paper"
+        src="{{ '/assets/img/phuc/room.webp' | relative_url }}"
+        srcset="{{ '/assets/img/phuc/room-small.webp' | relative_url }} 760w, {{ '/assets/img/phuc/room.webp' | relative_url }} 1377w"
+        sizes="(max-width: 900px) 96vw, 660px"
+        fetchpriority="high"
+        alt=""
+        width="1377"
+        height="1016"
+      />
+      <img
+        class="room-still on-wifi"
+        src="{{ '/assets/img/phuc/room-wifi.webp' | relative_url }}"
+        srcset="{{ '/assets/img/phuc/room-wifi-small.webp' | relative_url }} 760w, {{ '/assets/img/phuc/room-wifi.webp' | relative_url }} 1377w"
+        sizes="(max-width: 900px) 96vw, 660px"
+        loading="lazy"
+        alt=""
+        width="1377"
+        height="1016"
+      />
       <canvas
         id="room-canvas"
         tabindex="0"
@@ -88,6 +114,32 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
       <dd>For IEEE Transactions on Cognitive Communications and Networking, and on the program committee of RIVF 2026.</dd>
     </div>
   </dl>
+  <a class="teaser" href="{{ '/story/' | relative_url }}">
+    {% assign shots = 'desk sea heat jump' | split: ' ' %} {% for shot in shots %}
+    <span class="shot">
+      <img
+        class="on-paper"
+        src="{{ '/assets/img/story/' | append: shot | append: '-small.webp' | relative_url }}"
+        alt=""
+        width="720"
+        height="436"
+        loading="lazy"
+      />
+      <img
+        class="on-wifi"
+        src="{{ '/assets/img/story/' | append: shot | append: '-wifi-small.webp' | relative_url }}"
+        alt=""
+        width="720"
+        height="436"
+        loading="lazy"
+      />
+    </span>
+    {% endfor %}
+    <svg viewBox="0 0 1180 210" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 2H330L300 208H2ZM342 2H640L610 208H312ZM652 2H880L850 208H622ZM892 2H1178V208H862Z" />
+    </svg>
+    <span class="say">The story so far, in eight panels</span>
+  </a>
 </section>
 
 <section aria-labelledby="papers-title">
@@ -148,6 +200,48 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
       <p class="small">Three clips I selected, so a demo and not a benchmark.</p>
     </div>
   </div>
+
+  <div class="game" id="game" hidden>
+    <div class="game-intro">
+      <h3>Now you be the model</h3>
+      <p>
+        Below are four labelled signals from the lab. Use them to tell what I am doing in a room you cannot see. Simulated in your browser, like the
+        room at the top of the page. Would you rather be sensed yourself? <a href="{{ '/wave/' | relative_url }}">Wave at me</a>.
+      </p>
+    </div>
+    <div class="game-stage">
+      <canvas id="game-room" role="img" aria-label="A dark room. After you answer, a wave from the router uncovers it."></canvas>
+    </div>
+    <div class="game-board">
+      <p id="game-status" class="game-status" aria-live="polite"></p>
+      <div class="game-signal">
+        <canvas id="game-strip" role="img" aria-label="Four seconds of simulated Wi-Fi signal from the hidden room"></canvas>
+        <i class="playhead" hidden></i>
+      </div>
+      <div class="examples" role="group" aria-label="Pick the matching example from the lab">
+        <button type="button" data-value="walk"><canvas></canvas>Walking</button>
+        <button type="button" data-value="wave"><canvas></canvas>Waving</button>
+        <button type="button" data-value="crouch"><canvas></canvas>Crouching</button>
+        <button type="button" data-value="empty"><canvas></canvas>Nobody there</button>
+      </div>
+      <div class="game-answer">
+        <p id="game-result" aria-live="polite"></p>
+        <button type="button" id="game-next" class="button" hidden>Next signal</button>
+      </div>
+      <div id="game-end" class="game-end" hidden>
+        <p id="game-score" class="game-score"></p>
+        <p><span id="game-verdict"></span></p>
+        <p>
+          On the MM-Fi benchmark, the pose error of SemPose-Fi in a new environment is 354.0 mm. After it adapts to the new signal, without any
+          labels, it is 266.4 mm. <a href="https://arxiv.org/abs/2612.22460">Read the paper</a>
+        </p>
+        <p class="actions">
+          <button type="button" id="game-again" class="button">Play again</button>
+          <button type="button" id="game-share" class="toggle">Share my result</button>
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section aria-labelledby="built-title">
@@ -197,8 +291,8 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
     <article class="note n1">
       <h3><a href="{{ '/projects/7_project/' | relative_url }}">Catching falls with 80 by 62 pixels</a></h3>
       <p>
-        At the HKU AIoT Lab I rebuilt the thermal pipeline for a Jetson Orin, from 6.7 to 20.8 frames per second, and collected 91,800 frames. The
-        color view is only there for comparison. <a href="{{ '/assets/pdf/Thermal_Fall_Detection_Report.pdf' | relative_url }}">Report (PDF)</a>
+        At the HKU AIoT Lab I made a thermal fall detector run live on a Jetson Orin, at 20.8 frames per second, and recorded 91,800 frames for it.
+        The color view is only there for comparison. <a href="{{ '/assets/pdf/Thermal_Fall_Detection_Report.pdf' | relative_url }}">Report (PDF)</a>
       </p>
     </article>
     <article class="note n2">
@@ -207,7 +301,9 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
     </article>
     <article class="note n3">
       <h3><a href="{{ '/projects/4_project/' | relative_url }}">Pictures sent by an LED</a></h3>
-      <p>A neural network encodes an image into light levels through a DAC we built, and a second network recovers it.</p>
+      <p>
+        A neural network encodes an image into light levels through a DAC we built, and a second network recovers it. You can draw one and send it.
+      </p>
     </article>
   </div>
 </section>
@@ -245,7 +341,7 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
       {% assign newest = site.news | sort: 'date' | reverse %} {% for item in newest limit: 5 %}
       <li>
         <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
-        <div>{{ item.content | emojify }}</div>
+        <div>{{ item.content }}</div>
       </li>
       {% endfor %}
     </ul>

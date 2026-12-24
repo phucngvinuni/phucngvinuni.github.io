@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include site_meta.liquid %}
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/phuc/icon-small.png' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
+    <link rel="stylesheet" href="{{ '/assets/css/sheet.css' | relative_url | bust_file_cache }}">
+  </head>
+  <body>
+    <nav class="over" aria-label="This page">
+      <a href="{{ '/' | relative_url }}">Back to the site</a>
+      <a class="button" href="{{ page.file | relative_url }}">Download as PDF</a>
+    </nav>
+    <main class="sheet">
+      {{ content }}
+    </main>
+  </body>
+</html>

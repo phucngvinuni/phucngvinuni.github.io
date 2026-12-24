@@ -21,19 +21,22 @@
   {% assign main_link = null %}
 {% endif %}
 <article
-  class="paper{% unless entry.thumb %} no-thumb{% endunless %}{% if entry.key == 'nguyen2026semposefi' %} hot{% endif %}"
+  class="paper{% unless entry.drawing %} no-thumb{% endunless %}{% if entry.key == 'nguyen2026semposefi' %} hot{% endif %}"
   id="{{ entry.key }}"
   data-topic="{{ entry.topic }}{% if first_is_self %} first{% endif %}"
 >
-  {% if entry.thumb %}
-    <img
+  {% if entry.drawing %}
+    {% assign drawing = entry.drawing | prepend: '/assets/img/papers/' %}
+    <button
+      type="button"
       class="paper-thumb"
-      src="{{ entry.thumb | prepend: '/assets/img/thumbs/' | relative_url }}"
-      alt=""
-      width="480"
-      height="360"
-      loading="lazy"
+      data-drawing="{{ entry.drawing }}"
+      data-note="{{ entry.drawing_note | escape }}"
+      aria-label="Look closer at the picture of {{ entry.title | split: ':' | first | escape }}"
     >
+      <img class="on-paper" src="{{ drawing | append: '.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
+      <img class="on-wifi" src="{{ drawing | append: '-wifi.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
+    </button>
   {% endif %}
   <div class="paper-body">
     <h3>
@@ -111,6 +114,9 @@
       {%- endif %}
       {% if entry.code -%}
         <a href="{{ entry.code }}">Code</a>
+      {%- endif %}
+      {% if entry.demo -%}
+        <a href="{{ entry.demo | prepend: '/research/#' | relative_url }}">Try the idea</a>
       {%- endif %}
       {% if entry.abstract %}
         <details>

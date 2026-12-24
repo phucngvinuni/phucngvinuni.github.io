@@ -3,6 +3,7 @@ layout: site
 title: News
 permalink: /news/
 description: "Research news, paper acceptances and awards from Nguyen Hong Phuc."
+card: news
 ---
 
 {% capture says %}<p>Papers, awards and moves since I started at VinUniversity.</p>{% endcapture %}
@@ -18,7 +19,7 @@ description: "Research news, paper acceptances and awards from Nguyen Hong Phuc.
     {% for item in year.items %}
     <li>
       <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d' }}</time>
-      <div>{% if item.inline %}{{ item.content | emojify }}{% else %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% endif %}</div>
+      <div>{{ item.content }}</div>
     </li>
     {% endfor %}
   </ul>

@@ -6,7 +6,12 @@ summary: "A camera view rebuilt from the signal of two home routers, and a blind
 cover: assets/img/thumbs/cover-wificam.webp
 img: assets/img/thumbs/wifi-full.webp
 importance: 0.5
+intro: "Two side projects with ordinary home routers. One rebuilds a camera view from the signal. In the other, a language model guesses what I am doing from the signal alone."
 category: research
+links:
+  - name: Post on LinkedIn
+    url: https://lnkd.in/p/giU2ZEYZ
+card: seeing
 ---
 
 ## A camera view rebuilt from Wi-Fi
@@ -38,8 +43,6 @@ It was tested with one person in one room, and it is far from accurate 3D pose. 
 ### What surprised me
 
 I added 7 more hours of training data, mostly me sitting at my desk, and the model got worse. More data did not help when it was more of the same.
-
-[Post on LinkedIn](https://lnkd.in/p/giU2ZEYZ)
 
 ## A blind test with a language model
 
