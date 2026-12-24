@@ -18,7 +18,7 @@ export const place = (node, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
 };
 const LINE = 0.011;
 /* From 0 to 1 between two moments, slow at both ends. */
-const ramp = (t, from, to) => {
+export const ramp = (t, from, to) => {
   const k = max(0, min(1, (t - from) / (to - from)));
   return k * k * (3 - 2 * k);
 };
@@ -28,7 +28,7 @@ const spring = (t, from, to) => {
   return 1 + 2.7 * k * k * k + 1.7 * k * k;
 };
 /* A node that keeps moving after everything else is packed. */
-const free = (node) => {
+export const free = (node) => {
   node.joint = true;
   return node;
 };

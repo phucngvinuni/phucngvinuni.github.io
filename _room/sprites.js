@@ -6,7 +6,7 @@
 import { Painter } from "./ink.js";
 import { WIDTH, HEIGHT, strike, paintPose } from "./poses.js";
 import { DRAWINGS, paint } from "./drawings.js";
-import { PANELS, drawPanel } from "./story.js";
+import { PANELS, makePanel, paintPanel } from "./story.js";
 
 const painter = new Painter(document.querySelector("canvas"), true);
 window.sprite = (name, wifi = false) => {
@@ -21,5 +21,11 @@ window.paper = (name, wifi = false, t = 0) => {
   return drawing.back[wifi ? 1 : 0];
 };
 window.panels = Object.keys(PANELS);
-window.story = (name, wifi = false) => drawPanel(painter, name, wifi);
+window.story = (name, wifi = false, t = 0) => {
+  const panel = makePanel(name, wifi);
+  const out = document.createElement("canvas");
+  [out.width, out.height] = panel.size;
+  paintPanel(painter, panel, out.getContext("2d"), t);
+  return out;
+};
 window.ready = true;

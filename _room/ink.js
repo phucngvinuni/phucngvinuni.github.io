@@ -610,6 +610,11 @@ export class Painter {
     for (const b of drawing.buffers) gl.deleteBuffer(b);
     this.uploaded.delete(drawing);
   }
+  /* For a picture that was painted over. */
+  renew(map) {
+    this.gl.deleteTexture(this.textures.get(map));
+    this.textures.delete(map);
+  }
   texture(map) {
     const { gl } = this;
     let t = this.textures.get(map);

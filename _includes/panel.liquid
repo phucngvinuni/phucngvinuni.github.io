@@ -1,7 +1,7 @@
 {% comment %} One panel of the story, for both views. Pass name, w, h and alt. {% endcomment %}
 {% assign drawing = include.name | prepend: '/assets/img/story/' %}
 {% assign alt = include.alt | normalize_whitespace | escape %}
-<div class="art">
+<div class="art" data-panel="{{ include.name }}">
   <img
     class="on-paper"
     src="{{ drawing | append: '.webp' | relative_url }}"
