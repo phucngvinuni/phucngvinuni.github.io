@@ -11,7 +11,7 @@ import { step, stroll } from "./walker.js";
 const { sin, cos, PI, abs, max, min, floor, hypot, cbrt } = Math;
 
 /* ---------- Tools ---------- */
-const place = (node, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
+export const place = (node, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
   node.position.set(x, y, z);
   node.rotation.set(rx, ry, rz);
   return node;
@@ -33,7 +33,7 @@ const free = (node) => {
   return node;
 };
 /* The parts that matter are marked as body, so that they glow in the Wi-Fi view. */
-const lit = (color, o = {}) => toon(color, { body: true, ...o });
+export const lit = (color, o = {}) => toon(color, { body: true, ...o });
 const hsl = (h, s, l) => {
   const f = (n) => {
     const k = (n + h / 30) % 12;
@@ -160,7 +160,7 @@ function figure(thick, bone, ball) {
 }
 
 /* A fish seen from the side: a body with its colors painted on, and fins cut from sheets. */
-function fish({ size = 1, body, stripe = body, head = body, fin, tail = fin, belly = fin, mouth = true }) {
+export function fish({ size = 1, body, stripe = body, head = body, fin, tail = fin, belly = fin, mouth = true }) {
   const g = new Node();
   const high = (x) => 0.86 * (0.5 + 0.5 * sin(PI * min(1, max(0, (x + 0.5) * 0.8 + 0.14))));
   const trunk = sphere(0.5, 40, 30);
@@ -291,12 +291,12 @@ function fish({ size = 1, body, stripe = body, head = body, fin, tail = fin, bel
   return g;
 }
 /* The colors of the signal, from 0 to 1. */
-const heat = (v) => {
+export const heat = (v) => {
   const k = floor(max(0, min(1, v)) * 255) * 3;
   return "#" + [0, 1, 2].map((i) => LUT[k + i].toString(16).padStart(2, "0")).join("");
 };
 /* The same picture in the colors of the signal. */
-const heated = (from) =>
+export const heated = (from) =>
   picture(from.width, from.height, (c, w, h) => {
     c.drawImage(from, 0, 0);
     const image = c.getImageData(0, 0, w, h);

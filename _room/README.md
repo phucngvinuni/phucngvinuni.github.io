@@ -22,14 +22,14 @@ Source of the scripts in `assets/js`. Jekyll ignores this folder.
 
 These make files, and only have to run when something in them changes:
 
-| File                         | What it makes                                                                   |
-| :--------------------------- | :------------------------------------------------------------------------------ |
-| `sprites.js`, `sprites.html` | The still pictures in `assets/img/phuc` and `assets/img/papers`, for both views |
-| `cards.py`                   | The share pictures in `assets/img/cards`                                        |
-| `summary.py`                 | `assets/pdf/NguyenHongPhuc_one_page.pdf`, from the page `/summary/`             |
-| `light_link.py`              | `assets/data/light-link.json`, the trained network of DAC-JSCC                  |
-| `scratch/build.sh`           | `assets/js/scratch.wasm`, the layers of CNNfrom_scratchcpp as WebAssembly       |
-| `scratch/digits.py`          | `assets/data/digits.webp` and `digits.json`, 2,400 digits of MNIST              |
+| File                                     | What it makes                                                                 |
+| :--------------------------------------- | :---------------------------------------------------------------------------- |
+| `sprites.js`, `sprites.html`, `story.js` | The still pictures in `assets/img/phuc`, `papers` and `story`, for both views |
+| `cards.py`                               | The share pictures in `assets/img/cards`                                      |
+| `summary.py`                             | `assets/pdf/NguyenHongPhuc_one_page.pdf`, from the page `/summary/`           |
+| `light_link.py`                          | `assets/data/light-link.json`, the trained network of DAC-JSCC                |
+| `scratch/build.sh`                       | `assets/js/scratch.wasm`, the layers of CNNfrom_scratchcpp as WebAssembly     |
+| `scratch/digits.py`                      | `assets/data/digits.webp` and `digits.json`, 2,400 digits of MNIST            |
 
 After a change, run `npm install` once and then `npm run build` here, and commit the new files in `assets/js`.
 

@@ -1,0 +1,21 @@
+{% comment %} One panel of the story, for both views. Pass name, w, h and alt. {% endcomment %}
+{% assign drawing = include.name | prepend: '/assets/img/story/' %}
+{% assign alt = include.alt | normalize_whitespace | escape %}
+<div class="art">
+  <img
+    class="on-paper"
+    src="{{ drawing | append: '.webp' | relative_url }}"
+    alt="{{ alt }}"
+    width="{{ include.w }}"
+    height="{{ include.h }}"
+    loading="lazy"
+  >
+  <img
+    class="on-wifi"
+    src="{{ drawing | append: '-wifi.webp' | relative_url }}"
+    alt="{{ alt }}"
+    width="{{ include.w }}"
+    height="{{ include.h }}"
+    loading="lazy"
+  >
+</div>

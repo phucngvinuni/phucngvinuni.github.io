@@ -149,7 +149,7 @@ export class Shape {
 }
 
 /* Every shape is a sheet of points, bent. point(u, v) gives a position, then its normal. */
-function sheet(columns, rows, point) {
+export function sheet(columns, rows, point) {
   const s = new Shape();
   for (let j = 0; j <= rows; j++)
     for (let i = 0; i <= columns; i++) {

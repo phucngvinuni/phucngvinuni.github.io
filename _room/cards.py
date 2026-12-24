@@ -14,6 +14,7 @@ C = [
     ("cv", "CV", "Research, publications, education and awards.", "phuc/cv.webp", "pose"),
     ("news", "News", "Papers, awards and moves since I started at VinUniversity.", "phuc/news.webp", "pose"),
     ("thanks", "With thanks", "To my mentors, colleagues, teachers, family and friends.", "phuc/bow.webp", "pose"),
+    ("story", "The story so far", "From physics problems to Wi-Fi that sees people, in eight panels.", "story/sea.webp", "photo"),
     ("wave", "Wave at me", "This page can feel your hand move, without a camera.", "phuc/wave.webp", "pose"),
     ("csi", "CSI viewer", "Open a Wi-Fi recording from an ESP32 in your browser.", "phuc/read.webp", "pose"),
     ("aquaculture", "Smart marine aquaculture", "From tanks in Hanoi to floating cages at sea.", "thumbs/nha-phu.webp", "photo"),
@@ -33,7 +34,7 @@ C = [
     ("seeing", "Seeing with Wi-Fi", "A camera view rebuilt from the signal of two home routers.", "thumbs/wifi-full.webp", "photo"),
 ]
 WALL = ["sempose", "tinysense", "cmambapose", "fisher", "chronosc", "aquasc"]
-POS = {"aquaculture": "26%", "fall": "84%", "wincart": "62%", "light": "40%"}
+POS = {"story": "44%", "aquaculture": "26%", "fall": "84%", "wincart": "62%", "light": "40%"}
 T = """<!doctype html><meta charset=utf-8><link rel=stylesheet href="/assets/css/site.css"><style>
 body{{width:1200px;height:630px;overflow:hidden;position:relative;background:#faf7f0}}
 .t{{position:absolute;left:64px;top:56px;width:{tw}px;height:518px;display:flex;flex-direction:column}}

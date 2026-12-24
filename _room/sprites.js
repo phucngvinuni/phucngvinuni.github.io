@@ -1,10 +1,12 @@
 /* Makes the still pictures. Run "npm run sprites" and open sprites.html.
    sprite("read") draws a pose of the character for assets/img/phuc.
    paper("sempose") draws the picture of a paper for assets/img/papers and returns the color behind it.
-   Both take true as a second argument for the Wi-Fi view. */
+   story("desk") draws a panel of the page /story/ for assets/img/story, on a canvas of its own.
+   All take true as a second argument for the Wi-Fi view. */
 import { Painter } from "./ink.js";
 import { WIDTH, HEIGHT, strike, paintPose } from "./poses.js";
 import { DRAWINGS, paint } from "./drawings.js";
+import { PANELS, drawPanel } from "./story.js";
 
 const painter = new Painter(document.querySelector("canvas"), true);
 window.sprite = (name, wifi = false) => {
@@ -18,4 +20,6 @@ window.paper = (name, wifi = false, t = 0) => {
   paint(painter, drawing, wifi, t);
   return drawing.back[wifi ? 1 : 0];
 };
+window.panels = Object.keys(PANELS);
+window.story = (name, wifi = false) => drawPanel(painter, name, wifi);
 window.ready = true;
