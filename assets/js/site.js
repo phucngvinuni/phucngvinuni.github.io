@@ -53,6 +53,17 @@
     showView();
   });
 
+  /* The pictures of the papers move when somebody points at them. The code for that is only fetched near the list. */
+  const { papersSrc } = document.currentScript.dataset;
+  const near = (e) => {
+    if (reduced.matches || !e.target.closest?.(".papers")) return;
+    removeEventListener("pointerover", near);
+    const script = document.createElement("script");
+    script.src = papersSrc;
+    document.head.append(script);
+  };
+  if (document.querySelector(".paper-thumb")) addEventListener("pointerover", near, { passive: true });
+
   const filter = document.querySelector("#paper-filter");
   if (filter) {
     const items = [...document.querySelectorAll("#paper-list .paper")];

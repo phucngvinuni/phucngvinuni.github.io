@@ -1,9 +1,21 @@
-/* Draws the still poses in assets/img/phuc. Run "npm run sprites", open sprites.html, and call
-   sprite("read") for the painted one or sprite("read", true) for the Wi-Fi view. */
+/* Makes the still pictures. Run "npm run sprites" and open sprites.html.
+   sprite("read") draws a pose of the character for assets/img/phuc.
+   paper("sempose") draws the picture of a paper for assets/img/papers and returns the color behind it.
+   Both take true as a second argument for the Wi-Fi view. */
 import { Painter } from "./ink.js";
 import { WIDTH, HEIGHT, strike, paintPose } from "./poses.js";
+import { DRAWINGS, paint } from "./drawings.js";
 
 const painter = new Painter(document.querySelector("canvas"), true);
-painter.resize(WIDTH, HEIGHT);
-window.sprite = (name, wifi = false) => paintPose(painter, strike(name), wifi);
+window.sprite = (name, wifi = false) => {
+  painter.resize(WIDTH, HEIGHT);
+  paintPose(painter, strike(name), wifi);
+};
+window.papers = Object.keys(DRAWINGS);
+window.paper = (name, wifi = false, t = 0) => {
+  painter.resize(1200, 900);
+  const drawing = DRAWINGS[name](wifi);
+  paint(painter, drawing, wifi, t);
+  return drawing.back[wifi ? 1 : 0];
+};
 window.ready = true;

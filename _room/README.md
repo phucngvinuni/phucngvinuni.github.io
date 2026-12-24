@@ -9,6 +9,7 @@ Source of the scripts in `assets/js`. Jekyll ignores this folder.
 | `host.js`                                   | The living character in the page heads                              | `host.min.js`    |
 | `sonar.js`                                  | The page "Wave at me"                                               | `sonar.min.js`   |
 | `viewer.js`, `csi-log.js`, `csi-example.js` | The CSI viewer, its reader and its example                          | `viewer.min.js`  |
+| `papers.js`, `drawings.js`                  | The picture of every paper, which moves when you point at it        | `papers.min.js`  |
 | `ideas.js`                                  | The figures on the Research page                                    | `ideas.min.js`   |
 | `builds.js`                                 | The figures on most project pages                                   | `builds.min.js`  |
 | `testbed.js`, `cloud.js`                    | The recording session on the testbed page, and its point clouds     | `testbed.min.js` |
@@ -21,13 +22,13 @@ Source of the scripts in `assets/js`. Jekyll ignores this folder.
 
 These make files, and only have to run when something in them changes:
 
-| File                         | What it makes                                                             |
-| :--------------------------- | :------------------------------------------------------------------------ |
-| `sprites.js`, `sprites.html` | The still poses in `assets/img/phuc`, on paper and in Wi-Fi view          |
-| `cards.py`                   | The share pictures in `assets/img/cards`                                  |
-| `light_link.py`              | `assets/data/light-link.json`, the trained network of DAC-JSCC            |
-| `scratch/build.sh`           | `assets/js/scratch.wasm`, the layers of CNNfrom_scratchcpp as WebAssembly |
-| `scratch/digits.py`          | `assets/data/digits.webp` and `digits.json`, 2,400 digits of MNIST        |
+| File                         | What it makes                                                                   |
+| :--------------------------- | :------------------------------------------------------------------------------ |
+| `sprites.js`, `sprites.html` | The still pictures in `assets/img/phuc` and `assets/img/papers`, for both views |
+| `cards.py`                   | The share pictures in `assets/img/cards`                                        |
+| `light_link.py`              | `assets/data/light-link.json`, the trained network of DAC-JSCC                  |
+| `scratch/build.sh`           | `assets/js/scratch.wasm`, the layers of CNNfrom_scratchcpp as WebAssembly       |
+| `scratch/digits.py`          | `assets/data/digits.webp` and `digits.json`, 2,400 digits of MNIST              |
 
 After a change, run `npm install` once and then `npm run build` here, and commit the new files in `assets/js`.
 

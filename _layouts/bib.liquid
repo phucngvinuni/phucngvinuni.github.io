@@ -27,7 +27,7 @@
 >
   {% if entry.drawing %}
     {% assign drawing = entry.drawing | prepend: '/assets/img/papers/' %}
-    <div class="paper-thumb">
+    <div class="paper-thumb" data-drawing="{{ entry.drawing }}">
       <img class="on-paper" src="{{ drawing | append: '.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
       <img class="on-wifi" src="{{ drawing | append: '-wifi.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
     </div>

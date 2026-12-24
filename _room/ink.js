@@ -581,10 +581,11 @@ export class Painter {
     let vao = this.uploaded.get(drawing);
     if (vao) return vao;
     vao = gl.createVertexArray();
+    drawing.buffers = [gl.createBuffer(), gl.createBuffer()];
     gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bindBuffer(gl.ARRAY_BUFFER, drawing.buffers[0]);
     gl.bufferData(gl.ARRAY_BUFFER, drawing.data, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, drawing.buffers[1]);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, drawing.index, gl.STATIC_DRAW);
     [
       [3, gl.FLOAT, false, 0],
@@ -600,6 +601,14 @@ export class Painter {
     });
     this.uploaded.set(drawing, vao);
     return vao;
+  }
+  /* For drawings that are made anew in every frame. */
+  forget(drawing) {
+    const { gl } = this;
+    gl.bindVertexArray(null);
+    gl.deleteVertexArray(this.uploaded.get(drawing));
+    for (const b of drawing.buffers) gl.deleteBuffer(b);
+    this.uploaded.delete(drawing);
   }
   texture(map) {
     const { gl } = this;

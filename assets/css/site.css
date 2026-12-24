@@ -637,12 +637,19 @@ main > .hero {
   grid-column: 2;
 }
 .paper-thumb {
+  position: relative;
   width: 220px;
   aspect-ratio: 4/3;
   align-self: start;
   border: 2px solid var(--edge);
   border-radius: 4px;
   overflow: hidden;
+}
+.paper-thumb canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .paper.hot {
   background: var(--glow);
@@ -2156,11 +2163,11 @@ main > .page-head ~ .cv-section {
     gap: 20px;
   }
   .paper {
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 116px minmax(0, 1fr);
     gap: 14px;
   }
   .paper-thumb {
-    width: 96px;
+    width: 116px;
   }
   .paper.no-thumb .paper-body {
     grid-column: 1/-1;
@@ -2171,10 +2178,10 @@ main > .page-head ~ .cv-section {
   }
   .paper:not(.no-thumb) .tldr,
   .paper:not(.no-thumb) .paper-links {
-    margin-left: -110px;
+    margin-left: -130px;
   }
   .paper:not(.no-thumb) h3 {
-    min-height: 72px;
+    min-height: 88px;
   }
   .compact .paper h3 {
     min-height: 0 !important;
