@@ -1,0 +1,187 @@
+/* The page /summary/, which is also printed to the one-page PDF. Everything is measured for A4. */
+@page {
+  size: A4;
+  margin: 0;
+}
+:root {
+  --bg: #e9e2d4;
+}
+html {
+  background: var(--bg);
+}
+body {
+  background: none;
+  padding-bottom: 48px;
+}
+.over {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(210mm, 100% - 32px);
+  margin: 18px auto;
+}
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  padding: 13mm 14mm 11mm;
+  background: #fffefb;
+  color: #231d20;
+  font-size: 9.7pt;
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sheet section {
+  margin: 0;
+  padding: 0;
+}
+.sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+.sheet header {
+  display: grid;
+  grid-template-columns: 25mm 1fr auto;
+  gap: 5.5mm;
+  align-items: center;
+}
+.sheet header img {
+  width: 25mm;
+  height: 25mm;
+  border: 0.6mm solid #231d20;
+  border-radius: 50%;
+}
+.sheet h1 {
+  font: 500 27pt/1.05 var(--display);
+  letter-spacing: -0.015em;
+  margin-bottom: 1.6mm;
+}
+.sheet header p {
+  font-size: 10.4pt;
+}
+.sheet ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sheet header ul {
+  text-align: right;
+}
+.sheet .lead {
+  font: 400 13.2pt/1.42 var(--serif);
+  color: inherit;
+  max-width: none;
+}
+.sheet h2 {
+  font: 500 16pt/1.1 var(--display);
+  margin: 0 0 2.6mm;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4.6mm;
+}
+.strip.three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+}
+.strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border: 0.55mm solid #231d20;
+  border-radius: 1mm;
+}
+.strip.three img {
+  aspect-ratio: 2/1;
+}
+.strip h3 {
+  font: 600 11.4pt/1.2 var(--serif);
+  margin: 2mm 0 0.4mm;
+}
+.strip .where {
+  color: #a93d1b;
+  font-weight: 600;
+  margin-bottom: 0.8mm;
+}
+.strip p {
+  font-size: 9.2pt;
+}
+.also {
+  margin-top: 3mm;
+}
+.last {
+  display: grid;
+  grid-template-columns: 1fr 44mm;
+  gap: 10mm;
+  align-items: end;
+}
+.last li {
+  padding-left: 3.6mm;
+  text-indent: -3.6mm;
+}
+.last li::before {
+  content: "";
+  display: inline-block;
+  width: 1.5mm;
+  height: 1.5mm;
+  margin-right: 2.1mm;
+  vertical-align: 0.4mm;
+  background: #d9603c;
+}
+.last li + li {
+  margin-top: 0.9mm;
+}
+.try svg {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  margin-bottom: 2mm;
+}
+.try p {
+  font-size: 9.2pt;
+}
+@media screen and (max-width: 210mm) {
+  .sheet {
+    width: 100%;
+    height: auto;
+    padding: 24px 20px;
+    gap: 28px;
+    font-size: 16px;
+  }
+  .sheet header p,
+  .strip p,
+  .try p {
+    font-size: 1rem;
+  }
+  .strip,
+  .strip.three {
+    gap: 26px;
+  }
+  .strip,
+  .strip.three,
+  .last,
+  .sheet header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet header ul {
+    text-align: left;
+  }
+}
+@media print {
+  .over {
+    display: none;
+  }
+  html {
+    background: none;
+  }
+  body {
+    padding: 0;
+  }
+  .sheet {
+    background: none;
+  }
+}

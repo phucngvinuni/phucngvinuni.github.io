@@ -1,7 +1,7 @@
 ---
 layout: site
 ---
-{% capture says %}<p>The two-page version is a PDF. Everything else is below.</p>{% if page.cv_pdf %}<p><a class="button" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}">Download PDF</a></p>{% endif %}{% endcapture %}
+{% capture says %}<p>The two-page version is a PDF. Everything else is below.</p>{% if page.cv_pdf %}<p class="actions"><a class="button" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}">Download PDF</a> <a href="{{ '/summary/' | relative_url }}">Research on one page</a></p>{% endif %}{% endcapture %}
 {% include page_head.liquid pose='cv' w='393' title='Curriculum vitae' text=says %}
 
 {% for entry in site.data.cv %}

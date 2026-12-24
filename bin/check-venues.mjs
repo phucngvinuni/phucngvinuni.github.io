@@ -35,32 +35,33 @@ for (const paper of open) {
   check(field(paper.entry, "note") + " " + field(paper.entry, "abbr"), "papers.bib", paper);
 }
 
-/* The words that follow a title, up to the next title. */
-function around(text, place) {
+/* The words that follow a title, up to the next title. The one-page summary uses the short names. */
+function around(text, place, short = false) {
   const plain = flat(
     text
       .replace(/<script[\s\S]*?<\/script>/g, " ")
       .replace(/<[^>]+>/g, " ")
       .replace(/&#39;|&rsquo;/g, "'")
   );
-  const start = (p) => p.title.slice(0, 34);
+  const start = (p) => (short ? p.title.split(":")[0] : p.title.slice(0, 34));
   for (const paper of open) {
     for (let at = plain.indexOf(start(paper)); at >= 0; at = plain.indexOf(start(paper), at + 1)) {
       const next = papers
         .filter((p) => p !== paper)
         .map((p) => plain.indexOf(start(p), at))
         .filter((i) => i > at);
-      check(plain.slice(at + paper.title.length, Math.min(at + 700, ...next)), place, paper);
+      check(plain.slice(at + (short ? 0 : paper.title.length), Math.min(at + 700, ...next)), place, paper);
     }
   }
 }
 const pages = existsSync("_site")
-  ? readdirSync("_site", { recursive: true }).filter((f) => /^(publications|index|cv|research)\b.*\.html$/.test(f))
+  ? readdirSync("_site", { recursive: true }).filter((f) => /^(publications|index|cv|research|summary)\b.*\.html$/.test(f))
   : [];
-for (const page of pages) around(readFileSync(join("_site", page), "utf8"), page);
-for (const file of readdirSync("assets/pdf").filter((f) => /cv/i.test(f))) {
+for (const page of pages) around(readFileSync(join("_site", page), "utf8"), page, page.startsWith("summary"));
+for (const file of readdirSync("assets/pdf").filter((f) => /cv|one_page/i.test(f))) {
+  const short = file.includes("one_page");
   try {
-    around(execFileSync("pdftotext", ["-layout", join("assets/pdf", file), "-"], { encoding: "utf8" }), file);
+    around(execFileSync("pdftotext", [short ? "-raw" : "-layout", join("assets/pdf", file), "-"], { encoding: "utf8" }), file, short);
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
     console.log(`Skipped ${file}: pdftotext is not installed.`);
