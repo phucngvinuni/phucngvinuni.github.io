@@ -20,6 +20,9 @@ body {
   width: min(210mm, 100% - 32px);
   margin: 18px auto;
 }
+.over a:not(.button) {
+  color: #231d20;
+}
 .sheet {
   width: 210mm;
   height: 297mm;

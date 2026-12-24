@@ -309,12 +309,13 @@ const heated = (from) =>
   });
 
 /* ---------- The drawings ---------- */
-const view = (turn, height, distance, target, angle = 24) => {
-  const eye = new Eye(angle, 4 / 3);
+/* The camera of a drawing is [turn, height, distance, target]. side and up look at it from somewhere else. */
+const eye = new Eye(24, 4 / 3);
+function aim([turn, height, distance, target], [side, up]) {
   const t = new Vec(...target);
-  eye.look(t.clone().add(new Vec(sin(turn) * cos(height), sin(height), cos(turn) * cos(height)), distance), t);
-  return eye;
-};
+  const [a, b] = [turn + side, max(0.02, min(1.2, height + up))];
+  eye.look(t.clone().add(new Vec(sin(a) * cos(b), sin(b), cos(a) * cos(b)), distance), t);
+}
 
 /* Each one gives a tree, the camera, the background and tick(t), which sets everything for t seconds.
    What hangs from "own" keeps its colors in the Wi-Fi view. */
@@ -344,7 +345,7 @@ export const DRAWINGS = {
       root: g,
       own: [codes, other.sticks, other.balls],
       hero,
-      eye: view(0.3, 0.26, 6.85, [-0.17, 0.73, 0]),
+      camera: [0.3, 0.26, 6.85, [-0.17, 0.73, 0]],
       back: ["#c9d6ee", "#151145"],
       source: [-1.36, 0.6, -0.5],
       tick(t) {
@@ -397,7 +398,7 @@ export const DRAWINGS = {
         [start[0], start[2], 0.95],
         [0.72, 0.3, 0.28],
       ],
-      eye: view(0.32, 0.2, 5.7, [-0.06, 0.69, 0]),
+      camera: [0.32, 0.2, 5.7, [-0.06, 0.69, 0]],
       back: ["#f6d9a8", "#151145"],
       source: [-1.6, 1.4, 1.4],
       tick(t) {
@@ -555,7 +556,7 @@ export const DRAWINGS = {
     return {
       root: g,
       own: [own],
-      eye: view(0.5, 0.3, 6.9, [0.05, 0.0, 0.15]),
+      camera: [0.5, 0.3, 6.9, [0.05, 0.0, 0.15]],
       back: ["#d7ecdf", "#151145"],
       source: [-2, 1.4, 1.6],
       tick(t) {
@@ -614,7 +615,7 @@ export const DRAWINGS = {
     g.add(body, head);
     return {
       root: g,
-      eye: view(0.5, 0.32, 8.0, [0.02, -0.13, -0.1]),
+      camera: [0.5, 0.32, 8.0, [0.02, -0.13, -0.1]],
       back: ["#f3c9b4", "#151145"],
       source: [-1.6, 1.2, 1.4],
       tick(t) {
@@ -659,7 +660,7 @@ export const DRAWINGS = {
     return {
       root: g,
       own: [own],
-      eye: view(0.12, 0.66, 7.4, [0.02, 0.05, -0.1]),
+      camera: [0.12, 0.66, 7.4, [0.02, 0.05, -0.1]],
       back: ["#24212f", "#151145"],
       source: [-2, 1.2, 1.4],
       tick(t) {
@@ -685,7 +686,7 @@ export const DRAWINGS = {
     return {
       root: g,
       own: [new Node().add(f)],
-      eye: view(0.2, 0.1, 6.2, [0, 0.02, 0]),
+      camera: [0.2, 0.1, 6.2, [0, 0.02, 0]],
       back: ["#bfe0e6", "#151145"],
       source: [-1.6, 1.2, 1.4],
       tick(t) {
@@ -784,7 +785,7 @@ export const DRAWINGS = {
         [0, 0, 0.62],
         [1.62, 0, 0.36],
       ],
-      eye: view(0.1, 0.16, 7.9, [0.04, 0.95, 0]),
+      camera: [0.1, 0.16, 7.9, [0.04, 0.95, 0]],
       back: ["#dfe9c9", "#151145"],
       source: [-1.62, 1.33, 0],
       tick(t) {
@@ -847,7 +848,7 @@ export const DRAWINGS = {
     g.add(buoy);
     return {
       root: g,
-      eye: view(0.4, 0.4, 9.9, [0.02, -0.36, 0]),
+      camera: [0.4, 0.4, 9.9, [0.02, -0.36, 0]],
       back: ["#f6e2b8", "#151145"],
       source: [1.32, 0.66, 0.72],
       tick(t) {
@@ -869,8 +870,9 @@ export const DRAWINGS = {
 
 /* ---------- Drawing ---------- */
 const spot = disc(1, 40).turnX(-PI / 2);
-export function paint(painter, drawing, wifi, t = 0) {
-  const { root, own = [], eye, hero, shadows = [], source } = drawing;
+export function paint(painter, drawing, wifi, t = 0, from = [0, 0]) {
+  const { root, own = [], hero, shadows = [], source } = drawing;
+  aim(drawing.camera, from);
   drawing.tick(t);
   if (!drawing.packed) {
     const ground = new Node();
@@ -883,6 +885,7 @@ export function paint(painter, drawing, wifi, t = 0) {
     packed.ground.children[i].size = r;
   });
   for (const tree of [root, ...own, packed.ground]) tree.settle();
+  eye.shape = painter.canvas.width / painter.canvas.height;
   painter.begin(eye);
   painter.vector("uSource", source);
   const light = [-0.413, 0.661, 0.62];

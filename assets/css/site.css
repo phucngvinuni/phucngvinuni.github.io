@@ -638,6 +638,10 @@ main > .hero {
 }
 .paper-thumb {
   position: relative;
+  display: block;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
   width: 220px;
   aspect-ratio: 4/3;
   align-self: start;
@@ -645,11 +649,57 @@ main > .hero {
   border-radius: 4px;
   overflow: hidden;
 }
-.paper-thumb canvas {
+.paper-thumb canvas,
+.closer canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+/* The same picture, opened */
+.closer {
+  width: min(860px, 100vw - 32px, 84dvh);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 3px solid var(--edge);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  overflow: auto;
+}
+.closer::backdrop {
+  background: rgb(20 14 40 / 0.62);
+}
+.closer .scene {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-bottom: 3px solid var(--edge);
+  overflow: hidden;
+}
+.closer .scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.closer canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.closer canvas:active {
+  cursor: grabbing;
+}
+.closer .about {
+  padding: 20px 26px 24px;
+}
+.closer h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+.closer .about > p {
+  max-width: 66ch;
+}
+.closer .actions {
+  margin-top: 16px;
 }
 .paper.hot {
   background: var(--glow);

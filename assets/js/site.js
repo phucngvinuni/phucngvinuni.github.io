@@ -53,16 +53,24 @@
     showView();
   });
 
-  /* The pictures of the papers move when somebody points at them. The code for that is only fetched near the list. */
+  /* The pictures of the papers move and open. The code for that is only fetched when somebody comes near the list. */
   const { papersSrc } = document.currentScript.dataset;
+  const signs = ["pointerover", "focusin", "click"];
+  let clicked = null;
+  let script = null;
   const near = (e) => {
-    if (reduced.matches || !e.target.closest?.(".papers")) return;
-    removeEventListener("pointerover", near);
-    const script = document.createElement("script");
+    if (!e.target.closest?.(".papers")) return;
+    if (e.type === "click") clicked = e.target.closest(".paper-thumb");
+    if (script) return;
+    script = document.createElement("script");
     script.src = papersSrc;
+    script.onload = () => {
+      for (const sign of signs) removeEventListener(sign, near);
+      clicked?.click();
+    };
     document.head.append(script);
   };
-  if (document.querySelector(".paper-thumb")) addEventListener("pointerover", near, { passive: true });
+  if (document.querySelector(".paper-thumb")) for (const sign of signs) addEventListener(sign, near, { passive: true });
 
   const filter = document.querySelector("#paper-filter");
   if (filter) {

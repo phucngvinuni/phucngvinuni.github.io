@@ -27,10 +27,16 @@
 >
   {% if entry.drawing %}
     {% assign drawing = entry.drawing | prepend: '/assets/img/papers/' %}
-    <div class="paper-thumb" data-drawing="{{ entry.drawing }}">
+    <button
+      type="button"
+      class="paper-thumb"
+      data-drawing="{{ entry.drawing }}"
+      data-note="{{ entry.drawing_note | escape }}"
+      aria-label="Look closer at the picture of {{ entry.title | split: ':' | first | escape }}"
+    >
       <img class="on-paper" src="{{ drawing | append: '.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
       <img class="on-wifi" src="{{ drawing | append: '-wifi.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
-    </div>
+    </button>
   {% endif %}
   <div class="paper-body">
     <h3>
