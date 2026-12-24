@@ -7,85 +7,143 @@ card: story
 script: manga.min.js
 ---
 
-{% capture says %}
-<p>From physics problems to Wi-Fi that sees people, in eight panels.</p>
-{% endcapture %} {% include page_head.liquid pose='stand' w='312' title='The story so far' text=says %}
+<div class="tale">
+  {% capture heading %}<span lang="en">The story so far</span><span lang="vi">Chuyện đến giờ</span>{% endcapture %} {% capture says %}
+  <p lang="en">From physics problems to Wi-Fi that sees people, in eight panels.</p>
+  <p lang="vi">Từ bài tập Vật lý đến Wi-Fi nhìn thấy người, trong tám khung tranh.</p>
+  <p class="actions">
+    <button type="button" class="toggle" id="story-language"><span lang="en">Tiếng Việt</span><span lang="vi">English</span></button>
+  </p>
+  {% endcapture %} {% include page_head.liquid pose='stand' w='312' title=heading text=says %}
 
-<div class="leaf">
-  <ol>
-    <li class="cell s1">
-      {% include panel.liquid name='desk' w='1420' h='860' alt='Phuc sits at a school desk and watches a pendulum. The blackboard behind him is full
-      of physics.' %}
-      <div class="say">
-        <h2>Bac Ninh, 2023</h2>
-        <p>School is mostly physics problems. They end with a second prize in the national olympiad.</p>
-      </div>
-    </li>
-    <li class="cell s2">
-      {% include panel.liquid name='lab' w='1020' h='860' alt='Phuc stands in a lab and holds a router with three antennas.' %}
-      <div class="say">
-        <h2>Hanoi, October 2023</h2>
-        <p>I start at VinUniversity, and in the same month in Prof. Van-Dinh Nguyen’s lab. Wi-Fi turns out to be physics too.</p>
-      </div>
-    </li>
-    <li class="cell s3">
-      {% include panel.liquid name='first' w='960' h='900' alt='Phuc holds up a rolled paper beside a small sensor with a dial and an antenna.' %}
-      <div class="say">
-        <h2>March 2025</h2>
-        <p>My first journal paper, about sensors that live on energy from radio waves.</p>
-      </div>
-    </li>
-    <li class="cell s4">
-      {% include panel.liquid name='sea' w='1560' h='900' alt='Phuc waves from a wooden platform at sea, beside a solar panel. A fish jumps out of the
-      water behind him.' %}
-      <div class="say">
-        <h2>Nha Phu Bay, March 2026</h2>
-        <p>Our sensors leave the tanks and go to sea. They run on sunlight and send their readings to shore.</p>
-      </div>
-    </li>
-  </ol>
-  <svg viewBox="0 0 1180 900" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M2 2H716L664 430H2ZM732 2H1178V430H680ZM2 446H420L470 898H2ZM436 446H1178V898H486Z" />
-  </svg>
-</div>
+  <div class="leaf">
+    <ol>
+      <li class="cell s1">
+        {% include panel.liquid name='desk' w='1420' h='860' alt='Phuc sits at a school desk and watches a pendulum. The blackboard behind him is full
+        of physics.' %}
+        <div class="say">
+          <div lang="en">
+            <h2>Bac Ninh, 2023</h2>
+            <p>School is mostly physics problems. They end with a second prize in the national olympiad.</p>
+          </div>
+          <div lang="vi">
+            <h2>Bắc Ninh, 2023</h2>
+            <p>Cấp ba của mình gần như chỉ có bài tập Vật lý. Kết quả là giải Nhì học sinh giỏi quốc gia.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cell s2">
+        {% include panel.liquid name='lab' w='1020' h='860' alt='Phuc stands in a lab and holds a router with three antennas.' %}
+        <div class="say">
+          <div lang="en">
+            <h2>Hanoi, October 2023</h2>
+            <p>I start at VinUniversity, and in the same month in Prof. Van-Dinh Nguyen’s lab. Wi-Fi turns out to be physics too.</p>
+          </div>
+          <div lang="vi">
+            <h2>Hà Nội, tháng 10/2023</h2>
+            <p>Mình vào VinUni, và ngay tháng đó vào lab của thầy Van-Dinh Nguyen. Hoá ra Wi-Fi cũng là vật lý.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cell s3">
+        {% include panel.liquid name='first' w='960' h='900' alt='Phuc holds up a rolled paper beside a small sensor with a dial and an antenna.' %}
+        <div class="say">
+          <div lang="en">
+            <h2>March 2025</h2>
+            <p>My first journal paper, about sensors that live on energy from radio waves.</p>
+          </div>
+          <div lang="vi">
+            <h2>Tháng 3/2025</h2>
+            <p>Bài báo tạp chí đầu tiên của mình, về những cảm biến sống bằng năng lượng sóng vô tuyến.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cell s4">
+        {% include panel.liquid name='sea' w='1560' h='900' alt='Phuc waves from a wooden platform at sea, beside a solar panel. A fish jumps out of
+        the water behind him.' %}
+        <div class="say">
+          <div lang="en">
+            <h2>Nha Phu Bay, March 2026</h2>
+            <p>Our sensors leave the tanks and go to sea. They run on sunlight and send their readings to shore.</p>
+          </div>
+          <div lang="vi">
+            <h2>Đầm Nha Phu, tháng 3/2026</h2>
+            <p>Cảm biến của nhóm rời bể nuôi để ra biển. Chúng chạy bằng nắng và gửi số đo về bờ.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <svg viewBox="0 0 1180 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 2H716L664 430H2ZM732 2H1178V430H680ZM2 446H420L470 898H2ZM436 446H1178V898H486Z" />
+    </svg>
+  </div>
 
-<div class="leaf">
-  <ol start="5">
-    <li class="cell s5">
-      {% include panel.liquid name='heat' w='1040' h='806' alt='A thermal picture made of large pixels. A person has fallen, and a detector has drawn
-      corners around them.' %}
-      <div class="say">
-        <h2>Hong Kong, July 2026</h2>
-        <p>At the HKU AIoT Lab with Prof. Chenshu Wu. A small computer learns to see a fall in 80 by 62 pixels of heat.</p>
-      </div>
-    </li>
-    <li class="cell s6">
-      {% include panel.liquid name='night' w='1400' h='860' alt='Phuc thinks in a dark bedroom between two routers. A screen shows a blurry person.'
-      %}
-      <div class="say">
-        <h2>At home, a few evenings</h2>
-        <p>Two ordinary routers and one model. It draws what a camera would see, from Wi-Fi alone. Blurry, but it is me.</p>
-      </div>
-    </li>
-    <li class="cell s7">
-      {% include panel.liquid name='jump' w='1500' h='900' alt='Phuc jumps with both arms in the air, among confetti.' %}
-      <p class="sfx" aria-hidden="true">Yes!</p>
-      <div class="say">
-        <h2>December 2026</h2>
-        <p>SemPose-Fi, with me as first author, is accepted at IEEE INFOCOM 2027.</p>
-      </div>
-    </li>
-    <li class="cell s8">
-      {% include panel.liquid name='empty' w='620' h='860' alt='Phuc from behind, looking at an empty panel.' %}
-      <div class="say">
-        <h2>Fall 2027</h2>
-        <p>This panel is still empty. I’m looking for a funded PhD position.</p>
-        <p><a class="button" href="mailto:{{ site.email }}?subject=The%20empty%20panel">Help me draw it</a></p>
-      </div>
-    </li>
-  </ol>
-  <svg viewBox="0 0 1180 900" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M2 2H500L540 420H2ZM516 2H1178V420H556ZM2 436H760L690 898H2Z" />
-    <path class="open" d="M776 436H1178V898H706Z" />
-  </svg>
+  <div class="leaf">
+    <ol start="5">
+      <li class="cell s5">
+        {% include panel.liquid name='heat' w='1040' h='806' alt='A thermal picture made of large pixels. A person has fallen, and a detector has
+        drawn corners around them.' %}
+        <div class="say">
+          <div lang="en">
+            <h2>Hong Kong, July 2026</h2>
+            <p>At the HKU AIoT Lab with Prof. Chenshu Wu. A small computer learns to see a fall in 80 by 62 pixels of heat.</p>
+          </div>
+          <div lang="vi">
+            <h2>Hong Kong, tháng 7/2026</h2>
+            <p>Ở HKU AIoT Lab với thầy Chenshu Wu. Một máy tính nhỏ học cách nhận ra cú ngã từ 80 x 62 điểm ảnh nhiệt.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cell s6">
+        {% include panel.liquid name='night' w='1400' h='860' alt='Phuc thinks in a dark bedroom between two routers. A screen shows a blurry person.'
+        %}
+        <div class="say">
+          <div lang="en">
+            <h2>At home, a few evenings</h2>
+            <p>Two ordinary routers and one model. It draws what a camera would see, from Wi-Fi alone. Blurry, but it is me.</p>
+          </div>
+          <div lang="vi">
+            <h2>Ở nhà, vài buổi tối</h2>
+            <p>Hai router bình thường và một mô hình. Nó vẽ lại thứ camera sẽ thấy, chỉ từ Wi-Fi. Hơi mờ, nhưng đúng là mình.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cell s7">
+        {% include panel.liquid name='jump' w='1500' h='900' alt='Phuc jumps with both arms in the air, among confetti.' %}
+        <p class="sfx" aria-hidden="true">Yes!</p>
+        <div class="say">
+          <div lang="en">
+            <h2>December 2026</h2>
+            <p>SemPose-Fi, with me as first author, is accepted at IEEE INFOCOM 2027.</p>
+          </div>
+          <div lang="vi">
+            <h2>Tháng 12/2026</h2>
+            <p>SemPose-Fi, bài mình là tác giả đầu, được nhận ở IEEE INFOCOM 2027.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cell s8">
+        {% include panel.liquid name='empty' w='620' h='860' alt='Phuc from behind, looking at an empty panel.' %}
+        <div class="say">
+          <div lang="en">
+            <h2>Fall 2027</h2>
+            <p>This panel is still empty. I’m looking for a funded PhD position.</p>
+          </div>
+          <div lang="vi">
+            <h2>Mùa thu 2027</h2>
+            <p>Khung này vẫn còn trống. Mình đang tìm một vị trí tiến sĩ có học bổng.</p>
+          </div>
+          <p>
+            <a class="button" href="mailto:{{ site.email }}?subject=The%20empty%20panel"
+              ><span lang="en">Help me draw it</span><span lang="vi">Vẽ cùng mình</span></a
+            >
+          </p>
+        </div>
+      </li>
+    </ol>
+    <svg viewBox="0 0 1180 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 2H500L540 420H2ZM516 2H1178V420H556ZM2 436H760L690 898H2Z" />
+      <path class="open" d="M776 436H1178V898H706Z" />
+    </svg>
+  </div>
 </div>

@@ -46,6 +46,23 @@ function play(next) {
   request = requestAnimationFrame(run);
 }
 
+/* English or Vietnamese. The choice is remembered. */
+const tale = document.querySelector(".tale");
+const speak = (language) => (tale.lang = language);
+try {
+  if (localStorage.getItem("story") === "vi") speak("vi");
+} catch (err) {
+  /* English, then. */
+}
+document.querySelector("#story-language").addEventListener("click", () => {
+  speak(tale.lang === "vi" ? "en" : "vi");
+  try {
+    localStorage.setItem("story", tale.lang);
+  } catch (err) {
+    /* The choice lasts for this page only. */
+  }
+});
+
 for (const one of cells) {
   one.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && play(one));
   one.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && play(null));
