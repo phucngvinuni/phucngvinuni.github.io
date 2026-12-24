@@ -87,10 +87,7 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
 </section>
 
 <section class="record" aria-labelledby="record-title">
-  <div class="section-head">
-    <h2 id="record-title">The record so far</h2>
-    <a href="{{ '/story/' | relative_url }}">Read it as a manga</a>
-  </div>
+  <h2 id="record-title">The record so far</h2>
   <dl>
     <div>
       <dt>First author at INFOCOM</dt>
@@ -117,6 +114,32 @@ description: "Nguyen Hong Phuc is a final-year undergraduate at VinUniversity wo
       <dd>For IEEE Transactions on Cognitive Communications and Networking, and on the program committee of RIVF 2026.</dd>
     </div>
   </dl>
+  <a class="teaser" href="{{ '/story/' | relative_url }}">
+    {% assign shots = 'desk sea heat jump' | split: ' ' %} {% for shot in shots %}
+    <span class="shot">
+      <img
+        class="on-paper"
+        src="{{ '/assets/img/story/' | append: shot | append: '-small.webp' | relative_url }}"
+        alt=""
+        width="720"
+        height="436"
+        loading="lazy"
+      />
+      <img
+        class="on-wifi"
+        src="{{ '/assets/img/story/' | append: shot | append: '-wifi-small.webp' | relative_url }}"
+        alt=""
+        width="720"
+        height="436"
+        loading="lazy"
+      />
+    </span>
+    {% endfor %}
+    <svg viewBox="0 0 1180 210" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 2H330L300 208H2ZM342 2H640L610 208H312ZM652 2H880L850 208H622ZM892 2H1178V208H862Z" />
+    </svg>
+    <span class="say">The story so far, in eight panels</span>
+  </a>
 </section>
 
 <section aria-labelledby="papers-title">

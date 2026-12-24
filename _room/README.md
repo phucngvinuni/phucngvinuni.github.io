@@ -32,6 +32,8 @@ These make files, and only have to run when something in them changes:
 | `scratch/build.sh`           | `assets/js/scratch.wasm`, the layers of CNNfrom_scratchcpp as WebAssembly     |
 | `scratch/digits.py`          | `assets/data/digits.webp` and `digits.json`, 2,400 digits of MNIST            |
 
+The strip on the home page uses copies of four story panels, 720 pixels wide, with `-small` in their names.
+
 After a change, run `npm install` once and then `npm run build` here, and commit the new files in `assets/js`.
 
 The rooms, the signals and the figures on the Research page are simulated in the browser. Three things use real code or data: the light link runs our trained encoder and decoder with noise from readings of the real link, the digits are learned by the C++ code from the repository, and the CSI viewer draws whatever file it is given.

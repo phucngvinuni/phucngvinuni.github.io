@@ -8,6 +8,8 @@ The website of Nguyen Hong Phuc. It is built with [Jekyll](https://jekyllrb.com/
 | :------------------------- | :------------------------------------------------------------------------------------------ |
 | The home page              | `_pages/about.html`                                                                         |
 | The Research page          | `_pages/research.html`                                                                      |
+| The story in panels        | The texts are in `_pages/story.html`, the drawings in `_room/story.js`                      |
+| The one-page summary       | `_pages/summary.html`. Then run `_room/summary.py`, which prints it to the PDF              |
 | A paper                    | `_bibliography/papers.bib`. The order in the file is the order on the page                  |
 | News                       | Copy a file in `_news/`, change the date and the text. The newest five are on the home page |
 | A project                  | `_projects/`. `category: research` or `work`, sorted by `importance`                        |
@@ -23,11 +25,11 @@ These fields in `papers.bib` are only for the site and never show up in the BibT
 
 - `home={1}` puts the paper on the home page
 - `topic={wifi semcom aqua wireless}` is what the filter on the Publications page uses
-- `thumb={name.webp}` is a picture in `assets/img/thumbs`. Add `thumb_tone={light}` if its background is white
+- `drawing={sempose}` is the picture in `assets/img/papers`, and `drawing_note={...}` says what it shows. A paper without a drawing works too. New ones are made in `_room/drawings.js`
 - `tldr={...}` is the sentence under the authors
 - `demo={chronosc}` links to that part of the Research page
 
-**Unpublished papers never name their venue.** Write `note={Under major revision}` or `note={Preprint, under review}` and nothing else. `bin/check-venues.mjs` looks for mistakes in `papers.bib`, on the pages and in the CV, and the check on GitHub fails if it finds one.
+**Unpublished papers never name their venue.** Write `note={Under major revision}` or `note={Preprint, under review}` and nothing else. `bin/check-venues.mjs` looks for mistakes in `papers.bib`, on the pages, in the CV and in the summary, and the check on GitHub fails if it finds one.
 
 ## Running it on your computer
 
@@ -46,4 +48,4 @@ bundle exec jekyll build && node bin/check-links.mjs && node bin/check-venues.mj
 
 ## Credits
 
-The site grew out of the [al-folio](https://github.com/alshedivat/al-folio) theme, whose license is in `LICENSE`. The typefaces are Source Serif 4, Be Vietnam Pro and JetBrains Mono, all under the SIL Open Font License (`assets/fonts`). The character and the rooms were drawn for this site.
+The site grew out of the [al-folio](https://github.com/alshedivat/al-folio) theme, whose license is in `LICENSE`. The typefaces are Be Vietnam Pro, JetBrains Mono and Room Serif, which is a small cut of Source Serif 4. All are under the SIL Open Font License (`assets/fonts`). The digits on the page of the neural network are from [MNIST](https://en.wikipedia.org/wiki/MNIST_database). The page "Wave at me" follows SoundWave by Microsoft Research (2012). The character, the rooms and all drawings were made for this site.
