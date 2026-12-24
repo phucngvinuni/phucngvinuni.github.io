@@ -13,6 +13,7 @@ Source of the scripts in `assets/js`. Jekyll ignores this folder.
 | `manga.js`, `story.js`                                     | The panels of the page "The story so far", which move when you point at them | `manga.min.js`   |
 | `ideas.js`                                                 | The figures on the Research page                                             | `ideas.min.js`   |
 | `builds.js`                                                | The figures on most project pages                                            | `builds.min.js`  |
+| `sempose.js`                                               | The figure, the chart and the sum on the page of SemPose-Fi                  | `sempose.min.js` |
 | `testbed.js`, `cloud.js`                                   | The recording session on the testbed page, and its point clouds              | `testbed.min.js` |
 | `learn.js`, `scratch/`                                     | The network that learns digits, with the C++ side in `scratch/`              | `learn.min.js`   |
 | `ink.js`                                                   | The small 3D engine: shapes, joints, and one cel shader                      |                  |

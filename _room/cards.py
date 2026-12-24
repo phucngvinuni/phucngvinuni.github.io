@@ -16,6 +16,7 @@ C = [
     ("thanks", "With thanks", "To my mentors, colleagues, teachers, family and friends.", "phuc/bow.webp", "pose"),
     ("story", "The story so far", "From physics problems to Wi-Fi that sees people, in eight panels.", "story/sea.webp", "photo"),
     ("wave", "Wave at me", "This page can feel your hand move, without a camera.", "phuc/wave.webp", "pose"),
+    ("sempose", "SemPose-Fi", "Wi-Fi poses in rooms the model has never seen. IEEE INFOCOM 2027.", "phuc/route.webp", "wide"),
     ("csi", "CSI viewer", "Open a Wi-Fi recording from an ESP32 in your browser.", "phuc/read.webp", "pose"),
     ("aquaculture", "Smart marine aquaculture", "From tanks in Hanoi to floating cages at sea.", "thumbs/nha-phu.webp", "photo"),
     (
@@ -42,10 +43,11 @@ body{{width:1200px;height:630px;overflow:hidden;position:relative;background:#fa
 .u{{font:400 23px/1 var(--mono);color:#b8431f;margin-top:34px}}
 .pose{{position:absolute;right:84px;bottom:-6px;height:560px}} .floor{{position:absolute;left:0;right:0;bottom:0;height:0}}
 .room{{position:absolute;right:-26px;top:34px;width:690px}} .panel2{{position:absolute;right:0;top:0;width:560px;height:630px;clip-path:polygon(90px 0,100% 0,100% 100%,0 100%)}} .panel2 img{{width:100%;height:100%;object-fit:cover}}
+.wide{{position:absolute;left:14px;bottom:4px;width:1176px}} .right{{left:704px;height:260px}} .right h1{{margin-bottom:12px}} .right .u{{display:none}}
 .wall{{width:590px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:9px;background:#231d20;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
 .wall::before{{content:"";position:absolute;inset:0 auto 0 -9px;width:9px;background:#231d20}} .wall img{{min-height:0}}
 svg{{position:absolute;inset:0}}</style>
-<div class=t><div class=n>Nguyen Hong Phuc</div><h1>{t}</h1><p>{d}</p><div class=u>phucngvinuni.github.io</div></div>{art}"""
+<div class="t {side}"><div class=n>Nguyen Hong Phuc</div><h1>{t}</h1><p>{d}</p><div class=u>phucngvinuni.github.io</div></div>{art}"""
 
 
 async def main():
@@ -58,17 +60,19 @@ async def main():
             art = {
                 "pose": f'<img class=pose src="{src}">',
                 "room": f'<img class=room src="{src}">',
+                "wide": f'<img class=wide src="{src}">',
                 "photo": f'<div class=panel2><img src="{src}" style="object-position:{POS.get(k,"50%")} 50%"></div><svg viewBox="0 0 1200 630"><path d="M730 0 640 630" fill="none" stroke="#231d20" stroke-width="9"/></svg>',
                 "wall": '<div class="panel2 wall">' + "".join(f'<img src="/assets/img/papers/{n}.webp">' for n in WALL) + "</div>",
             }[kind]
-            tw = {"pose": 700, "room": 500, "photo": 520, "wall": 500}[kind]
+            tw = {"pose": 700, "room": 500, "photo": 520, "wall": 500, "wide": 440}[kind]
             fs = 80 if kind == "wall" else 92 if len(t) < 16 else 66 if len(t) < 34 else 58
             await pg.set_content(
                 T.format(
                     t=html.escape(t).replace("rat-race", "<span class=nb>rat-race</span>").replace("Wi-Fi", "<span class=nb>Wi-Fi</span>"),
-                    d=html.escape(d),
+                    d=html.escape(d).replace("IEEE INFOCOM 2027", "<span class=nb>IEEE INFOCOM 2027</span>"),
                     art=art,
                     tw=tw,
+                    side="right" if kind == "wide" else "",
                     fs=fs,
                 )
                 .replace('href="/', 'href="http://localhost:4000/')

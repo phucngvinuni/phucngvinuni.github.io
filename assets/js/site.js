@@ -125,8 +125,8 @@
     ).observe(video);
   }
 
-  /* Wide tables scroll sideways on a phone, so the keyboard has to reach them. */
-  for (const table of document.querySelectorAll(".prose table")) if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  /* Wide tables and long lines of code scroll sideways on a phone, so the keyboard has to reach them. */
+  for (const wide of document.querySelectorAll(".prose :is(table, pre)")) if (wide.scrollWidth > wide.clientWidth) wide.tabIndex = 0;
 
   const zoomable = document.querySelectorAll("img[data-zoomable]");
   if (zoomable.length && window.HTMLDialogElement) {

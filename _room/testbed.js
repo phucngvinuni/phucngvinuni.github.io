@@ -107,10 +107,11 @@ function start() {
   fill();
   root.classList.add("ready");
   let first = true;
-  animate(root, (dt) => {
+  let playing = !painter.slow;
+  const go = animate(root, (dt) => {
     if (first || !dt) resize();
     first = false;
-    if (dt && !painter.slow) {
+    if (dt && playing) {
       stage.clock += dt;
       advance(stage.room, "walk", stage.at, dt);
       place(stage.room, "walk", stage.at, 0);
@@ -118,6 +119,14 @@ function start() {
       shown = min(1, shown + dt * 0.55);
     } else if (painter.slow) shown = 1;
     draw();
+    return playing;
+  });
+  const play = $(".play", root);
+  play.hidden = painter.slow || reduced.matches;
+  play.addEventListener("click", () => {
+    playing = !playing;
+    play.textContent = playing ? "Pause" : "Play";
+    go();
   });
 }
 if (root) requestAnimationFrame(() => setTimeout(start));

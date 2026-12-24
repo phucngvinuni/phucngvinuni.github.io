@@ -136,7 +136,7 @@ function signal(room, columns, rows, start = 0) {
 }
 
 /* A pose as a solid figure of sticks and balls, which can follow somebody. */
-function figure(thick, bone, ball) {
+export function figure(thick, bone, ball) {
   const sticks = new Node();
   const balls = new Node();
   const joints = Array.from({ length: 17 }, (_, i) => i).filter((i) => i !== 9);

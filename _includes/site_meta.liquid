@@ -27,6 +27,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+{% if page.citation %}
+  {% comment %} Google Scholar reads these on the page of a paper. {% endcomment %}
+  <meta name="citation_title" content="{{ page.citation.title | escape }}">
+  {% for author in page.citation.authors %}
+    <meta name="citation_author" content="{{ author | escape }}">
+  {% endfor %}
+  <meta name="citation_date" content="{{ page.citation.date }}">
+  <meta name="citation_pdf_url" content="{{ page.citation.pdf }}">
+{% endif %}
 {% if page.url == '/' %}
   <script type="application/ld+json">
     {

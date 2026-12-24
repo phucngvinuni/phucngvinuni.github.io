@@ -7,7 +7,8 @@ export const ratio = () => min(2, devicePixelRatio || 1);
 export const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 export const mix = (a, b, t) => a + (b - a) * t;
 
-/* Calls draw(dt) on every frame while the figure is on screen, or once when motion is reduced. */
+/* Calls draw(dt) on every frame while the figure is on screen, or once when motion is reduced.
+   When draw returns false, nothing moves by itself any more. Calling the function that animate returns starts it again. */
 export function animate(root, draw) {
   let raf = 0;
   let last = 0;
@@ -17,7 +18,7 @@ export function animate(root, draw) {
     const dt = min(0.06, (now - last) / 1000);
     if (dt < 0.015) return;
     last = now;
-    draw(dt);
+    if (draw(dt) === false) cancelAnimationFrame(raf);
   };
   const sync = () => {
     cancelAnimationFrame(raf);
@@ -35,6 +36,7 @@ export function animate(root, draw) {
   const still = () => draw(0);
   new ResizeObserver(still).observe(root);
   new MutationObserver(still).observe(document.documentElement, { attributes: true, attributeFilter: ["data-view"] });
+  return sync;
 }
 /* Matches a canvas to its size on the page and clears it. */
 export function fit(canvas) {
