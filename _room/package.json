@@ -3,7 +3,7 @@
   "private": true,
   "description": "Source of the moving parts of the site",
   "scripts": {
-    "build": "npm run bundle -- main.js --outfile=../assets/js/room.min.js && npm run bundle -- ideas.js --outfile=../assets/js/ideas.min.js && npm run bundle -- builds.js --outfile=../assets/js/builds.min.js && npm run bundle -- host.js --outfile=../assets/js/host.min.js && npm run bundle -- sonar.js --outfile=../assets/js/sonar.min.js && npm run bundle -- testbed.js --outfile=../assets/js/testbed.min.js && npm run bundle -- learn.js --outfile=../assets/js/learn.min.js && npm run bundle -- viewer.js --outfile=../assets/js/viewer.min.js && npm run bundle -- papers.js --outfile=../assets/js/papers.min.js && npm run bundle -- manga.js --outfile=../assets/js/manga.min.js",
+    "build": "npm run bundle -- main.js --outfile=../assets/js/room.min.js && npm run bundle -- ideas.js --outfile=../assets/js/ideas.min.js && npm run bundle -- builds.js --outfile=../assets/js/builds.min.js && npm run bundle -- host.js --outfile=../assets/js/host.min.js && npm run bundle -- sonar.js --outfile=../assets/js/sonar.min.js && npm run bundle -- testbed.js --outfile=../assets/js/testbed.min.js && npm run bundle -- learn.js --outfile=../assets/js/learn.min.js && npm run bundle -- viewer.js --outfile=../assets/js/viewer.min.js && npm run bundle -- papers.js --outfile=../assets/js/papers.min.js && npm run bundle -- manga.js --outfile=../assets/js/manga.min.js && npm run bundle -- csi-work.js --outfile=../assets/js/csi-work.min.js",
     "sprites": "npm run bundle -- sprites.js --outfile=sprites.min.js",
     "bundle": "esbuild --bundle --minify --format=iife --target=es2022"
   },

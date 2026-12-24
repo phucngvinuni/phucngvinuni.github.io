@@ -16,7 +16,7 @@ card: csi
 </p>
 {% endcapture %} {% include page_head.liquid pose='read' w='361' title='CSI viewer' text=says %}
 
-<section id="viewer" class="viewer" aria-label="The recording" hidden>
+<section id="viewer" class="viewer" aria-label="The recording" data-work-src="{{ '/assets/js/csi-work.min.js' | relative_url | bust_file_cache }}">
   <dl class="readout">
     <div>
       <dt>Packets</dt>

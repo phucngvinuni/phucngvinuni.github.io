@@ -1513,6 +1513,7 @@ main > .hero {
   padding: 0;
 }
 .viewer .readout dd {
+  min-height: 1.6em;
   font-size: 1.2rem;
   white-space: nowrap;
 }

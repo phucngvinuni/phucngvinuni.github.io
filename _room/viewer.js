@@ -1,8 +1,7 @@
 /* The page "Open a Wi-Fi recording": reads a CSI log from an ESP32 and draws it. The file never leaves the browser. */
 import { $, css, fit } from "./figure.js";
 import { LUT } from "./channel.js";
-import { columns, level, movement, parseLog, range, select } from "./csi-log.js";
-import { EXAMPLE, exampleLog } from "./csi-example.js";
+import { EXAMPLE } from "./csi-example.js";
 
 const { abs, max, min, round, floor, PI } = Math;
 const LEFT = 58;
@@ -29,68 +28,55 @@ function start() {
   const out = (name) => $(`[data-out="${name}"]`, root);
   const say = $("#viewer-say");
   const picker = $("#viewer-file");
-  const maps = {};
-  let log = null;
-  let name = "";
+  const work = new Worker(root.dataset.workSrc);
+  const waiting = new Map();
+  let maps = {};
+  let name = "example";
   let pick = {};
   let view = null;
   let at = null;
+  let asked = 0;
+  work.onmessage = ({ data }) => {
+    waiting.get(data.id)?.(data);
+    waiting.delete(data.id);
+  };
+  const ask = (what) =>
+    new Promise((done) => {
+      waiting.set(++asked, done);
+      work.postMessage({ id: asked, pick, flat: part("level").checked, ...what });
+    });
 
-  function open(text, title) {
-    let next;
-    try {
-      next = parseLog(text);
-    } catch (err) {
-      next = null;
-    }
-    if (!next?.packets.length) {
-      say.textContent = `I found no CSI in ${title}. I look for lines with a list of numbers in square brackets, the way esp-csi and ESP32-CSI-Tool write them.`;
-      return;
-    }
-    log = next;
-    name = title;
+  /* Opens a file or the example. Returns false if there was no CSI in it. */
+  async function open(what, title) {
     pick = {};
-    const senders = new Map();
-    for (const p of log.packets) senders.set(p.mac, (senders.get(p.mac) || 0) + 1);
-    const list = [...senders].sort((a, b) => b[1] - a[1]);
-    pick.mac = list[0][0];
-    part("mac").replaceChildren(...list.slice(0, 40).map(([mac, n]) => new Option(`${mac || "unknown"} (${n.toLocaleString("en")})`, mac)));
-    part("mac").closest("label").hidden = list.length < 2;
-    read();
-    const fields = view.parts;
-    part("field").replaceChildren(...fields.map((f, i) => new Option(`${f.name}, ${f.size}`, i)));
-    part("field").value = fields.length - 1;
+    const answer = await ask({ ...what, pick });
+    if (answer.empty) return false;
+    name = title;
+    const { senders, fields, field } = answer;
+    part("mac").replaceChildren(...senders.map(([mac, n]) => new Option(`${mac || "unknown"} (${n.toLocaleString("en")})`, mac)));
+    part("mac").closest("label").hidden = senders.length < 2;
+    part("field").replaceChildren(...fields.map((text, i) => new Option(text, i)));
+    part("field").value = field;
     part("field").closest("label").hidden = fields.length < 2;
-    root.hidden = false;
-    say.textContent = `This is ${title}. Move over the pictures to read a value.`;
-    draw();
+    show(answer);
+    return true;
   }
-  function read() {
-    view = select(log, pick);
-    const strength = part("level").checked ? level(view) : view.strength;
-    const width = 1100;
-    maps.strength = { ...columns(strength, view, width), lut: LUT };
-    maps.strength.limits = range(maps.strength.data);
-    maps.phase = { ...columns(view.phase, view, width), lut: BOTH };
-    const [low, high] = range(maps.phase.data, 0.02, 0.98);
-    const edge = max(abs(low), abs(high));
-    maps.phase.limits = [-edge, edge];
-    const moves = movement(strength, view);
-    maps.movement = moves && { ...moves, lut: LUT };
-    if (moves) {
-      const [quiet, loud] = range(moves.data, 0.25, 0.995);
-      maps.movement.limits = [quiet, max(loud, quiet + 12)];
-    }
-    part("movement").closest("figure").hidden = !moves;
+  const again = async () => show(await ask({}));
+  function show(answer) {
+    ({ maps, view } = answer);
+    maps.strength.lut = LUT;
+    maps.phase.lut = BOTH;
+    if (maps.movement) maps.movement.lut = LUT;
+    part("movement").closest("figure").hidden = !maps.movement;
     out("packets").textContent = view.count.toLocaleString("en");
     out("seconds").textContent = view.seconds ? `${view.seconds.toFixed(1)} s` : "no timestamps";
     out("rate").textContent = view.rate ? `${round(view.rate)} per second` : "unknown";
     out("gap").textContent = view.gap ? `${round(view.gap * 1000)} ms` : "unknown";
-    out("subcarriers").textContent = `${view.subcarriers} of ${view.part.size}`;
+    out("subcarriers").textContent = `${view.subcarriers} of ${view.size}`;
     out("channel").textContent = Number.isFinite(view.channel) ? `${view.channel}${view.wide ? ", 40 MHz" : ""}` : "unknown";
     out("rssi").textContent = Number.isFinite(view.rssi) ? `${view.rssi} dBm`.replace("-", "−") : "unknown";
-    const lost = log.skipped + view.left;
-    out("note").textContent = lost ? `${lost.toLocaleString("en")} lines were cut off or had another length, and are left out.` : "";
+    out("note").textContent = view.lost ? `${view.lost.toLocaleString("en")} lines were cut off or had another length, and are left out.` : "";
+    draw();
   }
 
   /* One heat map with its axes. ink and soft are colors for the text. */
@@ -169,7 +155,7 @@ function start() {
     const x = min(map.wide - 1, floor(at.x * map.wide));
     const s = min(map.tall - 1, floor(at.y * map.tall));
     const v = map.data[x * map.tall + s];
-    const value = Number.isNaN(v) ? "no packet" : at.kind === "phase" ? `${((v * 180) / PI).toFixed(0)}°` : v.toFixed(1);
+    const value = Number.isNaN(v) ? "no packet" : at.kind === "phase" ? `${round((v * 180) / PI) || 0}°` : v.toFixed(1);
     return `${when}, subcarrier ${view.names[s]}: ${value}`.replace(/-(?=\d)/g, "−");
   }
   for (const kind of ["strength", "phase", "movement"]) {
@@ -194,13 +180,14 @@ function start() {
       return;
     }
     say.textContent = `Reading ${file.name}.`;
-    await new Promise((done) => setTimeout(done, 30));
-    open(await file.text(), file.name);
+    say.textContent = (await open({ file }, file.name))
+      ? `This is ${file.name}. Move over the pictures to read a value.`
+      : `I found no CSI in ${file.name}. I look for lines with a list of numbers in square brackets, the way esp-csi and ESP32-CSI-Tool write them.`;
   }
   picker.addEventListener("change", () => load(picker.files[0]).finally(() => (picker.value = "")));
   $("#viewer-open").addEventListener("click", () => picker.click());
-  $("#viewer-example").addEventListener("click", () => {
-    open(exampleLog(), "example");
+  $("#viewer-example").addEventListener("click", async () => {
+    await open({ example: true }, "example");
     say.textContent = `${EXAMPLE}. Move over the pictures to read a value.`;
   });
   addEventListener("dragover", (e) => {
@@ -215,18 +202,13 @@ function start() {
   });
   part("mac").addEventListener("change", (e) => {
     pick.mac = e.target.value;
-    read();
-    draw();
+    again();
   });
   part("field").addEventListener("change", (e) => {
     pick.field = +e.target.value;
-    read();
-    draw();
+    again();
   });
-  part("level").addEventListener("change", () => {
-    read();
-    draw();
-  });
+  part("level").addEventListener("change", again);
   part("save").addEventListener("click", () => {
     const kinds = ["strength", "phase", "movement"].filter((k) => maps[k]);
     const canvas = document.createElement("canvas");
@@ -254,15 +236,8 @@ function start() {
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     });
   });
-  /* Something to look at from the start, without a word about it. */
-  const hello = say.textContent;
-  requestAnimationFrame(() =>
-    setTimeout(() => {
-      if (log) return;
-      open(exampleLog(), "example");
-      say.textContent = hello;
-    })
-  );
+  /* Something to look at from the start. */
+  open({ example: true }, "example");
   new ResizeObserver(draw).observe(root);
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-view"] });
 }
