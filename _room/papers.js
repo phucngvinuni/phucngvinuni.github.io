@@ -129,6 +129,6 @@ for (const one of pictures) {
   one.addEventListener("blur", leave);
   one.addEventListener("click", () => open(one));
 }
-/* The pointer was already there when this file was asked for. */
-const first = $(".paper-thumb:hover");
-if (first && matchMedia("(hover: hover)").matches) first.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+/* The pointer or the keyboard was already there when this file was asked for. */
+const first = $(".paper-thumb:focus-visible") || (matchMedia("(hover: hover)").matches && $(".paper-thumb:hover"));
+if (first && !reduced.matches) show(first, first.dataset.drawing);
